@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a0a10">
+  <title>About Me — Tori Chow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="doors.js"></script>
+  <script src="content.js" defer></script>
+  <script src="room.js" defer></script>
+</head>
+<body class="room">
+  <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
+  <header class="room-head">
+    <a class="room-mark" href="index.html" aria-label="Back to the lobby"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320"></a>
+    <nav class="room-nav" aria-label="Floors">
+      <a href="profile.html" aria-current="page">About Me</a>
+      <a href="work.html">Selected Work</a>
+      <a href="question.html" aria-label="Question mark floor">?</a>
+      <a href="unknown.html" aria-label="Double question mark floor">??</a>
+      <a class="to-lift" href="index.html#lift">↑ Lift</a>
+    </nav>
+  </header>
+  <main class="room-main">
+    <p class="kicker">Floor 03</p>
+    <h1 class="room-title">About <em>me</em></h1>
+    <p class="lede is-placeholder">[A one-sentence introduction.]</p>
+    <hr class="rule">
+    <div class="prose">
+      <p class="is-placeholder">[Your short bio: how you think, what you make, and what you want to make next.]</p>
+      <p class="is-placeholder">[Experience, education, selected skills, and how to reach you.]</p>
+    </div>
+  </main>
+  <footer class="room-foot">
+    <span></span>
+    <a href="work.html">Next floor · Selected Work →</a>
+  </footer>
+</body>
+</html>

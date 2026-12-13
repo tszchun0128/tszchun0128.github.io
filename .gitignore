@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Working files - not part of the live site
+_previous-version/
+generated_images/
+Five Stays*

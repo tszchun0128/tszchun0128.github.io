@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a0a10">
+  <meta name="description" content="Tori Chow — portfolio.">
+  <title>Tori Chow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/processed/platter.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="doors.js"></script>
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="lobby">
+  <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
+  <main class="stage">
+
+    <!-- 1 · ARRIVAL ─────────────────────────────────── -->
+    <section class="scene arrival is-active" id="arrival" aria-labelledby="guest-name">
+      <div class="arrival-cloth" aria-hidden="true"></div>
+      <p class="arrival-bio" data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p>
+
+      <div class="platter" id="platter">
+        <img class="platter-img" src="assets/processed/platter.webp" alt="" width="1432" height="765">
+        <div class="calling-card">
+          <h1 class="card-name" id="guest-name" data-content="name">Tori Chow</h1>
+        </div>
+        <button class="cookie" id="enter" type="button">
+          <img src="assets/processed/cookie.webp" alt="" width="900" height="615" draggable="false">
+          <span class="cookie-text" data-content="enterLabel">Enter</span>
+        </button>
+      </div>
+
+      <p class="arrival-hint" aria-hidden="true">Kindly take the cookie</p>
+    </section>
+
+    <!-- 2 · ELEVATOR ────────────────────────────────── -->
+    <section class="scene lift" id="lift" aria-labelledby="lift-title" tabindex="-1" inert>
+      <div class="lift-car" aria-hidden="true"></div>
+      <button class="seal-return" id="back" type="button" aria-label="Back to the lobby">
+        <img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false">
+      </button>
+      <div class="lift-column">
+        <div class="lift-dial" aria-hidden="true">
+          <img src="assets/processed/floor-dial.webp" alt="" width="900" height="445">
+          <span class="dial-needle"></span>
+          <span class="dial-hub"></span>
+        </div>
+        <h1 class="lift-title" id="lift-title">Select a floor</h1>
+
+        <nav class="lift-panel" aria-label="Floors">
+          <img class="lift-panel-img" src="assets/processed/brass-plaque-4.webp" alt="" width="1145" height="1374">
+          <a class="floor" style="--row: 0" href="profile.html" data-angle="52deg"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label">About Me</span></a>
+          <a class="floor" style="--row: 1" href="work.html" data-angle="18deg"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Selected Work</span></a>
+          <a class="floor" style="--row: 2" href="question.html" data-angle="-15deg" aria-label="Question mark"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label" aria-hidden="true">?</span></a>
+          <a class="floor" style="--row: 3" href="unknown.html" data-angle="-51deg" aria-label="Double question mark"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label" aria-hidden="true">??</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="fade-out" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
