@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2a0a10">
   <title>About Me — Tori Chow</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/processed/wax-seal.webp">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
-  <script src="room.js" defer></script>
+  <script src="hotel.js?v=3" defer></script>
+  <script src="room.js?v=2" defer></script>
 </head>
-<body class="room">
+<body class="room correspondence profile">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
   <header class="room-head">
     <a class="room-mark" href="index.html" aria-label="Back to the lobby"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320"></a>
@@ -22,22 +21,25 @@
       <a href="work.html">Selected Work</a>
       <a href="question.html" aria-label="Question mark floor">?</a>
       <a href="unknown.html" aria-label="Double question mark floor">??</a>
-      <a class="to-lift" href="index.html#lift">↑ Lift</a>
+      <a class="to-lift" href="index.html#lift">Lift</a>
     </nav>
+    <button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button>
   </header>
   <main class="room-main">
-    <p class="kicker">Floor 03</p>
+    <p class="kicker">Floor 04</p>
     <h1 class="room-title">About <em>me</em></h1>
-    <p class="lede is-placeholder">[A one-sentence introduction.]</p>
-    <hr class="rule">
-    <div class="prose">
-      <p class="is-placeholder">[Your short bio: how you think, what you make, and what you want to make next.]</p>
-      <p class="is-placeholder">[Experience, education, selected skills, and how to reach you.]</p>
+    <div class="lede" data-content="profileBio">
+      <p>I’m Tori, a recent University of Sydney graduate in Marketing and Business Law. I like making pretty things, and uni gave me plenty of excuses to do it. I started out designing posters for student events and loved seeing how a few choices about colour, type and layout could give people a feel for a night before it had even happened.</p>
+      <p>At Maison Francis Kurkdjian, I got to write about fragrances people would first encounter on a screen. At Hermès, I saw how much the way an object was presented could change how you looked at it. Both made me pay more attention to the details I used to take for granted, whether I’m putting together a design or just taking a photo of something I like.</p>
+      <p>I like taking a feeling I can’t quite put into words and giving it a shape someone else can recognise. Come along as I keep making things and share a little of what I find beautiful along the way.</p>
     </div>
+    <p class="signature" data-content="name">Tori Chow</p>
+    <button type="button" class="hotel-key" data-key="heart" aria-label="Collect the gold heart key"><img src="assets/processed/key-heart.jpg" alt=""></button>
   </main>
   <footer class="room-foot">
     <span></span>
-    <a href="work.html">Next floor · Selected Work →</a>
+    <a href="work.html">Next floor · Selected Work</a>
   </footer>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="key-cut" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001358696 0.001269036)" d="M361 23 376 26 383 35 400 32 423 33 426 38 426 42 423 46 408 52 395 54 391 59 410 60 435 69 456 91 459 101 463 106 464 115 469 119 474 133 472 149 469 159 466 162 465 170 460 176 460 181 455 189 454 197 444 214 428 228 417 230 413 233 409 239 399 246 399 248 393 250 384 262 385 266 393 274 392 300 389 304 385 305 383 384 383 560 385 565 390 568 392 578 390 585 383 593 382 603 382 714 379 721 369 724 354 724 351 720 347 719 344 707 344 675 340 670 333 671 323 664 305 664 302 669 304 681 299 686 280 685 276 675 276 626 280 621 298 620 303 622 304 630 301 635 301 640 304 641 322 641 329 635 341 633 343 630 344 596 342 588 336 583 335 576 337 568 343 565 345 561 347 307 345 304 341 303 337 288 337 280 340 271 345 266 345 262 339 256 336 256 335 253 324 244 324 241 320 240 319 236 313 234 308 225 304 224 302 220 299 219 288 205 288 202 283 199 268 171 262 145 262 123 265 105 272 95 272 91 281 82 282 78 286 76 289 71 304 64 341 64 341 42 344 34 352 25Z"/></clipPath></defs></svg>
 </body>
 </html>

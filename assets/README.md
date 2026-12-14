@@ -8,8 +8,9 @@ Originals (kept untouched):
 - `The princess and the goblin.jpeg` — TEMPORARY sample-project image
 
 Web versions in `processed/` (these are what the site loads):
-- `platter.webp` — platter cut out of its cream backdrop (and the "BY …" mark), printed name removed
-  so the live name from content.js sits on the card
+- `lobby-tray.webp` — empty silver tray under the movable calling cards
+- `platter.webp` — original stack, cropped in CSS to reuse its embossed paper on each card
+  with the live name from content.js on the top card
 - `cookie.webp` — cookie cut out, baked-in "enter" removed so the label is live text
 - `lift-panel.webp` — plaque recoloured to brushed silver, engraved labels wiped so the
   floor names are live, clickable text

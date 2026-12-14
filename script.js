@@ -1,130 +1,278 @@
-/* Lobby: arrival → elevator. Copy comes from content.js. */
 (() => {
-  const P = window.PORTFOLIO || {};
-  const $ = (s) => document.querySelector(s);
-  const body = document.body;
-  const arrival = $('#arrival'), lift = $('#lift'), enter = $('#enter'), back = $('#back');
-  const column = $('.lift-column');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ const $ = s => document.querySelector(s);
+ const all = s => [...document.querySelectorAll(s)];
+ const data = window.PORTFOLIO;
+ const lift = $('#lift'), lobby = $('#arrival'), dial = $('.lift-column'), cookie = $('#enter');
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const floors = all('.floor');
+ const stops = new Map();
+ const lamp = $('.desk-lamp'), candle = $('.desk-candle');
+ const cards = $('.calling-cards');
+ const welcome = $('.welcome-table'), reception = $('#reception');
+ let indicated = null;
+ let pending = 0;
+ // Only the visible half of the lobby needs an animation clock.
+ const visibleTables = new Set();
+ function updateTables() {
+   for (const table of [welcome, reception]) {
+     table.classList.toggle('in-view', visibleTables.has(table) && !lobby.inert && !$('dialog[open]'));
+   }
+ }
+ const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+     if (entry.intersectionRatio >= .001) visibleTables.add(entry.target);
+     else visibleTables.delete(entry.target);
+   }
+   updateTables();
+ }, {threshold:.001});
+ observer.observe(welcome);
+ observer.observe(reception);
+ const dialogs = new MutationObserver(updateTables);
+ all('dialog').forEach(dialog => dialogs.observe(dialog, {attributes:true, attributeFilter:['open']}));
 
-  // live text from content.js
-  document.querySelectorAll('[data-content]').forEach((el) => {
-    const v = P[el.dataset.content];
-    if (typeof v === 'string' && v.trim()) el.textContent = v;
-  });
-  if (P.enterLabel) enter.setAttribute('aria-label', `${P.enterLabel} — open the elevator`);
+ function motionControls() {
+   for (const control of [lamp, candle, $('.tray-tip'), $('.card-fan')]) control.disabled = motion.matches;
+ }
+ motionControls();
+ motion.addEventListener('change', motionControls);
 
-  const PUSH_MS = 500;    // platter slides off to the left
-  const REVEAL_MS = 520;  // lift panel slides in from the right
-  let busy = false, timers = [];
+ // The same light runs from L to 4 on both brass castings.
+ all('.dial-number').forEach((mark, index) => {
+   const floor = floors.find(item => item.dataset.level === mark.textContent.trim());
+   stops.set(floor, mark);
+   const delay = index * 500 + 'ms';
+   mark.style.setProperty('--delay', delay);
+   floor.style.setProperty('--delay', delay);
+ });
 
-  function setScene(name) {
-    const toLift = name === 'lift';
-    arrival.classList.toggle('is-active', !toLift);
-    lift.classList.toggle('is-active', toLift);
-    arrival.inert = toLift;
-    lift.inert = !toLift;
-    document.title = toLift ? `Select a floor — ${P.name || 'Tori Chow'}` : (P.name || 'Tori Chow');
-  }
+ function decoration(parent, name) {
+   const node = document.createElement('span');
+   node.className = name;
+   node.setAttribute('aria-hidden', 'true');
+   parent.append(node);
+   return node;
+ }
+ const icing = [[4,45],[12,32],[20,31],[28,15],[36,18],[44,10],[50,7],[56,11],[63,18],[70,14],[79,29],[87,31],[96,45]];
+ icing.forEach(([x, y], i) => {
+   const pearl = decoration(cookie, 'sugar-pearl');
+   pearl.style.left = x + '%';
+   pearl.style.top = y + '%';
+   if (i % 3 === 0) pearl.style.width = '16%';
+   pearl.style.setProperty('--delay', i * 205 + 'ms');
+ });
+ for (let i = 0; i < 5; i++) {
+   const spark = decoration(candle, 'ember');
+   spark.style.setProperty('--delay', 870 + i * 224 + 'ms');
+   spark.style.setProperty('--drift', 2250 + i * 380 + '%');
+   spark.style.setProperty('--rise', -1350 - i * 200 + '%');
+ }
 
-  function goLift({ push = true, animate = true } = {}) {
-    if (busy) return;
-    if (push) history.pushState({ scene: 'lift' }, '', '#lift');
-    if (!animate || reduce.matches) {
-      setScene('lift');
-      lift.focus({ preventScroll: true });
-      return;
-    }
-    busy = true;
-    body.classList.add('is-pushing');
-    timers.push(setTimeout(() => {
-      setScene('lift');
-      body.classList.remove('is-pushing');
-      body.classList.add('is-revealing');
-      lift.focus({ preventScroll: true });
-      timers.push(setTimeout(() => { body.classList.remove('is-revealing'); busy = false; }, REVEAL_MS));
-    }, PUSH_MS));
-  }
+ // Repeated taps restart a reaction without interrupting the ambient loop.
+ function react(node, frames, duration, delay = 0) {
+   if (motion.matches) return;
+   node.getAnimations().find(effect => effect.id === 'reaction')?.cancel();
+   node.animate(frames, {id:'reaction', duration, delay, easing:'ease-in-out'});
+ }
+ $('.tray-tip').addEventListener('click', () => {
+   react($('.tray-rock'), [
+     {rotate:'0deg',translate:'0 0'}, {rotate:'-2.6deg',translate:'0 -3%',offset:.36},
+     {rotate:'.6deg',translate:'0 .35%',offset:.73}, {rotate:'0deg',translate:'0 0'}
+   ],880);
+ });
+ function fanCards() {
+   for (const [card, angle] of [[$('.front-card'),'-6deg'],[$('.back-card'),'8deg']]) {
+     react(card, [{rotate:'0deg'}, {rotate:angle,offset:.37}, {rotate:angle,offset:.52}, {rotate:'0deg'}],1120);
+   }
+ }
+ $('.card-fan').addEventListener('click', event => {
+   if (event.detail === 0) fanCards();
+ });
+ lamp.addEventListener('click', () => {
+   react(lamp, [
+     {filter:'brightness(1)'}, {filter:'brightness(.42)',offset:.14},
+     {filter:'brightness(.49)',offset:.36}, {filter:'brightness(1.32)',offset:.56},
+     {filter:'brightness(1)'}
+   ],1190);
+ });
+ candle.addEventListener('click', () => {
+   react($('.candle-breeze'), [
+     {transform:'rotate(-54deg) scale(1.06,.5)',offset:.22},
+     {transform:'rotate(-31deg) scale(.9,.73)',offset:.41},
+     {transform:'rotate(12deg) scale(.93,1.19)',offset:.66}
+   ],1100);
+ });
+ $('.desk-bell').addEventListener('click', () => {
+   react($('.bell-plunger'), [0,31,8,0,5,0,2,0].map(y => ({transform:'translateY('+y+'px)'})),920);
+   react($('.bell-dome'), [0,-1.2,4.7,-3.2,2.4,-1.4,.9,0].map(a => ({transform:'rotate('+a+'deg)'})),920);
+   all('.chime').forEach((ring,i) => react(ring, [
+     {opacity:0,transform:'scale(.65)'}, {opacity:.93,transform:'scale(.98)',offset:.14},
+     {opacity:.53,transform:'scale(1.66)',offset:.51}, {opacity:0,transform:'scale(2.5)'}
+   ],1260,i*125));
+ });
 
-  function goArrival() {
-    timers.forEach(clearTimeout); timers = [];
-    body.classList.remove('is-pushing', 'is-revealing');
-    busy = false;
-    setScene('arrival');
-    enter.focus({ preventScroll: true });
-  }
-
-  enter.addEventListener('click', () => goLift());
-  back.addEventListener('click', () => {
-    if (history.state && history.state.scene === 'lift') history.back();
-    else { history.replaceState(null, '', location.pathname + location.search); goArrival(); }
-  });
-  addEventListener('popstate', () => {
-    cancelTrip();   // Back while the doors were closing: stay in the lobby
-    if (location.hash === '#lift') goLift({ push: false, animate: false });
-    else goArrival();
-  });
-
-  // arriving straight at the lift (e.g. "↑ Lift" from a destination page)
-  if (location.hash === '#lift') setScene('lift');
-
-  // dial needle follows the floor you point at; the knob lights, then the doors close (doors.js)
-  const LIGHT_MS = 180;   // knob glows and the needle swings before the doors move
-  let leaving = false, lightTimer = 0;
-  const REST = '-51deg';
-  const FLOOR_KEY = 'tc-floor';   // the floor a keyboard user left from, to put focus back on return
-
-  function unlight() {
-    document.querySelectorAll('.floor.is-lit').forEach((a) => a.classList.remove('is-lit'));
-    column.style.setProperty('--needle', REST);
-  }
-  function cancelTrip() {
-    if (!leaving) return;
-    clearTimeout(lightTimer);
-    if (window.Doors && window.Doors.cancel) window.Doors.cancel();
-    try { sessionStorage.removeItem(FLOOR_KEY); } catch (e) {}
-    leaving = false;
-    unlight();
-  }
-  document.querySelectorAll('.floor').forEach((a) => {
-    const angle = a.dataset.angle;
-    const point = () => column.style.setProperty('--needle', angle);
-    const rest = () => { if (!a.classList.contains('is-lit')) column.style.setProperty('--needle', REST); };
-    a.addEventListener('pointerenter', point);
-    a.addEventListener('focus', point);
-    a.addEventListener('pointerleave', rest);
-    a.addEventListener('blur', rest);
-    a.addEventListener('click', (e) => {
-      // a new tab or window skips the doors
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.Doors) return;
-      e.preventDefault();
-      if (leaving) return;
-      leaving = true;
-      point();
-      a.classList.add('is-lit');
-      // pressed with Enter (no pointer): remember it, so Back returns focus to this floor
-      try { if (e.detail === 0) sessionStorage.setItem(FLOOR_KEY, a.getAttribute('href')); else sessionStorage.removeItem(FLOOR_KEY); } catch (err) {}
-      // knob lights and the needle swings, then the doors close and the floor opens
-      lightTimer = setTimeout(() => window.Doors.go(a.href), reduce.matches ? 60 : LIGHT_MS);
-    });
-  });
-
-  // coming back with the browser's Back button: clear the lit knob, and give a keyboard user their floor back
-  addEventListener('pageshow', () => {
-    leaving = false;
-    body.classList.remove('is-leaving');
-    unlight();
-    let href = null;
-    try { href = sessionStorage.getItem(FLOOR_KEY); sessionStorage.removeItem(FLOOR_KEY); } catch (e) {}
-    if (href && location.hash === '#lift') {
-      const floor = document.querySelector(`.floor[href="${CSS.escape(href)}"]`);
-      if (floor) {
-        floor.focus({ preventScroll: true, focusVisible: true });
-        // show the keyboard ring and point the needle even if the browser kept focus there (no focus event)
-        floor.classList.add('is-back');
-        floor.addEventListener('blur', () => floor.classList.remove('is-back'), { once: true });
-        column.style.setProperty('--needle', floor.dataset.angle);
-      }
-    }
-  });
+ function scatterCrumbs() {
+   for (let i = 0; i < 12; i++) {
+     const crumb = decoration(cookie,'crumb');
+     crumb.style.left = i % 2 ? '86%' : '12%';
+     crumb.style.top = 54 + i % 3 * 7 + '%';
+     const dx = (i % 2 ? 1 : -1) * (400 + i * 95);
+     const lift = 180 + (i * 157) % 640;
+     const toss = crumb.animate([
+       {transform:'translate(0,0)',opacity:1},
+       {transform:'translate('+dx*.4+'%,-'+lift+'%) rotate(110deg)',opacity:1,offset:.36},
+       {transform:'translate('+dx+'%,950%) rotate(300deg)',opacity:0}
+     ],{duration:360+i*12,easing:'ease-out'});
+     toss.onfinish = toss.oncancel = () => crumb.remove();
+   }
+ }
+ all('[data-content]').forEach(el => {if (data[el.dataset.content] != null) el.textContent = data[el.dataset.content]});
+ all('button[aria-haspopup="dialog"]').forEach(button => {
+   const dialog = document.getElementById(button.getAttribute('aria-controls'));
+   button.addEventListener('click', () => dialog.showModal());
+ });
+ all('dialog').forEach(dialog => {
+   dialog.addEventListener('click', event => {
+     if (event.target !== dialog) return;
+     const {left, right, top, bottom} = dialog.getBoundingClientRect();
+     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+   });
+ });
+ // Reception sits just below the calling card, within the lobby scene.
+ all('.desk-link').forEach(link => link.addEventListener('click', () => {
+   const downstairs = link.getAttribute('aria-controls') === 'reception';
+   const target = downstairs ? $('#desk-name') : cookie;
+   target.focus({preventScroll:true});
+   lobby.scrollTo({top:downstairs ? $('#reception').offsetTop : 0, behavior:motion.matches ? 'instant' : 'smooth'});
+ }));
+ // The cards can slide a little way across the silver. Releasing the pointer
+ // or scrolling vertically on a phone lets the paper settle back into place.
+ cards.querySelectorAll('.calling-card').forEach(card => {
+   card.addEventListener('pointerdown', start => {
+     if (!start.isPrimary || start.button !== 0 || motion.matches) return;
+     const limit = card.offsetWidth * .16;
+     const clamp = n => Math.max(-limit, Math.min(limit, n));
+     function slide(event) {
+       if (event.pointerId !== start.pointerId) return;
+       const x = clamp(event.clientX - start.clientX);
+       const y = clamp(event.clientY - start.clientY);
+       card.style.translate = x + 'px ' + y + 'px';
+     }
+     card.setPointerCapture(start.pointerId);
+     card.classList.add('held');
+     function tap(event) {
+       if (Math.hypot(event.clientX-start.clientX,event.clientY-start.clientY) < 6) fanCards();
+     }
+     card.addEventListener('pointerup', tap);
+     card.addEventListener('pointermove', slide);
+     card.addEventListener('lostpointercapture', () => {
+       card.removeEventListener('pointerup', tap);
+       card.removeEventListener('pointermove', slide);
+       card.classList.remove('held');
+       card.style.removeProperty('translate');
+     }, {once:true});
+   });
+ });
+ const tray = $('.supper-tray');
+ for (const item of data.supper) {
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'supper-treat';
+   button.setAttribute('aria-label', item.title);
+   button.style.left = item.x + '%';
+   button.style.top = item.y + '%';
+   button.style.width = item.width + '%';
+   button.style.setProperty('--tilt', item.tilt + 'deg');
+   button.style.setProperty('--turn', item.tilt < 0 ? '9deg' : '-9deg');
+   const food = new Image();
+   food.alt = '';
+   food.loading = 'lazy';
+   food.draggable = false;
+   food.src = item.src;
+   if (item.clip) food.style.clipPath = 'url(#' + item.clip + ')';
+   button.append(food);
+   // Add the toss to the idle motion without moving the button's hit area.
+   button.addEventListener('click', () => {
+     if (motion.matches) return;
+     food.animate([
+       { transform:'none' },
+       { transform:'translateY(-21%) rotate(' + (item.tilt < 0 ? 14 : -14) + 'deg)', offset:.38 },
+       { transform:'translateY(2%) rotate(-3deg)', offset:.76 },
+       { transform:'none' }
+     ], { duration:790, easing:'ease-in-out', composite:'add' });
+   });
+   tray.append(button);
+ }
+ // The knob and needle always follow the same stop, including during keyboard navigation.
+ function indicate(floor){
+   if (pending || indicated === floor) return;
+   indicated?.classList.remove('is-pointed');
+   stops.get(indicated)?.classList.remove('is-current');
+   indicated = floor;
+   if (!floor) return dial.style.removeProperty('--needle');
+   floor.classList.add('is-pointed');
+   const mark = stops.get(floor);
+   mark.classList.add('is-current');
+   dial.style.setProperty('--needle',mark.style.getPropertyValue('--angle'));
+ }
+ function reset(){
+   clearTimeout(pending);pending=0;
+   floors.forEach(el=>el.classList.remove('is-lit'));
+   indicate(null);
+   document.body.classList.remove('is-leaving');
+ }
+ function show(focus=true){
+   reset();
+   const up=location.hash==='#lift';
+   document.body.classList.toggle('in-lift',up);
+   $('.monogram').hidden=up;
+   [lift,lobby].forEach(s=>{
+     const active=up===(s===lift);
+     s.classList.toggle('is-active',active);
+     s.inert=!active;
+   });
+   updateTables();
+   document.title=(up?'Select a floor — ':'')+data.name;
+   if(focus) requestAnimationFrame(()=> (up?$('#lift-title'):cookie).focus({preventScroll:true}));
+ }
+ cookie.addEventListener('click',()=>{
+    if(lobby.inert)return;
+    if(!motion.matches) scatterCrumbs();
+    try { history.pushState({fromLobby:true},'','#lift'); } catch { location.hash='lift'; }
+    show();
+ });
+ all('[data-lobby]').forEach(button=>button.addEventListener('click',()=>{
+    if(pending)return;
+    if(history.state?.fromLobby) history.back();
+    else { try { history.replaceState(null,'',location.href.split('#')[0]); } catch {location.hash=''} show(); }
+ }));
+ addEventListener('popstate',()=>show());
+ addEventListener('pageshow',event=>{
+   show(false);
+   // Some browsers restore the lobby's inner scroll position over the fragment on reload.
+   if(!event.persisted && location.hash==='#reception'){
+     requestAnimationFrame(()=>{lobby.scrollTop=$('#reception').offsetTop});
+   }
+ });
+ show(false);
+ function bind(el,floor){
+   const point=()=>indicate(floor);
+   el.addEventListener('focus',point);
+   el.addEventListener('pointermove',point);
+   el.addEventListener('blur',()=>{if(indicated===floor)indicate(null)});
+   el.addEventListener('pointerleave',()=>{
+     if(indicated!==floor)return;
+     const focus=lift.querySelector(':is(.floor,[data-floor]):focus-visible');
+     indicate(focus ? floors.find(f=>f.dataset.level===(focus.dataset.level||focus.dataset.floor)) : null);
+   });
+   if(floor.hasAttribute('data-lobby'))return;
+   el.addEventListener('click',e=>{
+     if(e.button!==0||e.altKey||e.shiftKey||e.metaKey||e.ctrlKey||!window.Doors)return;
+     e.preventDefault();
+     if(pending || lift.inert)return;
+     point();floor.classList.add('is-lit');
+     pending=setTimeout(()=>window.Doors.go(floor.href),motion.matches?35:155);
+   });
+ }
+ floors.forEach(a=>bind(a,a));
+ all('[data-floor]').forEach(a=>bind(a,floors.find(f=>f.dataset.level===a.dataset.floor)));
 })();

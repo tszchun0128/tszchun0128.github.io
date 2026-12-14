@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2a0a10">
   <title>Project — Tori Chow</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/processed/wax-seal.webp">
   <link rel="stylesheet" href="styles.css">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
+  <script src="hotel.js" defer></script>
   <script src="room.js" defer></script>
 </head>
-<body class="room">
+<body class="room correspondence project">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
   <header class="room-head">
     <a class="room-mark" href="index.html" aria-label="Back to the lobby"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320"></a>
@@ -22,15 +21,16 @@
       <a href="work.html" aria-current="page">Selected Work</a>
       <a href="question.html" aria-label="Question mark floor">?</a>
       <a href="unknown.html" aria-label="Double question mark floor">??</a>
-      <a class="to-lift" href="index.html#lift">↑ Lift</a>
+      <a class="to-lift" href="index.html#lift">Lift</a>
     </nav>
+    <button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button>
   </header>
   <main class="room-main" id="project">
     <noscript><p class="lede">This page needs JavaScript to show the project. <a href="work.html">See all selected work.</a></p></noscript>
   </main>
   <footer class="room-foot">
     <span></span>
-    <a href="work.html">← All selected work</a>
+    <a href="work.html">Back to the gallery</a>
   </footer>
 </body>
 </html>

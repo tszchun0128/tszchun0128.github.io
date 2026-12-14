@@ -6,63 +6,426 @@
   <meta name="theme-color" content="#2a0a10">
   <meta name="description" content="Tori Chow — portfolio.">
   <title>Tori Chow</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/processed/lobby-tray.webp">
   <link rel="preload" as="image" href="assets/processed/platter.webp">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Ballet.woff2" crossorigin>
+  <link rel="icon" href="assets/processed/wax-seal.webp">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="hotel.js" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
-<body class="lobby">
+<body class="lobby correspondence">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="cast-edge" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation=".8" result="soft"/>
+  <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.45" k3="-.45"/>
+</filter>
+<g id="sprig" fill="none" stroke="currentColor" stroke-width="1">
+<path d="M58 57C28 58 23 39 32 21M35 48C32 40 35 32 42 32C46 32 45 37 42 36M27 42C21 29 10 38 16 42C19 43 19 40 17 40M32 20Q36 19 37 12Q31 15 32 20ZM47 54Q33 58 31 52T23 50M52 56Q41 52 42 45"/>
+<path fill="currentColor" d="M29 30Q19 26 23 20Q28 24 29 30M29 31Q32 22 39 24Q35 30 29 31M33 49Q27 43 21 46Q27 50 33 49M39 52Q35 43 39 40Q42 45 39 52M45 56Q35 55 32 61Q40 60 45 56"/>
+</g>
+<symbol id="crest" viewBox="0 0 120 68">
+<use href="#sprig"/><use href="#sprig" transform="translate(120 0) scale(-1 1)"/>
+<g fill="none" stroke="currentColor"><ellipse cx="60" cy="33" rx="18" ry="24"/><ellipse cx="60" cy="33" rx="20" ry="26" stroke-width=".6"/></g>
+<path fill="currentColor" d="M60 0l1.5 5L66 6l-4.5 1L60 12l-1.5-5L54 6l4.5-1zM60 57l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+<text x="49" y="39" fill="currentColor" font-family="Georgia,serif" font-size="23">T</text><text x="56" y="45" fill="currentColor" font-family="Georgia,serif" font-size="23" font-style="italic">C</text>
+</symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
+<symbol id="bell" viewBox="0 0 112 80"><g stroke="currentColor" stroke-width="1.7" fill="none">
+<path d="M10 64h92l5 6H5zm5-5h82Q96 22 56 20Q16 22 15 59zm-2 0h86v4H13zM52 20v-6h8v6M48 14c-4-8 20-8 16 0z"/>
+<path stroke-width="1" d="M18 56Q24 23 56 23M42 28Q31 34 29 45M75 29Q87 36 90 54M71 29Q81 35 85 53M69 31Q78 38 80 52M67 33Q73 39 76 51M65 36Q69 42 71 50M62 40l4 10M16 55h79M11 67h90"/>
+<path d="M14 16l2 8 7 2-7 2-2 8-2-8-7-2 7-2zm76-15 2 10 9 2-9 2-2 10-2-10-9-2 9-2z" fill="currentColor"/></g></symbol>
+<symbol id="swash" viewBox="0 0 160 34"><g fill="none" stroke="currentColor" stroke-width="1.1"><path id="sw" d="M1 19C17 1 49 36 59 17C64 9 51 9 54 16C61 28 91 5 70 6C61 7 66 22 80 27M27 21Q45 31 52 23M59 24Q66 23 70 27"/><use href="#sw" transform="translate(160) scale(-1 1)"/></g><path fill="currentColor" d="M80 8l1 7 5 2-5 1-1 6-1-6-5-1 5-2z"/></symbol>
+<!-- Hand-drawn harbour postage and the hotel's circular cancellation. -->
+<symbol id="harbour-post" viewBox="0 0 256 132">
+  <g transform="translate(145 4) rotate(3 51 60)">
+    <rect x="0" y="0" width="104" height="120" fill="#fff5de" stroke="#b49a71" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="5" y="5" width="94" height="110" fill="#88342d"/>
+    <g stroke="#fce7c6" fill="none">
+      <path d="M8 8h88v104H8zM11 11h82v79H11zM8 93h88" stroke-width="1.3"/>
+      <path d="M15 15h74v71H15z" stroke-width=".7"/>
+      <circle cx="74" cy="31" r="8.5" fill="#fce7c6"/>
+      <path d="M15 60l15-10 8 4 10-12 17 11 11-5 6 3 7-4M15 64h74M16 67h71M16 70h68M16 75h72M18 81h68M15 84h74" stroke-width="1.1"/>
+      <path d="M17 53l11-7 8 3m30 5 10-3 12 4m-67 2h64M15 59h74M15 61h65M19 77h68M21 79h60" stroke-width=".7"/>
+      <path d="M19 30q5-2 9 3 1-5 7-6m-8-5q4-2 7 1 2-4 6-4" stroke-width="1.5"/>
+      <g stroke-width="1.8" fill="#88342d">
+        <path d="M33 44v25m22-49v54m14-32v27"/>
+        <path d="M54 24Q39 31 37 60l19 3zM32 40Q23 50 23 61l11 2zM67 37q12 6 14 19L66 61z" fill="#fce7c6"/>
+        <path d="M17 65q38 13 69-3l-8 12-47 3Z"/>
+      </g>
+      <path d="M34 54l22 3m-21-9 20 3m-20-9 20 3m-16-9 16 3m-13-9 13 3M24 49l10 2m-12 3 12 2m-12 3 12 2m31-6 16-4m-16-1 14-4m-14-1 10-3" stroke="#88342d" stroke-width="1.6"/>
+      <path d="M23 69q32 9 58-2m-55 4q29 8 51-1" stroke-width="1"/>
+    </g>
+    <text x="52" y="106" text-anchor="middle" font-family="Georgia,serif" letter-spacing="1" font-size="10.5" fill="#ffedd1">HONG KONG</text>
+  </g>
+  <g transform="rotate(-10 118 73)" opacity=".93">
+    <g fill="none" stroke="currentColor">
+      <path id="postal-wave" d="M5 55C29 42 51 67 82 55" stroke-width="1.8"/>
+      <use href="#postal-wave" y="8"/><use href="#postal-wave" y="16"/><use href="#postal-wave" y="24"/><use href="#postal-wave" y="32"/>
+      <circle cx="125" cy="70" r="48" stroke-width="2.5"/>
+      <circle cx="125" cy="70" r="44" stroke-width="1.1"/>
+      <circle cx="125" cy="70" r="30" stroke-width="1.6"/>
+      <path id="hk-crown" d="M89 70a36 36 0 1 1 72 0" stroke="none"/>
+      <path id="hk-base" d="M85 70a40 40 0 0 0 80 0" stroke="none"/>
+      <path d="M103 54h44m-44 32h44" stroke-width="1.5"/>
+    </g>
+    <g text-anchor="middle" font-family="Georgia,serif" fill="currentColor">
+      <text font-size="10.6" letter-spacing="1.7"><textPath href="#hk-crown" startOffset="50%">HONG KONG</textPath></text>
+      <text font-size="9.8" letter-spacing="2.2"><textPath href="#hk-base" startOffset="50%">AIR MAIL</textPath></text>
+      <text x="125" y="78" font-size="22" font-style="normal" letter-spacing="1">T.C.</text>
+      <path d="m88 66 1.4 3 3.2 1-3.2 1-1.4 3-1.4-3-3-1 3-1Zm74 0 1.4 3 3.2 1-3.2 1-1.4 3-1.4-3-3-1 3-1Z"/>
+    </g>
+  </g>
+</symbol>
+</defs></svg>
+
+  <header class="house"><span class="time"><svg class="orn sun " aria-hidden="true"><use href="#sun"/></svg>Hong Kong <time data-clock></time></span><button type="button" class="monogram" aria-label="Read a note from Tori" aria-haspopup="dialog" aria-controls="night-note"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false"></button><button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button></header>
   <main class="stage">
-
-    <!-- 1 · ARRIVAL ─────────────────────────────────── -->
-    <section class="scene arrival is-active" id="arrival" aria-labelledby="guest-name">
-      <div class="arrival-cloth" aria-hidden="true"></div>
-      <p class="arrival-bio" data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p>
-
-      <div class="platter" id="platter">
-        <img class="platter-img" src="assets/processed/platter.webp" alt="" width="1432" height="765">
-        <div class="calling-card">
-          <h1 class="card-name" id="guest-name" data-content="name">Tori Chow</h1>
-        </div>
-        <button class="cookie" id="enter" type="button">
-          <img src="assets/processed/cookie.webp" alt="" width="900" height="615" draggable="false">
-          <span class="cookie-text" data-content="enterLabel">Enter</span>
+   <section class="arrival scene is-active" id="arrival" aria-labelledby="guest-name">
+    <div class="cloth"></div>
+    <div class="welcome-table">
+      <div class="letter"><div class="note"><p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p><span class="signature" data-content="name">Tori Chow</span></div>
+        <button type="button" class="postmark" aria-label="Read Tori Chow’s biography" aria-haspopup="dialog" aria-controls="letter">
+          <svg class="orn post" aria-hidden="true"><use href="#harbour-post"/></svg>
         </button>
       </div>
-
-      <p class="arrival-hint" aria-hidden="true">Kindly take the cookie</p>
-    </section>
-
-    <!-- 2 · ELEVATOR ────────────────────────────────── -->
-    <section class="scene lift" id="lift" aria-labelledby="lift-title" tabindex="-1" inert>
-      <div class="lift-car" aria-hidden="true"></div>
-      <button class="seal-return" id="back" type="button" aria-label="Back to the lobby">
+      <button type="button" class="envelope" aria-label="Open the letter" aria-haspopup="dialog" aria-controls="night-note">
         <img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false">
       </button>
-      <div class="lift-column">
-        <div class="lift-dial" aria-hidden="true">
-          <img src="assets/processed/floor-dial.webp" alt="" width="900" height="445">
-          <span class="dial-needle"></span>
-          <span class="dial-hub"></span>
+      <div class="platter" id="platter">
+        <div class="tray-rock">
+          <div class="tray-setting">
+            <img class="platter-img" src="assets/processed/lobby-tray.webp" alt="" width="1716" height="917" draggable="false">
+            <button type="button" class="tray-tip" aria-label="Tip the silver tray"></button>
+            <div class="calling-cards">
+              <div class="calling-card back-card" aria-hidden="true"></div>
+              <div class="calling-card front-card">
+                <button type="button" class="card-fan" aria-label="Fan the calling cards"></button>
+                <h1 class="card-name" id="guest-name" data-content="name">Tori Chow</h1>
+              </div>
+            </div>
+            <button class="cookie" id="enter" type="button">
+              <img src="assets/processed/cookie.webp" alt="" width="900" height="615" draggable="false">
+              <span class="cookie-text" data-content="enterLabel">Enter</span>
+            </button>
+          </div>
         </div>
-        <h1 class="lift-title" id="lift-title">Select a floor</h1>
-
+      </div>
+      <div class="hint">
+        <span data-content="cookieHint">Please have a cookie!</span>
+        <span class="cookie-signoff" data-content="cookieSignoff">-t</span>
+      </div>
+      <button class="desk-link" type="button" aria-controls="reception">Reception <span aria-hidden="true">↓</span></button>
+    </div>
+    <section id="reception" aria-labelledby="desk-name">
+      <h2 id="desk-name" tabindex="-1">Reception</h2>
+      <div class="desk-marble" aria-hidden="true">
+        <!-- Turn adjacent pairs of slabs to vary the direction of the veins. -->
+        <svg viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMin slice" focusable="false">
+          <pattern id="marble" width="400" height="400" patternUnits="userSpaceOnUse">
+            <image id="stone" href="assets/processed/reception-stone.jpg" width="200" height="200"/>
+            <use href="#stone" transform="translate(400 200) rotate(180)"/>
+            <use href="#stone" transform="translate(0 200) rotate(90) scale(1 -1)"/>
+            <use href="#stone" transform="translate(400 400) rotate(-90) scale(1 -1)"/>
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#marble)"/>
+        </svg>
+      </div>
+      <div class="writing-table">
+        <!-- The outlines follow the original photographs in their native pixel coordinates. -->
+        <button type="button" class="desk-lamp" aria-label="Dim and relight the lamp">
+          <svg viewBox="252 108 258 507" focusable="false">
+            <clipPath id="lamp-outline">
+              <path d="M373 134 C299 146 258 205 254 263 Q250 332 290 369
+                C308 389 333 406 346 421 Q360 439 357 475 L357 510 H365 L366 452
+                C364 417 348 411 318 385 C281 355 259 327 262 265 C265 204 307 151 375 140 Z"/>
+              <path d="M351 507 C352 476 353 450 318 452 Q313 445 309 446 Q305 440 299 438
+                Q292 433 301 424 C307 421 304 436 316 431 Q344 421 353 469 L357 508 Z"/>
+              <path d="M374 133 Q382 102 388 112 Q405 134 394 144 L395 155 L400 158
+                Q409 161 414 172 Q424 173 424 181 C443 208 440 214 472 226 Q505 243 508 276
+                Q503 305 496 298 C483 314 465 302 458 297 Q454 296 450 299 L442 298
+                Q412 318 384 299 Q381 297 373 300 Q368 302 362 298 Q330 315 307 294
+                L299 295 L294 293 Q278 306 274 294 Q265 276 268 265 Q273 232 319 217
+                Q335 212 350 183 Q348 176 359 173 Q361 164 375 158 L378 147 Q373 139 374 133 Z"/>
+              <path d="M351 507 H367 Q371 508 368 514 Q366 519 373 524 L384 527
+                L396 539 L401 547 C445 550 458 558 456 601 C451 615 282 615 268 601
+                C263 562 277 552 318 547 L326 536 L335 527 L347 525 Q356 521 351 507 Z"/>
+            </clipPath>
+            <image href="assets/processed/reception-lamp.jpg" width="735" height="736" clip-path="url(#lamp-outline)"/>
+            <radialGradient id="shade-dim">
+              <stop stop-color="#6e2806" stop-opacity=".32"/>
+              <stop offset=".65" stop-color="#8c3b08" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#8c3b08" stop-opacity="0"/>
+            </radialGradient>
+            <ellipse class="shade-dimmer" cx="386" cy="253" rx="135" ry="75" fill="url(#shade-dim)"
+              opacity="0" clip-path="url(#lamp-outline)"/>
+          </svg>
+          <span class="moth" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <button type="button" class="desk-candle" aria-label="Blow on the candle">
+          <svg viewBox="0 0 500 910" focusable="false" aria-hidden="true">
+            <defs>
+              <linearGradient id="wick-light" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#ffb658"/>
+                <stop offset=".26" stop-color="#ffeb96"/>
+                <stop offset=".67" stop-color="#fffde4"/>
+                <stop offset=".89" stop-color="#ffb54f"/>
+                <stop offset="1" stop-color="#f67f47"/>
+              </linearGradient>
+            </defs>
+            <clipPath id="candle-outline">
+              <path d="M369 176 Q374 150 385 154 Q390 154 405 180
+                Q413 185 418 173 Q437 182 424 189 Q420 218 430 243 L424 250
+                Q423 285 428 291 L425 301 Q433 315 429 327 Q427 350 451 362 L466 377
+                Q481 381 481 409 L484 437 Q491 449 490 470 Q500 501 488 502 L488 537
+                Q485 551 475 542 L466 540 L465 515 Q457 508 466 494 L460 480
+                Q446 475 455 447 L454 431 C438 438 407 453 406 471 Q401 536 412 554
+                Q439 596 395 603 Q367 623 395 656 Q420 680 388 695 Q369 722 399 744
+                Q417 758 404 773 L413 785 Q447 777 445 788 C514 790 622 806 615 840
+                Q614 857 579 875 C558 956 194 956 159 875 C57 831 199 800 304 790
+                L321 774 Q301 760 328 741 Q352 717 327 692 Q297 675 328 650
+                Q346 611 308 599 C275 584 311 567 307 516 L304 472
+                Q302 453 251 431 L264 426 Q262 408 279 402 L271 393 L289 367 Q294 356 286 344
+                Q277 327 291 266 L295 184 Q289 180 291 163 L282 129 L307 156 L317 161
+                Q309 126 338 151 L342 174 Q355 172 359 181 Z"/>
+            </clipPath>
+            <!-- Both motions pivot at the wick. Only the wax and holder are clipped. -->
+            <g transform="translate(263 128)">
+              <g class="candle-breeze">
+                <g class="candle-flame">
+                  <path d="M0 -123 C-8 -103 -28 -33 -11 0 Q-3 9 11 -2 C28 -26 8 -81 0 -123Z" fill="url(#wick-light)"/>
+                  <path d="M-2 -72 C-13 -38 -14 -11 0 -4 C13 -11 7 -48 -2 -72Z" fill="#ffffe5"/>
+                </g>
+              </g>
+            </g>
+            <g class="candle-wax" transform="translate(-120 -29)">
+              <image href="assets/processed/reception-candle.jpg" width="736" height="991" clip-path="url(#candle-outline)"/>
+            </g>
+          </svg>
+        </button>
+        <div class="postcard" aria-hidden="true"></div>
+        <button type="button" class="folded-note" aria-haspopup="dialog" aria-controls="night-note" aria-label="Read the folded note">
+          <span>For the guest</span>
+        </button>
+        <button type="button" class="hotel-key" data-key="jewel" aria-label="Collect the jewelled key">
+          <img src="assets/processed/key-jewel.webp" alt="" draggable="false">
+        </button>
+        <button type="button" class="desk-bell" aria-label="Ring the reception bell">
+          <!-- Separate renders from the 3D study let the striker slide into its collar. -->
+          <svg viewBox="0 0 650 676" aria-hidden="true" focusable="false">
+            <image href="assets/processed/tc-bell-base.webp" x="2" y="393" width="646" height="282"/>
+            <g class="bell-dome">
+              <image class="bell-plunger" href="assets/processed/tc-bell-plunger.webp" x="249" y="4" width="152" height="114"/>
+              <image href="assets/processed/tc-bell-dome.webp" x="45" y="107" width="561" height="397"/>
+            </g>
+          </svg>
+          <span class="chime" aria-hidden="true"></span>
+          <span class="chime" aria-hidden="true"></span>
+          <span class="chime" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button class="desk-link" type="button" aria-controls="arrival"><span aria-hidden="true">↑</span> Lobby</button>
+    </section>
+   </section>
+   <section class="lift scene" id="lift" aria-labelledby="lift-title" inert>
+    <div class="cloth"></div>
+    <div class="letter">
+      <div class="directory">
+        <h3 class="cap">Floor Directory</h3>
+        <a href="profile.html" data-floor="4"><span>4</span><em></em>Rooms: About Me</a>
+        <a href="work.html" data-floor="3"><span>3</span><em></em>Gallery: Selected Work</a>
+        <a href="question.html" data-floor="2"><span>2</span><em></em>Rooms: ?</a>
+        <a href="unknown.html" data-floor="1"><span>1</span><em></em>Rooms: ??</a>
+        <button type="button" data-floor="L" data-lobby><span>L</span><em></em>Lobby</button>
+      </div>
+    </div>
+    <button class="seal-return" id="back" type="button" data-lobby aria-label="Back to the lobby">
+      <img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false"><span>Lobby</span>
+    </button>
+    <h2 class="lift-title" id="lift-title" tabindex="-1">Select a floor</h2>
+    <div class="lift-column">
+        <!-- The Crest uses the panel’s actual brass, scrollwork, screws and button cap. -->
+        <svg class="lift-dial" aria-hidden="true" focusable="false" viewBox="0 0 680 340">
+          <defs>
+            <image id="dial-casting" href="assets/processed/brass-plaque-blank.webp" width="1145" height="1374"/>
+            <clipPath id="dial-capClip"><circle r="60"/></clipPath>
+            <clipPath id="dial-boltClip"><circle r="23"/></clipPath>
+            <g id="dial-cap"><g clip-path="url(#dial-capClip)"><use href="#dial-casting" x="-367" y="-442"/></g></g>
+            <g id="dial-bolt"><g clip-path="url(#dial-boltClip)"><use href="#dial-casting" x="-242" y="-327"/></g></g>
+            <pattern id="dial-metal" width="420" height="178" patternUnits="userSpaceOnUse" viewBox="320 284 470 95" preserveAspectRatio="none">
+             <use href="#dial-casting"/>
+            </pattern>
+            <pattern id="dial-brushed" width="340" height="102" patternUnits="userSpaceOnUse" viewBox="496 394 349 98" preserveAspectRatio="none">
+             <use href="#dial-casting"/>
+            </pattern>
+            <linearGradient id="dial-gilt" x1="0" y1="0" x2=".24" y2="1">
+             <stop stop-color="#ffe2a5"/><stop offset=".07" stop-color="#926038"/><stop offset=".23" stop-color="#ca9155"/><stop offset=".34" stop-color="#ffdda0"/><stop offset=".47" stop-color="#a56c3e"/><stop offset=".8" stop-color="#6c3e20"/><stop offset=".93" stop-color="#cc9355"/><stop offset="1" stop-color="#6a3c22"/>
+            </linearGradient>
+            <linearGradient id="dial-edge">
+             <stop stop-color="#5c351f"/><stop offset=".11" stop-color="#f7ca81"/><stop offset=".2" stop-color="#9f6d49"/><stop offset=".36" stop-color="#edba75"/><stop offset=".6" stop-color="#8e512e"/><stop offset=".86" stop-color="#e8b36e"/><stop offset="1" stop-color="#7a4021"/>
+            </linearGradient>
+            <linearGradient id="dial-rail" x2="0" y2="1">
+             <stop stop-color="#3b2010"/><stop offset=".09" stop-color="#986332"/><stop offset=".22" stop-color="#ffe0a1"/><stop offset=".34" stop-color="#b37a44"/><stop offset=".52" stop-color="#845432"/><stop offset=".72" stop-color="#61391e"/><stop offset=".86" stop-color="#90522d"/><stop offset="1" stop-color="#2d1509"/>
+            </linearGradient>
+            <linearGradient id="dial-needleGold">
+             <stop stop-color="#5e371d"/><stop offset=".23" stop-color="#c78e50"/><stop offset=".47" stop-color="#ffeba4"/><stop offset=".5" stop-color="#f9d99f"/><stop offset=".51" stop-color="#9b5928"/><stop offset=".83" stop-color="#b0814a"/><stop offset="1" stop-color="#3b1c0c"/>
+            </linearGradient>
+            <linearGradient id="dial-shade" x2=".13" y2="1">
+             <stop stop-color="#f6be7944"/><stop offset=".54" stop-color="#58260c00"/><stop offset="1" stop-color="#16080199"/>
+            </linearGradient>
+            <radialGradient id="dial-ball" cx=".66" cy=".25" r=".81">
+             <stop stop-color="#fff7cd"/><stop offset=".27" stop-color="#d9a769"/><stop offset=".73" stop-color="#976337"/><stop offset=".9" stop-color="#5c321b"/><stop offset="1" stop-color="#2b1209"/>
+            </radialGradient>
+            <filter id="dial-shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#1e0a02" flood-opacity=".86"/></filter>
+            <filter id="dial-bevel" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#1e0a02" flood-opacity=".96"/></filter>
+            <g id="dial-scroll">
+             <path id="dial-bough" d="M0 0C-35-4-51-34-84-19C-98-13-94 3-83-3C-77-7-80-12-84-11M-42-12Q-60-29-57-37M-32-10C-61-11-51 9-69 7M-66-23Q-92-32-114-8M-54-18Q-77-9-65-4" fill="none" stroke="url(#dial-gilt)" stroke-width="4" stroke-linecap="round"/>
+             <path fill="url(#dial-gilt)" d="M-120-4Q-111-18-96-18Q-104-4-120-4M-42-13Q-48-29-32-30Q-42-26-42-13M-58-39Q-54-32-56-26Q-62-30-58-39M-72-23Q-83-26-79-34Q-70-33-72-23"/>
+            </g>
+            <g id="dial-flower" filter="url(#dial-bevel)">
+             <use href="#dial-scroll"/><use href="#dial-scroll" transform="scale(-1 1)"/>
+             <g id="dial-leaf" fill="url(#dial-gilt)" stroke="#542e19" stroke-width="1">
+              <path d="M0-2Q-21-36-3-59L0-67L3-59Q21-36 0-2M-3-4Q-12-31-28-26Q-35-23-31-17Q-23-26-3-4M-1 6Q-8 28-25 16Q-9 19-1 6M0 6L7 22L0 33L-7 22Z"/>
+              <path d="M-5-7Q-16-20-14-36Q-24-47-28-37Q-22-39-20-31Q-17-14-5-7"/>
+             </g>
+             <use href="#dial-leaf" transform="scale(-1 1)"/>
+             <path d="M0-51V-10" stroke="#5b3519" stroke-width="2"/><circle r="7" fill="url(#dial-ball)"/>
+            </g>
+            <clipPath id="dial-crownCrop"><rect x="142" y="25" width="860" height="350"/></clipPath>
+            <linearGradient id="dial-fadeBottom" x2="0" y2="1">
+             <stop offset="0" stop-color="white"/>
+             <stop offset=".80" stop-color="white"/>
+             <stop offset=".99" stop-color="black"/>
+            </linearGradient>
+            <mask id="dial-seamless"><rect width="680" height="163" fill="url(#dial-fadeBottom)"/></mask>
+            <clipPath id="dial-rails"><path d="M40 123H85V305H40ZM595 123H640V305H595Z"/></clipPath>
+            <path id="dial-arch" d="M-175 0A175 175 0 0 1 175 0Z"/>
+          </defs>
+          <path d="M51 124H629V305H51Z" fill="url(#dial-metal)"/>
+          <path d="M51 124H629V305H51Z" fill="url(#dial-shade)"/>
+          <g clip-path="url(#dial-rails)"><use href="#dial-casting" transform="translate(340 123) scale(.72) translate(-572 -325)"/></g>
+          <g mask="url(#dial-seamless)">
+            <g transform="translate(340 8) scale(.72 .47) translate(-572 -47)" clip-path="url(#dial-crownCrop)"><use href="#dial-casting"/></g>
+          </g>
+          <g filter="url(#dial-bevel)">
+            <use href="#dial-bolt" transform="translate(102.5 139.6) scale(.8)"/>
+            <use href="#dial-bolt" transform="translate(577.5 139.6) rotate(95) scale(.8)"/>
+          </g>
+          <use href="#dial-flower" transform="translate(112 232) rotate(-90) scale(.43 .51)"/>
+          <use href="#dial-flower" transform="translate(568 232) rotate(90) scale(.43 .51)"/>
+          <g transform="translate(340 300)">
+            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <use href="#dial-arch" fill="url(#dial-brushed)" stroke="#241106" stroke-width="14.07"/>
+              <use href="#dial-arch" stroke="url(#dial-gilt)" stroke-width="11.39"/>
+              <use href="#dial-arch" stroke="url(#dial-edge)" stroke-width="6.03" opacity=".56"/>
+              <use href="#dial-arch" stroke="url(#dial-metal)" stroke-width="9.38" opacity=".42"/>
+              <use href="#dial-arch" stroke="#ffe0a3" stroke-width="1.474" opacity=".56" y="-2"/>
+            </g>
+            <path d="M-167 0A167 167 0 0 1 167 0Z" fill="url(#dial-shade)" stroke="#291305" stroke-width="4"/>
+            <path d="M-161 0A161 161 0 0 1 161 0" fill="none" stroke="#cc9962" stroke-width="2"/>
+            <g stroke="#e7b773">
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(-81)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(-72)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(-63)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(-54)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(-45)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(-36)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(-27)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(-18)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(-9)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(0)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(9)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(18)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(27)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(36)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(45)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(54)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(63)"/>
+              <path d="M0 -157v5" stroke-width="1.8" transform="rotate(72)"/>
+              <path d="M0 -157v12" stroke-width="3.6" transform="rotate(81)"/>
+            </g>
+            <path d="M-91 0A91 91 0 0 1 91 0" fill="none" stroke="#2c140b" stroke-width="4"/>
+            <path d="M-89 0A89 89 0 0 1 89 0" fill="none" stroke="#b68656" stroke-width="2"/>
+            <g class="dial-number" style="--angle:-72deg"><text y="15.27">L</text><circle cy="-83" r="4"/></g>
+            <g class="dial-number" style="--angle:-36deg"><text y="15.27">1</text><circle cy="-83" r="4"/></g>
+            <g class="dial-number" style="--angle:0deg"><text y="15.27">2</text><circle cy="-83" r="4"/></g>
+            <g class="dial-number" style="--angle:36deg"><text y="15.27">3</text><circle cy="-83" r="4"/></g>
+            <g class="dial-number" style="--angle:72deg"><text y="15.27">4</text><circle cy="-83" r="4"/></g>
+          </g>
+          <g filter="url(#dial-shadow)">
+            <rect x="40" y="293" width="600" height="18" rx="5" fill="url(#dial-rail)"/>
+            <rect x="30" y="303" width="620" height="20" rx="6" fill="url(#dial-rail)"/>
+            <rect x="33" y="305" width="614" height="14" rx="4" fill="url(#dial-brushed)" opacity=".39"/>
+          </g>
+          <g transform="translate(340 300)">
+            <g class="dial-needle">
+              <path filter="url(#dial-bevel)" d="M0 -96L-12 -64L-6 -65L-9 0H9L6 -65L12 -64Z" fill="url(#dial-needleGold)" stroke="#291204" stroke-width="1.6"/>
+            </g>
+            <g filter="url(#dial-shadow)"><use href="#dial-cap" transform="scale(.48)"/></g>
+          </g>
+        </svg>
         <nav class="lift-panel" aria-label="Floors">
-          <img class="lift-panel-img" src="assets/processed/brass-plaque-4.webp" alt="" width="1145" height="1374">
-          <a class="floor" style="--row: 0" href="profile.html" data-angle="52deg"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label">About Me</span></a>
-          <a class="floor" style="--row: 1" href="work.html" data-angle="18deg"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Selected Work</span></a>
-          <a class="floor" style="--row: 2" href="question.html" data-angle="-15deg" aria-label="Question mark"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label" aria-hidden="true">?</span></a>
-          <a class="floor" style="--row: 3" href="unknown.html" data-angle="-51deg" aria-label="Double question mark"><span class="floor-knob" aria-hidden="true"></span><span class="floor-label" aria-hidden="true">??</span></a>
+          <a class="floor" data-level="4" href="profile.html" aria-label="4 About Me">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">About Me</span>
+          </a>
+          <a class="floor" data-level="3" href="work.html" aria-label="3 Selected Work">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Selected Work</span>
+          </a>
+          <a class="floor" data-level="2" href="question.html" aria-label="2 Question mark">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label mystery">?</span>
+          </a>
+          <a class="floor" data-level="1" href="unknown.html" aria-label="1 Double question mark">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label mystery">??</span>
+          </a>
+          <button class="floor" type="button" data-level="L" data-lobby aria-label="L Lobby">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Lobby</span>
+          </button>
         </nav>
       </div>
-    </section>
-
-    <div class="fade-out" aria-hidden="true"></div>
+   </section>
+   <div class="fade-out" aria-hidden="true"></div>
   </main>
+  <dialog id="night-note" aria-label="A note from Tori" aria-describedby="night-message night-signoff night-count">
+    <form method="dialog"><button aria-label="Close note">×</button></form>
+    <div class="note-ornament" aria-hidden="true"><svg class="orn"><use href="#bell"/></svg></div>
+    <p id="night-message" data-content="nightNote">The night clerk keeps a room
+no guest can book by name.
+Five keys lie tucked about the house.
+Find them all, then ring the bell.</p>
+    <p id="night-signoff" data-content="nightSignoff">- t</p>
+    <p id="night-count"></p>
+  </dialog>
+  <dialog aria-label="About Tori Chow" id="letter"><form method="dialog"><button aria-label="Close biography">×</button></form><svg class="orn crest " aria-hidden="true"><use href="#crest"/></svg><div class="note"><p class="cap">Hong Kong</p><p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p><span class="signature" data-content="name">Tori Chow</span></div><a href="profile.html">About Me</a></dialog>
+  <dialog id="supper-room" aria-labelledby="supper-title">
+    <form method="dialog"><button aria-label="Close the supper stash">×</button></form>
+    <div class="supper-scene">
+      <h2 id="supper-title">
+        <svg class="supper-moon" viewBox="0 0 108 44" aria-hidden="true" fill="currentColor">
+          <path d="M57 3A19 19 0 1 0 72 30A18 18 0 0 1 57 3Z"/>
+          <path d="M67 7Q68 14 73 15Q68 16 67 23Q66 16 61 15Q66 14 67 7M20 17Q21 23 25 24Q21 25 20 31Q19 25 15 24Q19 23 20 17M92 15Q93 21 97 22Q93 23 92 29Q91 23 87 22Q91 21 92 15"/>
+          <circle cx="33" cy="10" r="1.3"/><circle cx="79" cy="33" r="1.3"/>
+        </svg>
+        <span class="cap">The Night Clerk’s</span>
+        <span class="supper-word">Supper</span>
+        <em>Stash</em>
+      </h2>
+      <div class="supper-tray" role="group" aria-label="Treats on the silver platter">
+        <img class="supper-silver" src="assets/processed/supper-tray.webp" width="1085" height="1449" alt="" draggable="false" loading="lazy">
+      </div>
+      <form method="dialog" class="desk-return"><button>← Back to reception</button></form>
+    </div>
+  </dialog>
+  <!-- Clip the original food photographs at the edges of the pastries. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <clipPath id="jam-cut" clipPathUnits="objectBoundingBox"><path transform="scale(0.001358696 0.001358696)" d="M294 98 306 99 316 105 323 113 326 120 335 129 346 153 354 161 365 165 378 160 380 154 384 153 384 146 392 133 392 129 401 111 414 101 434 101 447 105 449 108 459 113 466 122 472 118 478 110 484 107 485 104 499 99 512 99 531 104 538 110 550 139 560 139 568 136 588 136 598 140 608 149 612 159 616 163 616 177 612 198 642 207 651 214 651 217 657 224 660 234 659 246 647 270 666 287 674 307 674 318 669 329 663 336 653 342 650 347 650 350 655 354 661 368 659 393 646 407 617 420 615 419 612 422 611 432 616 446 616 462 613 472 606 483 587 492 555 495 552 498 552 520 549 537 545 547 538 556 519 565 484 566 480 591 472 605 463 615 442 623 424 621 413 622 408 626 399 644 384 652 363 653 354 650 345 642 335 626 326 621 317 621 306 625 291 625 278 620 268 612 268 609 261 600 258 590 258 571 254 565 214 565 196 556 186 543 183 533 185 517 184 504 180 501 161 501 143 498 124 485 117 474 113 459 113 444 115 436 120 429 121 422 95 418 87 414 73 398 69 384 70 371 77 361 80 351 67 340 60 321 59 308 64 297 84 282 83 275 76 267 70 255 70 238 82 223 94 217 116 213 118 202 113 184 113 174 117 166 120 165 133 150 146 145 164 144 180 147 181 134 185 122 197 109 200 109 213 100 230 99 241 102 251 109 255 109 262 116 265 116 280 103Z"/></clipPath>
+    <clipPath id="waffle-cut" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001358696 0.001358696)" d="M344 73 351 74 358 79 361 84 363 84 363 86 365 86 365 88 376 98 376 100 381 103 390 101 391 97 394 97 394 94 397 93 397 91 410 86 425 86 435 90 441 96 443 104 452 104 456 106 462 106 487 96 505 98 513 101 519 107 524 118 524 124 526 125 525 133 528 136 531 136 533 141 545 142 548 140 560 139 573 144 578 151 580 174 583 180 590 185 594 191 617 198 627 207 634 222 634 244 636 248 641 253 645 253 647 256 652 257 661 270 662 280 660 287 650 299 646 300 640 306 641 316 648 323 672 330 673 332 673 339 671 341 672 359 670 365 667 371 654 382 656 390 667 396 672 402 673 424 660 440 655 443 645 445 640 452 642 485 640 498 634 510 625 516 607 518 600 524 599 539 602 544 602 555 592 575 587 577 584 582 576 587 566 587 556 583 549 583 541 586 534 595 534 608 530 614 528 624 519 629 493 631 486 629 469 619 455 621 445 630 443 634 444 646 442 650 439 652 437 657 429 659 424 665 418 665 416 663 406 661 404 657 387 648 372 632 367 631 359 632 355 639 343 650 337 654 326 657 311 654 298 647 287 634 280 621 274 617 264 618 252 628 241 629 238 631 226 631 214 623 204 596 198 586 190 582 180 588 166 589 159 586 150 577 149 571 146 567 146 543 144 531 127 521 114 519 111 515 106 514 97 503 96 496 101 480 102 465 91 455 86 454 82 449 80 449 77 443 77 438 73 432 73 428 84 404 85 393 82 388 78 386 67 374 63 359 64 351 69 344 78 338 90 335 99 326 99 318 96 311 73 303 66 295 65 285 75 268 81 266 81 264 85 261 95 257 100 251 104 237 103 216 108 206 114 200 118 200 122 196 128 194 129 191 142 188 154 180 159 173 162 154 170 143 175 140 177 142 177 139 183 138 184 136 186 137 190 134 206 134 216 129 224 117 228 107 237 99 246 99 247 97 248 99 251 99 250 97 256 98 255 96 261 93 272 97 283 107 295 109 312 102 313 90 315 86 325 80 327 76 334 76 337 74 344 75Z"/></clipPath>
+    <clipPath id="truffle-cut" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001358696 0.001358696)" d="M389 97 396 97 400 99 415 119 422 122 428 122 449 112 456 112 460 114 463 117 464 123 474 142 480 145 488 145 512 141 520 148 525 175 528 179 535 183 559 184 567 188 570 198 566 221 569 228 573 231 599 237 603 240 605 244 605 252 597 272 598 281 600 285 625 298 628 302 629 310 613 332 613 339 614 343 617 344 624 351 624 353 635 362 636 370 634 375 630 377 614 394 614 403 621 411 625 420 628 422 629 431 624 438 617 440 615 443 605 448 602 455 608 477 611 481 611 486 607 493 582 500 579 504 577 511 580 519 582 535 576 544 551 546 544 549 541 553 539 580 536 586 528 590 504 587 495 590 492 593 491 601 486 608 484 618 475 625 468 625 465 622 458 621 450 616 441 617 438 619 433 629 428 633 426 639 420 644 411 644 394 632 391 628 383 628 380 629 380 631 373 638 371 638 365 646 361 648 354 648 347 643 346 639 333 625 323 624 320 628 309 633 306 637 299 638 290 632 279 611 269 609 248 618 240 616 236 610 235 603 227 585 222 582 198 585 193 583 188 578 187 548 181 541 162 538 157 539 150 535 147 528 152 504 149 492 143 488 122 483 118 475 118 470 128 449 128 444 124 435 104 421 103 411 119 392 119 380 105 365 101 363 100 353 104 347 109 345 122 332 123 322 119 319 112 306 109 304 108 296 114 288 122 285 127 280 134 277 137 272 138 264 136 262 132 247 132 238 138 231 163 224 167 220 169 216 169 200 167 191 171 184 179 181 186 182 192 180 202 180 205 178 210 172 212 152 215 150 217 145 222 142 228 141 248 146 258 144 261 141 264 132 268 128 272 117 277 114 285 114 303 124 308 124 317 120 318 116 331 99 342 99 358 114 366 115 372 113Z"/></clipPath>
+    <clipPath id="pretzel-cut" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001360544 0.001179245)" d="M426 0 438 0 436 1 438 3 448 2 451 0 468 0 468 8 470 10 479 9 475 0 497 0 500 2 505 1 515 3 524 7 530 6 538 10 546 11 547 13 550 13 550 15 554 15 556 18 560 18 560 20 576 26 581 33 585 31 597 38 597 40 602 42 602 44 609 47 608 56 616 57 617 53 622 55 632 64 628 66 628 69 632 72 637 71 638 69 644 78 652 84 655 91 661 96 665 104 672 111 672 114 676 116 675 118 679 122 682 131 685 131 683 134 690 149 691 146 693 148 696 164 699 168 702 168 705 176 705 185 708 187 727 273 727 288 729 292 730 309 732 312 733 352 735 354 735 443 733 444 733 455 722 489 709 507 709 511 706 514 698 542 701 556 717 577 727 601 727 624 719 649 715 653 709 665 702 672 693 676 677 676 644 670 621 670 607 676 592 692 592 694 577 708 559 721 551 724 534 738 531 745 529 745 529 751 527 752 519 793 508 818 500 827 499 831 492 836 490 840 478 848 461 848 436 835 436 833 430 830 420 821 420 819 417 818 417 816 415 816 415 814 408 808 404 801 401 800 381 774 365 763 360 761 318 758 315 756 300 755 299 753 282 752 274 748 243 742 242 740 231 737 224 737 222 734 217 734 217 732 184 721 178 716 175 716 173 713 163 710 128 689 121 681 116 679 113 674 109 673 109 671 98 659 90 654 85 645 72 631 71 627 66 624 55 607 50 603 45 591 53 589 53 585 49 585 48 582 43 582 42 586 44 590 42 590 42 588 40 588 37 584 34 576 31 574 31 571 26 564 26 559 21 552 21 549 19 549 19 546 16 543 16 538 5 510 3 491 0 484 0 447 3 437 3 425 8 413 8 406 13 398 16 386 18 382 19 384 22 383 22 380 19 380 21 373 26 363 30 360 32 352 35 351 36 347 39 345 39 340 42 340 42 335 44 334 45 336 46 332 48 333 48 331 53 328 54 324 56 325 56 323 70 310 91 296 107 288 109 288 108 291 113 291 114 293 123 293 125 290 124 286 119 283 122 283 127 279 129 282 133 280 131 278 135 277 140 278 140 275 143 273 145 273 145 276 149 275 147 272 166 268 172 268 169 270 176 270 176 268 180 268 178 271 183 271 185 274 189 275 190 273 195 272 192 268 256 270 277 274 282 274 286 270 283 275 287 275 287 260 285 251 285 205 289 203 291 194 288 193 286 195 285 193 286 178 290 167 290 159 292 161 297 161 294 163 295 169 293 171 293 175 298 175 301 170 301 160 298 160 299 157 301 158 301 155 299 154 300 151 296 149 294 150 293 145 295 145 296 140 294 140 294 138 295 135 296 137 298 136 296 132 299 132 300 126 304 129 308 126 305 121 302 121 302 119 305 111 307 110 306 107 309 107 307 104 311 103 309 100 317 98 314 96 314 92 325 73 330 68 330 72 334 71 336 68 334 63 338 57 361 34 363 34 367 29 370 29 370 27 377 27 379 25 379 23 376 24 378 21 393 15 399 9 411 4 415 5 408 6 408 9 411 7 418 8 423 5 421 2 425 2ZM464 127 456 129 450 133 445 133 427 144 418 154 418 157 415 159 415 162 410 168 410 177 407 181 406 202 407 212 410 217 410 249 413 256 413 270 415 273 415 301 419 309 434 323 434 325 451 342 450 344 452 347 454 347 454 349 456 349 457 352 460 353 460 355 466 360 469 366 471 366 481 384 486 385 484 388 487 391 487 394 489 394 488 390 492 394 492 402 494 405 497 404 495 411 498 412 501 417 503 414 506 420 506 426 509 430 511 429 511 434 518 440 518 443 526 456 526 460 528 462 525 462 523 453 520 450 526 469 528 470 529 468 530 474 532 473 537 479 545 482 562 493 566 493 569 489 574 487 574 485 577 485 577 483 589 475 595 468 598 458 605 446 610 426 615 425 615 423 611 425 613 414 617 414 618 416 621 414 618 408 615 407 615 400 616 397 620 395 620 391 618 388 616 389 614 334 619 332 619 327 616 328 616 321 625 323 626 312 621 311 620 305 615 306 616 311 619 311 616 316 606 276 605 260 603 260 602 250 600 249 594 228 590 223 590 219 584 209 584 205 580 199 572 193 571 189 568 188 568 185 563 178 541 156 525 144 514 141 511 138 486 128ZM214 392 181 398 168 404 149 420 149 422 138 433 138 436 133 442 132 450 130 452 129 466 130 485 138 504 146 513 148 519 150 519 153 525 163 536 162 538 158 532 155 532 155 537 153 538 154 543 160 546 166 545 166 549 171 547 174 550 174 552 171 553 172 559 177 562 182 561 187 565 180 568 179 573 182 577 187 579 189 578 189 567 190 572 194 575 197 573 196 581 200 583 206 582 205 580 209 581 214 587 216 587 216 590 220 592 221 596 225 597 229 595 228 598 232 601 257 610 257 616 261 618 265 617 267 614 271 615 274 613 274 615 288 616 304 620 314 618 317 619 317 624 319 625 323 624 324 619 331 619 334 621 341 621 340 619 351 619 351 626 359 628 359 618 361 618 360 620 366 620 375 616 380 616 382 614 381 610 387 606 389 597 391 596 391 573 389 572 389 569 383 559 381 559 380 555 372 549 367 541 365 541 366 534 362 531 359 531 360 534 357 533 357 531 354 530 349 522 347 522 344 518 340 509 336 506 335 501 325 487 320 473 312 460 309 448 298 427 290 420 285 419 283 416 280 416 272 411 267 406 264 406 261 403 258 403 258 401 245 395 236 392Z"/></clipPath>
+    <clipPath id="roll-cut" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001358696 0.001358696)" d="M354 91 376 91 405 96 416 96 448 107 448 109 464 111 471 116 504 128 515 137 531 145 539 153 548 158 550 162 562 169 576 184 576 186 583 190 591 198 606 218 616 237 620 241 620 244 622 245 640 280 646 302 650 307 653 316 655 331 658 339 658 360 656 376 654 379 656 387 655 416 648 448 638 474 629 488 622 509 613 518 613 520 611 520 589 550 585 552 568 571 560 575 552 583 548 584 540 591 536 592 527 599 516 603 511 608 488 617 478 623 467 627 456 628 434 637 419 640 399 642 374 640 365 644 313 637 278 626 272 622 261 619 256 615 247 613 240 608 235 607 210 589 204 587 180 563 178 563 173 555 171 555 163 544 156 538 146 523 132 508 125 493 116 481 112 469 106 461 97 432 93 405 94 355 96 350 98 326 102 311 104 309 105 299 111 288 122 256 129 242 139 231 142 224 144 224 147 218 170 194 173 188 190 170 192 170 192 168 196 166 196 164 203 160 203 158 214 148 232 135 258 121 271 117 275 113 279 112 280 109 288 106 288 104 292 104 293 102 320 96 320 94 346 95Z"/></clipPath>
+  </defs></svg>
 </body>
 </html>

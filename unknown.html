@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2a0a10">
   <title>?? — Tori Chow</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/processed/wax-seal.webp">
   <link rel="stylesheet" href="styles.css">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
+  <script src="hotel.js" defer></script>
   <script src="room.js" defer></script>
 </head>
-<body class="room">
+<body class="room correspondence unknown">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
   <header class="room-head">
     <a class="room-mark" href="index.html" aria-label="Back to the lobby"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320"></a>
@@ -22,18 +21,21 @@
       <a href="work.html">Selected Work</a>
       <a href="question.html" aria-label="Question mark floor">?</a>
       <a href="unknown.html" aria-label="Double question mark floor" aria-current="page">??</a>
-      <a class="to-lift" href="index.html#lift">↑ Lift</a>
+      <a class="to-lift" href="index.html#lift">Lift</a>
     </nav>
+    <button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button>
   </header>
   <main class="room-main">
-    <p class="kicker">Floor L</p>
+    <p class="kicker">Floor 01</p>
     <div class="big-q" aria-hidden="true">??</div>
     <h1 class="room-title">Another room <em>yet to be named</em></h1>
-    <p class="lede is-placeholder">[What lives on the lobby floor? Decide later.]</p>
+    <p class="lede">Coming soon</p>
+    <button type="button" class="hotel-key" data-key="flower" aria-label="Collect the flower key"><img src="assets/processed/key-flower.jpg" alt=""></button>
   </main>
   <footer class="room-foot">
     <span></span>
-    <a href="index.html#lift">↑ Back to the lift</a>
+    <a href="index.html#lift">Back to the lift</a>
   </footer>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="key-cut" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.002032520 0.001111111)" d="M268 55 287 55 304 60 321 71 325 77 334 84 343 101 345 120 365 136 374 151 377 160 378 178 372 200 364 214 351 228 337 237 325 241 315 243 283 243 287 244 286 246 290 249 291 254 278 261 270 268 268 275 266 273 267 278 273 284 270 296 270 307 277 320 277 326 272 332 272 337 274 341 276 340 276 346 270 348 267 352 267 375 270 384 267 386 266 391 267 544 269 582 275 612 272 623 274 626 274 641 276 643 276 668 272 672 275 793 273 795 273 803 269 805 271 819 270 822 265 825 264 831 244 839 240 838 241 835 236 832 235 826 229 822 231 806 228 806 227 802 224 801 225 799 216 792 190 789 186 787 183 782 181 783 182 780 179 779 179 775 177 776 176 773 172 771 167 772 167 770 164 775 160 776 155 782 144 785 119 783 116 781 115 776 111 775 109 771 110 734 113 734 115 730 111 726 111 688 113 681 160 682 163 685 162 700 166 703 177 703 179 680 183 680 184 683 192 680 194 680 194 682 195 680 222 681 227 678 228 673 223 666 224 647 222 645 226 636 223 632 223 627 226 624 223 612 228 589 227 416 226 389 223 385 223 379 226 374 226 362 222 351 216 345 221 338 221 334 215 326 215 321 224 306 224 296 220 284 225 281 225 278 222 277 221 272 215 265 216 263 209 259 203 256 181 255 163 251 155 247 142 236 140 231 133 224 133 221 131 221 130 215 120 198 116 179 116 165 121 146 127 134 136 123 151 114 154 100 159 90 176 71 192 62 206 58 228 58 245 65ZM273 72 259 79 259 88 288 100 295 106 303 109 314 120 318 122 323 120 325 115 324 104 317 92 309 84 299 77 288 73ZM212 78 197 82 182 93 174 107 172 116 174 121 184 122 189 120 231 90 232 84 228 80 224 78ZM247 105 244 107 257 109 266 118 260 119 243 116 219 122 219 119 223 116 221 115 208 124 208 129 222 142 227 156 230 158 234 157 235 153 237 153 237 150 247 135 253 136 260 148 263 148 263 151 267 152 272 148 274 142 283 132 294 127 292 118 284 113 261 106ZM334 137 330 139 329 147 326 152 320 156 313 156 314 158 308 163 287 164 286 161 286 164 284 163 284 169 287 176 295 182 308 183 316 179 323 171 323 168 329 163 333 163 340 169 348 171 350 175 356 176 359 172 359 166 354 152 342 139ZM151 154 142 158 139 164 138 180 140 183 145 182 145 180 161 165 169 163ZM185 157 173 165 170 163 175 175 179 179 191 183 199 182 204 179 209 172 208 167 196 158ZM334 182 322 195 314 199 299 201 299 209 293 217 293 220 302 225 316 225 329 220 336 214 343 204 344 191 340 183ZM274 188 270 193 264 195 257 192 248 192 247 194 240 195 231 193 225 194 232 199 239 214 260 215 264 213 270 201 277 195ZM158 203 157 205 160 213 171 223 186 227 194 227 203 224 197 216 187 210 167 203ZM129 720 126 727 123 727 123 729 120 727 120 730 125 734 124 750 136 750 138 737 144 736 142 730 143 726 139 726 139 721ZM200 722 196 730 197 732 195 733 196 752 206 753 209 752 210 738 215 736 212 729 208 727 211 725Z"/></clipPath></defs></svg>
 </body>
 </html>

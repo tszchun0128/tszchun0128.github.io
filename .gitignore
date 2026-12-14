@@ -5,3 +5,8 @@
 _previous-version/
 generated_images/
 Five Stays*
+[0-9][0-9]-*/
+profile-mockup.html
+
+# Local tooling
+.claude/
