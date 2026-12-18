@@ -123,7 +123,6 @@ em, i, cite { font-style: normal; }
  font:400 5.76cqw/1 "Snell Roundhand","Apple Chancery","URW Chancery L",Georgia,serif;
  color:#ffda93;-webkit-text-stroke:.052cqw;text-shadow:0 -.24cqw .14cqw #321504,.18cqw .27cqw .3cqw #260e03;
 }
-.floor-label.mystery {font:italic 6.15cqw/1 Georgia,serif;letter-spacing:.07em}
 /* glow on the nameplate when a floor is chosen */
 .floor::after {
   content: ""; position: absolute; left: 32.7%; width: 58.9%; top: 16.7%; height: 66.6%; border-radius: 1cqw;
@@ -807,7 +806,6 @@ dialog a {display:inline-block;margin-top:1.65rem}
 @media(max-height:480px) and (orientation:landscape) {
  .at-the-door .room-head .sound,.threshold .return-lift {top:3px}
  .lift-panel .floor-label {font-size:5.2cqw}
- .lift-panel .floor-label.mystery {font-size:6.35cqw}
  .open-caption {bottom:1%}
 }
 
@@ -847,33 +845,42 @@ dialog a {display:inline-block;margin-top:1.65rem}
 #arrival .letter .note {
  padding-top:calc(var(--post-h) + clamp(9px,1.7svh,22px));
 }
-#arrival .letter .note p[data-content="bio"] {
+#arrival .letter .note p.welcome-guide {
  margin:0;font-family:var(--serif);font-weight:400;font-style:normal;
  font-size:clamp(16px,min(1.44vw,2.55svh),25px);line-height:1.35;letter-spacing:.004em;
 }
+.welcome-guide span {display:block;margin-bottom:.52em}
+@media (max-height:650px), (orientation:portrait) and (max-height:800px) {
+ .welcome-guide span {display:inline;margin:0}
+}
+.welcome-guide a {
+ color:var(--wine); text-decoration:underline; text-underline-offset:.13em;
+ text-decoration-color:#87303070; text-decoration-thickness:1px; white-space:nowrap;
+}
+.welcome-guide a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
 #arrival .letter .signature {
  text-align:right;margin:1em .18em 0 auto;line-height:1.15;white-space:nowrap;
 }
 @media (max-aspect-ratio:1/1),(max-width:760px) and (min-height:541px){
  #arrival .letter {--post-w:min(41vw,18.7svh);--top-inset:1.3svh}
- #arrival .letter .note p[data-content="bio"]{font-size:clamp(14px,1.88svh,19px);line-height:1.23}
+ #arrival .letter .note p.welcome-guide{font-size:clamp(14px,1.88svh,19px);line-height:1.23}
  #arrival .letter .note{padding-top:calc(var(--post-h) + 1svh)}
  #arrival .letter .signature{font-size:min(6.2vw,3svh);margin-top:1.2em}
 }
 @media (max-height:760px) and (orientation:portrait) {
  #arrival .letter {--post-w:min(40vw,18svh);--top-inset:1.05svh}
- #arrival .letter .note p[data-content="bio"] {font-size:clamp(13px,2.2svh,15.8px);line-height:1.2}
+ #arrival .letter .note p.welcome-guide {font-size:clamp(13px,2.2svh,15.8px);line-height:1.2}
  #arrival .letter .note {padding-top:calc(var(--post-h) + .72svh)}
 }
 @media(max-height:580px) and (orientation:landscape) {
  #arrival .letter {--post-w:min(16vw,24svh);--top-inset:1.8svh}
- #arrival .letter .note p[data-content="bio"] {font-size:clamp(12px,min(3.5svh,2.15vw),16px);line-height:1.22}
+ #arrival .letter .note p.welcome-guide {font-size:clamp(12px,min(3.5svh,2.15vw),16px);line-height:1.22}
  #arrival .letter .note {padding-top:calc(var(--post-h) + 1.55svh)}
 }
 /* Give the right-aligned signature room above the seal on a wide screen. */
 @media(min-aspect-ratio: 5/3) and (min-height:581px) {
  #arrival .letter {top:13.8%}
- #arrival .letter .note p[data-content="bio"] {font-size:clamp(15px,2.32svh,24px);line-height:1.34}
+ #arrival .letter .note p.welcome-guide {font-size:clamp(15px,2.32svh,24px);line-height:1.34}
  #arrival .letter .signature {font-size:min(2.5vw,4.35svh)}
  #arrival .envelope {width:min(26vw,44svh)}
 }
@@ -881,7 +888,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
  #arrival .platter {--y:65%}
 }
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:5/4) and (min-width:761px) and (max-height:680px){
- #arrival .letter .note p[data-content="bio"] {font-size:15px;line-height:1.27}
+ #arrival .letter .note p.welcome-guide {font-size:15px;line-height:1.27}
 }
 
 .work {background:#470e18}
@@ -1565,10 +1572,21 @@ html:has(> :is(.profile,.unknown,.question)), .profile {overflow-x:clip}
   .room-nav .to-lift::before {left:0}
   .room-mark,.room-head .reception-link {font-size:clamp(10px,2.9vw,13px);letter-spacing:.09em}
 }
+@media (min-width:821px) and (max-width:1030px) {
+  .room-nav {gap:1.9vw;letter-spacing:.09em}
+  .room-nav .to-lift::before {left:-.95vw}
+  .room-mark,.room-head .reception-link {font-size:12px;letter-spacing:.08em}
+}
+@media(max-width:550px) {
+  .room-nav {
+    display:grid;grid-template-columns:1fr 1.23fr 1fr 1fr .73fr;gap:0;
+    font-size:clamp(10px,2.9vw,13px);letter-spacing:.07em
+  }
+  .room-nav a {white-space:normal;line-height:1.25;min-width:0;padding:9px 0}
+  .room-nav a:not(.to-lift) {word-spacing:30vw}
+  .room-nav a:first-child {margin-right:0}
+}
 @media(max-width:380px) {
-  .room-nav {gap:0;justify-content:space-between}
-  .room-nav a:first-child {margin-right:.25em}
-  .room-nav a {min-width:38px}
   .room-foot {letter-spacing:.09em}
 }
 @media(max-aspect-ratio:1/1), (max-width:760px) and (min-height:541px) {
@@ -1655,16 +1673,21 @@ html:has(> :is(.profile,.unknown,.question)), .profile {overflow-x:clip}
   #arrival .platter {--pw:79svh;--x:46%}
   .arrival .hint {font-size:clamp(16px,2.4vw,22px)}
 }
+/* Keep the rim of the tray clear of the links, including when the letter tilts. */
+@media (orientation:landscape) and (min-width:761px) and (min-height:581px) {
+  #arrival .platter {--x:31%;--pw:min(63vw,115svh)}
+  #arrival .letter {width:min(35vw,640px);right:4%;padding-inline:3.6vw 2.6vw}
+}
 /* Compact landscape windows need two columns so the tray clears the letter. */
 @media(orientation:landscape) and (max-width:760px) {
-  #arrival .platter {--x:29%;--pw:min(62vw,115svh);--y:46%}
+  #arrival .platter {--x:29%;--pw:min(59vw,115svh);--y:46%}
   #arrival .hint {left:27%;translate:none;font-size:clamp(14px,2.4vw,17px)}
   #arrival .invitation {display:none}
-  #arrival .letter {width:39vw;right:4%;padding-inline:3.4vw}
+  #arrival .letter {width:38vw;right:3.8%;padding-inline:3.6vw 2.7vw}
 }
 @media(orientation:landscape) and (max-width:760px) and (min-height:541px) {
   #arrival .letter {top:16%;padding-bottom:6svh;--post-w:19vw;--top-inset:2svh}
-  #arrival .letter .note p[data-content="bio"] {font-size:2.05vw;line-height:1.28}
+  #arrival .letter .note p.welcome-guide {font-size:2.05vw;line-height:1.28}
   #arrival .letter .signature {font-size:2.75vw}
   #arrival .envelope {width:24vw;right:3%;bottom:3%}
   #arrival .hint {top:77%;bottom:auto}
@@ -1837,7 +1860,6 @@ html:has(> :is(.profile,.unknown,.question)), .profile {overflow-x:clip}
   .lift .directory .cap {font-size:clamp(17px,5svh,28px)}
   .lift .directory :is(a,button) {font-size:clamp(12px,3.6svh,16px);padding:.31em 0;line-height:1.7}
   .lift .floor-label {font:400 6.3cqw/1 var(--serif);letter-spacing:-.03em}
-  .lift .floor-label.mystery {font-family:Georgia,serif;font-style:italic}
 }
 @media(max-width:450px) {
   .lift .lift-title {font-size:clamp(10px,2.75vw,12px);letter-spacing:.12em;left:47%}

@@ -10,11 +10,11 @@
   <link rel="preload" as="image" href="assets/processed/platter.webp">
   <link rel="preload" as="image" href="assets/processed/letter-paper.png">
   <link rel="icon" href="assets/processed/wax-seal.webp">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
   <script src="hotel.js?v=7" defer></script>
-  <script src="script.js?v=14" defer></script>
+  <script src="script.js?v=15" defer></script>
   <link rel="stylesheet" href="reception.css?v=17">
   <script src="victoria.js?v=15" defer></script>
   <script src="harbour.js?v=15" defer></script>
@@ -91,9 +91,11 @@
       <div class="letter">
         <svg class="orn crest" aria-hidden="true"><use href="#crest"/></svg>
         <div class="note">
-          <p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p>
+          <p class="welcome-guide"><span>Welcome! Tap the cookie to call the lift.</span>
+            You’ll find <a href="profile.html">About Me</a> on&nbsp;04 and <a href="work.html">my past work</a> on&nbsp;03.
+            For my vibe-coding projects, explore <a href="question.html">Cloud Isles</a> on&nbsp;02 or take <a href="unknown.html">Turbo Tails</a> for a spin on&nbsp;01.</p>
           <div class="letter-end">
-            <a href="profile.html">About Me <span aria-hidden="true">↗</span></a>
+            <a href="#lift">Take the lift <span aria-hidden="true">↗</span></a>
             <span class="signature" data-content="name">Tori Chow</span>
           </div>
         </div>
@@ -204,8 +206,8 @@
         <h3 class="cap">Floor Directory</h3>
         <a href="profile.html" data-floor="4"><span>04</span><em></em>About Me</a>
         <a href="work.html" data-floor="3"><span>03</span><em></em>Selected Work</a>
-        <a href="question.html" data-floor="2"><span>02</span><em></em>?</a>
-        <a href="unknown.html" data-floor="1"><span>01</span><em></em>??</a>
+        <a href="question.html" data-floor="2"><span>02</span><em></em>Cloud Isles</a>
+        <a href="unknown.html" data-floor="1"><span>01</span><em></em>Turbo Tails</a>
         <button type="button" data-floor="L" data-lobby><span>L</span><em></em>Lobby</button>
       </div>
     </div>
@@ -280,11 +282,11 @@
           <a class="floor" data-level="3" href="work.html" aria-label="3 Selected Work">
             <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Selected Work</span>
           </a>
-          <a class="floor" data-level="2" href="question.html" aria-label="2 Question mark">
-            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label mystery">?</span>
+          <a class="floor" data-level="2" href="question.html" aria-label="2 Cloud Isles">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Cloud Isles</span>
           </a>
-          <a class="floor" data-level="1" href="unknown.html" aria-label="1 Double question mark">
-            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label mystery">??</span>
+          <a class="floor" data-level="1" href="unknown.html" aria-label="1 Turbo Tails">
+            <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Turbo Tails</span>
           </a>
           <button class="floor" type="button" data-level="L" data-lobby aria-label="L Lobby">
             <span class="floor-knob" aria-hidden="true"></span><span class="floor-label">Lobby</span>
@@ -336,8 +338,8 @@ Find them all, then ring the bell.</p>
       <button type="button" data-slot="jewel" aria-controls="reception" aria-label="Reception">L</button>
       <a href="profile.html" data-slot="heart" aria-label="Floor 04, About Me">04</a>
       <a href="work.html" data-slot="scroll" aria-label="Floor 03, Selected Work">03</a>
-      <a href="question.html" data-slot="lily" aria-label="Floor 02">02</a>
-      <a href="unknown.html" data-slot="flower" aria-label="Floor 01">01</a>
+      <a href="question.html" data-slot="lily" aria-label="Floor 02, Cloud Isles">02</a>
+      <a href="unknown.html" data-slot="flower" aria-label="Floor 01, Turbo Tails">01</a>
     </nav>
   </dialog>
   <dialog aria-label="About Tori Chow" id="letter"><form method="dialog"><button aria-label="Close biography">×</button></form><svg class="orn crest " aria-hidden="true"><use href="#crest"/></svg><div class="note"><p class="cap">Hong Kong</p><p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p><span class="signature" data-content="name">Tori Chow</span></div><a href="profile.html">About Me</a></dialog>

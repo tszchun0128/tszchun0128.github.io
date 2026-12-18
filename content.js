@@ -8,7 +8,7 @@ window.PORTFOLIO = {
   // Set this to a track path (e.g. "assets/music.mp3") to show the music button.
   music: "",
   bio: "I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.",
-  // Long letter on Floor 04. The short bio above stays on the lobby card.
+  // Long letter on Floor 04. The lobby postmark opens the short bio above.
   profileBio: [
     "I’m Tori, a recent University of Sydney graduate in Marketing and Business Law. I like making pretty things, and uni gave me plenty of excuses to do it. I started out designing posters for student events and loved seeing how a few choices about colour, type and layout could give people a feel for a night before it had even happened.",
     "At Maison Francis Kurkdjian, I got to write about fragrances people would first encounter on a screen. At Hermès, I saw how much the way an object was presented could change how you looked at it. Both made me pay more attention to the details I used to take for granted, whether I’m putting together a design or just taking a photo of something I like.",

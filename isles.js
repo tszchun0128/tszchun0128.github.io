@@ -11,14 +11,14 @@
     if (trip.open) return;
 
     const scene = document.createElement('iframe');
-    scene.title = 'Cloud Isles — explore Blossom Grove, Wintermere, Willow Village and Starfall Port';
+    scene.title = trip.getAttribute('aria-label') + ' — ' + trip.dataset.scene;
     scene.allowFullscreen = true;
     scene.src = card.href;
     scene.addEventListener('load', () => { status.hidden = true }, {once:true});
     status.hidden = false;
     trip.showModal();
     trip.append(scene);
-    // Unload on return so the island stops rendering and its audio stops too.
+    // Unload on return so the game stops rendering and its audio stops too.
     trip.addEventListener('close', () => scene.remove(), {once:true});
   });
 

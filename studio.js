@@ -6,8 +6,8 @@
   const rooms = {
     4: ['profile', 'About Me',      1, 100, 100, 2],
     3: ['work',    'Selected Work', 9, 100, 100, 2],
-    2: ['question', '?',            2,   7,  70, 2],
-    1: ['unknown',  '??',           8,   7,  70, 2]
+    2: ['question','Cloud Isles',   2, 100, 100, 2],
+    1: ['unknown', 'Turbo Tails',   8, 100, 100, 2]
   };
   const frames = [
     ['inset', 'Full pane'],
@@ -36,10 +36,16 @@
   // Keep previews from the earlier full-pane study separate from the installed arches.
   const drafts = 'tori-chow:portfolio:glass-draft-v2';
   const active = 'tori-chow:portfolio:glass-v2';
+  // Follow the new lighting only for saved copies of the previous defaults.
+  // Tag new saves so a guest can deliberately choose those dimmer lights again.
+  const previousDoors = '1-100-100-2_9-100-100-2_2-7-70-2_8-7-70-2';
   function read(key) {
-    try {return localStorage.getItem(key)} catch {return window.portfolioAudio?.[key]}
+    let value;
+    try {value=localStorage.getItem(key)} catch {value=window.portfolioAudio?.[key]}
+    return value===previousDoors ? null : value?.replace(/^custom:/,'');
   }
   function save(key,value) {
+    if (value) value='custom:'+value;
     if (window.portfolioAudio) window.portfolioAudio[key]=value;
     try {
       if (value) localStorage.setItem(key,value);

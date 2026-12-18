@@ -1,0 +1,39 @@
+/* Leave the centre of the road clear between the two thumb zones. */
+#hud {
+  --key:clamp(44px,min(15vw,9vh),76px);
+  --edge:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));
+  --base:max(3vh,env(safe-area-inset-bottom));
+  --pad-top:calc(var(--base) + 2 * var(--key) + 10px);
+}
+.drive-pad {
+  position:absolute;inset:auto var(--edge) var(--base);
+  display:grid;grid-template-columns:repeat(2,var(--key)) 1fr repeat(2,var(--key));
+  gap:6px;touch-action:none;-webkit-touch-callout:none;
+}
+.drive-pad button {
+  pointer-events:auto;touch-action:none;
+  height:var(--key);border:2px solid #fff;border-radius:35%;
+  background:var(--panel);box-shadow:0 3px 0 #10245090;
+  font:700 calc(.21 * var(--key))/1 Rubik,sans-serif;
+}
+.drive-pad button:nth-child(4n+3) {grid-column:4}
+.drive-pad button:nth-child(5),.drive-pad button:nth-child(6) {font-size:calc(.65 * var(--key))}
+.drive-pad button:last-child {color:var(--navy);background:var(--gold);text-transform:uppercase}
+.drive-pad button.pressed {background:#0c7bde;transform:translateY(3px);box-shadow:none;color:white}
+#hint,#power kbd,#home kbd,#how .instructions {display:none}
+#pause {min-width:36px;min-height:36px}
+#speed,#map {bottom:var(--pad-top)}
+#map {width:min(24vw,22vh)}
+@media (orientation:portrait) {
+  #ability {
+    bottom:var(--base);max-width:calc(100% - 2 * var(--edge) - 4 * var(--key) - 22px);
+    white-space:normal;text-align:center;border-radius:1em;
+  }
+  #power {top:13%}
+  #chat span.mine {top:auto!important;bottom:var(--pad-top)}
+  #draft,#alert {bottom:calc(var(--pad-top) + 5vh)}
+}
+@media (orientation:landscape) {
+  #speed {font-size:.84em}
+  #map {width:min(15vw,19vh)}
+}

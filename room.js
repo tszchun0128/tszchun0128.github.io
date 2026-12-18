@@ -99,8 +99,8 @@
   const landing = [
     ['profile', 'Floor 04', 'About Me'],
     ['work', 'Floor 03', 'Selected Work'],
-    ['question', 'Floor 02', '?'],
-    ['unknown', 'Floor 01', '??']
+    ['question', 'Floor 02', 'Cloud Isles'],
+    ['unknown', 'Floor 01', 'Turbo Tails']
   ].find(([key]) => document.body.classList.contains(key));
 
   // Only the two explicit About Me preview links show the comparison controls.

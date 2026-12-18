@@ -265,8 +265,10 @@
  }
  function takeLift(event){
     if(lobby.inert)return;
-    const fromLobby=event.currentTarget===cookie;
-    if(fromLobby && !motion.matches) scatterCrumbs();
+    if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const fromLobby=event.currentTarget!==$('.desk-lift');
+    if(event.currentTarget===cookie && !motion.matches) scatterCrumbs();
     // The guest may have scrolled to the desk without using a link.
     const origin=location.href.split('#')[0]+(fromLobby ? '' : '#reception');
     try { history.replaceState(null,'',origin); } catch {}
@@ -274,6 +276,7 @@
     show();
  }
  cookie.addEventListener('click',takeLift);
+ $('.letter-end a').addEventListener('click',takeLift);
  $('.desk-lift').addEventListener('click',takeLift);
  all('[data-lobby]').forEach(button=>button.addEventListener('click',()=>{
     if(pending)return;

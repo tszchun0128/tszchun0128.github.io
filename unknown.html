@@ -4,37 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2a0a10">
-  <title>?? — Tori Chow</title>
+  <title>Turbo Tails — Tori Chow</title>
   <link rel="icon" href="assets/processed/wax-seal.webp">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
   <script src="hotel.js?v=7" defer></script>
   <link rel="stylesheet" href="studio.css?v=13">
-  <script src="studio.js?v=14" defer></script>
-  <script src="room.js?v=13" defer></script>
+  <script src="studio.js?v=15" defer></script>
+  <script src="room.js?v=14" defer></script>
+  <link rel="stylesheet" href="isles.css?v=3">
+  <script src="isles.js?v=2" defer></script>
 </head>
-<body class="room correspondence unknown">
+<body class="room correspondence game-room unknown">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
   <header class="room-head">
     <a class="room-mark" href="index.html" aria-label="Back to the lobby"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320"><span>Lobby</span></a>
     <nav class="room-nav" aria-label="Floors">
       <a href="profile.html">About Me</a>
       <a href="work.html">Selected Work</a>
-      <a href="question.html" aria-label="Question mark floor">?</a>
-      <a href="unknown.html" aria-label="Double question mark floor" aria-current="page">??</a>
+      <a href="question.html">Cloud Isles</a>
+      <a href="unknown.html" aria-current="page">Turbo Tails</a>
       <a class="to-lift" href="index.html#lift">Lift</a>
     </nav>
     <a class="reception-link" href="index.html#reception">Reception<span class="key-tally"></span></a>
     <button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button>
   </header>
-  <main class="room-main room-card stationery">
-    <p class="floor-heading">Floor 01 <span aria-hidden="true">✦</span> ??</p>
-    <img class="room-print" src="assets/processed/ribbon.webp" width="546" height="247" alt="">
-    <h1 class="room-title">Another room <em>yet to be named</em></h1>
-    <p class="lede">Coming soon</p>
-    <button type="button" class="hotel-key" data-key="flower" aria-label="Collect the flower key"><img src="assets/processed/key-flower.jpg" alt=""></button>
+  <main class="room-main island-desk">
+    <div class="island-mail">
+      <a class="island-print stationery" href="turbo-tails/index.html" aria-describedby="island-intro" aria-haspopup="dialog" aria-controls="island-trip">
+        <span class="island-scene">
+          <img src="assets/processed/turbo-postcard.jpg" alt="Pip in a red kart on the palm-lined track at Sunbeam Bay" width="1600" height="900">
+          <svg class="island-stamp" viewBox="0 0 232 140" fill="none" stroke="currentColor" aria-hidden="true">
+            <defs>
+              <path id="air-mail" d="M117 70a45 45 0 1 1 90 0"/>
+              <path id="floor-stamp" d="M106 70a56 56 0 1 0 112 0"/>
+              <path id="postal-wave" d="M2 51q13 -7 26 0t26 0t26 0t26 0"/>
+            </defs>
+            <g stroke-width="1.7">
+              <use href="#postal-wave"/><use href="#postal-wave" y="12"/>
+              <use href="#postal-wave" y="24"/><use href="#postal-wave" y="36"/>
+              <circle cx="162" cy="70" r="62" stroke-width="2.5"/>
+              <circle cx="162" cy="70" r="58"/><circle cx="162" cy="70" r="39"/>
+              <g transform="rotate(12 162 70)">
+                <path stroke-width="3" stroke-linecap="round" d="M142 97V47"/>
+                <path d="M142 49h42v30h-42z"/>
+                <path fill="currentColor" stroke="none" d="M142 49h10.5v10H142zM163 49h10.5v10H163zM152.5 59H163v10h-10.5zM173.5 59H184v10h-10.5zM142 69h10.5v10H142zM163 69h10.5v10H163z"/>
+              </g>
+            </g>
+            <g fill="currentColor" stroke="none">
+              <path d="m112 64 4 6-4 6-4-6zm100 0 4 6-4 6-4-6z"/>
+              <g text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="3">
+                <text><textPath href="#air-mail" startOffset="50%">AIR MAIL</textPath></text>
+                <text><textPath href="#floor-stamp" startOffset="50%">FLOOR 01</textPath></text>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <div class="island-caption">
+          <h1>Turbo Tails</h1>
+          <span class="island-enter">Race in 3D <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <button type="button" class="hotel-key" data-key="flower" aria-label="Collect the flower key"><img src="assets/processed/key-flower.jpg" alt=""></button>
+    </div>
+    <aside class="island-note" aria-label="A note from Tori">
+      <p class="island-greeting">Dear guest,</p>
+      <p id="island-intro">Turbo Tails is a 3D kart racer set on the shores of Sunbeam&nbsp;Bay.</p>
+      <p>Pick a driver, paint your kart and drift through the bends for a boost. Three laps to the finish!</p>
+      <p class="island-signature">Tori</p>
+    </aside>
   </main>
+  <dialog id="island-trip" data-scene="Race around Sunbeam Bay" aria-label="Turbo Tails">
+    <nav aria-label="Return to the hotel">
+      <button type="button" autofocus><span aria-hidden="true">←</span> Floor 01</button>
+      <img src="assets/processed/wax-seal.webp" alt="" width="34" height="34">
+      <a href="index.html#lift">Lift <span aria-hidden="true">↗</span></a>
+    </nav>
+    <p role="status">Opening Turbo Tails…</p>
+  </dialog>
   <footer class="room-foot">
     <a href="index.html">← Lobby</a>
     <a href="index.html#lift">Back to the lift →</a>
