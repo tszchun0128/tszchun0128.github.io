@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="studio.css?v=13">
   <script src="studio.js?v=14" defer></script>
   <script src="room.js?v=13" defer></script>
-  <link rel="stylesheet" href="isles.css">
+  <link rel="stylesheet" href="isles.css?v=2">
   <script src="isles.js" defer></script>
 </head>
 <body class="room correspondence question">
@@ -30,39 +30,47 @@
     <a class="reception-link" href="index.html#reception">Reception<span class="key-tally"></span></a>
     <button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button>
   </header>
-  <main class="room-main island-mail">
-    <a class="island-print stationery" href="cloud-isles/index.html?v=69-grove" aria-haspopup="dialog" aria-controls="island-trip">
-      <span class="island-scene">
-        <img src="assets/processed/isles-postcard.jpg" alt="Blossom Grove’s crystal castle and waterfall, with snowy Wintermere across the clouds" width="1600" height="900">
-        <svg class="island-stamp" viewBox="0 0 232 140" fill="none" stroke="currentColor" aria-hidden="true">
-          <defs>
-            <path id="air-mail" d="M117 70a45 45 0 1 1 90 0"/>
-            <path id="floor-stamp" d="M106 70a56 56 0 1 0 112 0"/>
-            <path id="postal-wave" d="M2 51q13 -7 26 0t26 0t26 0t26 0"/>
-          </defs>
-          <g stroke-width="1.7">
-            <use href="#postal-wave"/><use href="#postal-wave" y="12"/>
-            <use href="#postal-wave" y="24"/><use href="#postal-wave" y="36"/>
-            <circle cx="162" cy="70" r="62" stroke-width="2.5"/>
-            <circle cx="162" cy="70" r="58"/><circle cx="162" cy="70" r="39"/>
-            <path d="M134 85h55m-46 7h37m-39-13c-15-1-9-21 2-16 6-21 32-14 33-3 17-6 20 19 5 19h-23"/>
-          </g>
-          <g fill="currentColor" stroke="none">
-            <path d="M163 33q1 10 9 12-8 1-9 12-1-11-9-12 8-2 9-12m-17 33q1 10 8 11-7 1-8 10-1-9-8-10 7-1 8-11"/>
-            <path d="m112 64 4 6-4 6-4-6zm100 0 4 6-4 6-4-6z"/>
-            <g text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="3">
-              <text><textPath href="#air-mail" startOffset="50%">AIR MAIL</textPath></text>
-              <text><textPath href="#floor-stamp" startOffset="50%">FLOOR 02</textPath></text>
+  <main class="room-main island-desk">
+    <div class="island-mail">
+      <a class="island-print stationery" href="cloud-isles/index.html?v=69-grove" aria-describedby="island-intro" aria-haspopup="dialog" aria-controls="island-trip">
+        <span class="island-scene">
+          <img src="assets/processed/isles-postcard.jpg" alt="Blossom Grove’s crystal castle and waterfall, with snowy Wintermere across the clouds" width="1600" height="900">
+          <svg class="island-stamp" viewBox="0 0 232 140" fill="none" stroke="currentColor" aria-hidden="true">
+            <defs>
+              <path id="air-mail" d="M117 70a45 45 0 1 1 90 0"/>
+              <path id="floor-stamp" d="M106 70a56 56 0 1 0 112 0"/>
+              <path id="postal-wave" d="M2 51q13 -7 26 0t26 0t26 0t26 0"/>
+            </defs>
+            <g stroke-width="1.7">
+              <use href="#postal-wave"/><use href="#postal-wave" y="12"/>
+              <use href="#postal-wave" y="24"/><use href="#postal-wave" y="36"/>
+              <circle cx="162" cy="70" r="62" stroke-width="2.5"/>
+              <circle cx="162" cy="70" r="58"/><circle cx="162" cy="70" r="39"/>
+              <path d="M134 85h55m-46 7h37m-39-13c-15-1-9-21 2-16 6-21 32-14 33-3 17-6 20 19 5 19h-23"/>
             </g>
-          </g>
-        </svg>
-      </span>
-      <div class="island-caption">
-        <h1>Cloud Isles</h1>
-        <span class="island-enter">Explore in 3D <span aria-hidden="true">↗</span></span>
-      </div>
-    </a>
-    <button type="button" class="hotel-key" data-key="lily" aria-label="Collect the fleur-de-lis key"><img src="assets/processed/key-lily.jpg" alt=""></button>
+            <g fill="currentColor" stroke="none">
+              <path d="M163 33q1 10 9 12-8 1-9 12-1-11-9-12 8-2 9-12m-17 33q1 10 8 11-7 1-8 10-1-9-8-10 7-1 8-11"/>
+              <path d="m112 64 4 6-4 6-4-6zm100 0 4 6-4 6-4-6z"/>
+              <g text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="3">
+                <text><textPath href="#air-mail" startOffset="50%">AIR MAIL</textPath></text>
+                <text><textPath href="#floor-stamp" startOffset="50%">FLOOR 02</textPath></text>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <div class="island-caption">
+          <h1>Cloud Isles</h1>
+          <span class="island-enter">Explore in 3D <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <button type="button" class="hotel-key" data-key="lily" aria-label="Collect the fleur-de-lis key"><img src="assets/processed/key-lily.jpg" alt=""></button>
+    </div>
+    <aside class="island-note" aria-label="A note from Tori">
+      <p class="island-greeting">Dear guest,</p>
+      <p id="island-intro">Cloud Isles is a 3D&nbsp;game where you explore floating islands as a fairy.</p>
+      <p>Fish for the golden koi at Lily&nbsp;Pond or steer an airship to snowy Wintermere.</p>
+      <p class="island-signature">Tori</p>
+    </aside>
   </main>
   <dialog id="island-trip" aria-label="Cloud Isles">
     <nav aria-label="Return to the hotel">
