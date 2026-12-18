@@ -280,14 +280,6 @@ body.grove:not([data-island]) .grove-path button {height:var(--unit)}
   .grove[data-island] #story,.grove[data-island] #palette {bottom:80px}
   body.grove:not([data-island]) .grove-path {top:67px;--unit:min(8.3vh,37px)}
 }
-#studio {padding:0 14px;height:var(--button);gap:8px;font-size:15px;font-weight:790}
-#studio svg {stroke-width:1.6}
-#studio[aria-expanded=true] {background:#ffdae2}
-
-@media(max-width:815px){
-  #studio {padding:0;min-width:var(--button)}
-  #studio span {display:none}
-}
 @media(max-width:460px){
   .grove h1 {font-size:clamp(17px,5.15vw,23px);gap:4px}
   body.grove[data-island] h1 {font-size:clamp(17px,5.15vw,23px)}
@@ -297,7 +289,7 @@ body.grove:not([data-island]) .grove-path button {height:var(--unit)}
 }
 @media(max-width:560px) and (max-height:550px){
   .grove .actions {display:flex}
-  .grove .actions button:not(#studio){display:none}
+  .grove .actions button:not(#walk){display:none}
 }
 
 @media(max-width:670px) and (min-height:551px){
@@ -474,6 +466,9 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     <section id="landmarks" class="visually-hidden" aria-label="Visit a landmark"></section>
   </main>
   <div id="sky-tools" hidden>
+    <button id="winter-build" hidden aria-haspopup="dialog" aria-label="Wintermere Construction Studio" title="Wintermere Construction Studio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M6 19l1-4-4-1M21 10l-4-1 1-4"/></svg>Build
+    </button>
     <button id="open-map" title="Open travel map (M)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2Zm6-2v15m8-12v15"/></svg>Map</button>
     <button id="time-mode" aria-label="Switch to night" title="Switch to night (N)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14ZM17 2v6m-3-3h6M21 9v3m-1.5-1.5h3"/><path class="sun" d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M20 4l-2.3 2.3M6.3 17.7 4 20"/></svg>
@@ -524,7 +519,6 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     <div class="actions">
       <button id="walk" class="glass" hidden aria-label="Walk as a fairy" title="Walk as a fairy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14C5 14 2 10 2 3c7 1 10 5 10 11Zm0 0c7 0 10-4 10-11-7 1-10 5-10 11Zm0 0c-5-2-9 1-7 6 3 0 6-1 7-6Zm0 0c5-2 9 1 7 6-3 0-6-1-7-6Zm0-3V8m0 6v5"/></svg>Walk</button>
-      <button id="studio" class="glass" hidden aria-haspopup="dialog" aria-label="Open Cloud Isles Studio" title="Cloud Isles Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 5v10l-8 5-8-5V7zm0 0v20M4 7l8 5 8-5M4 17l8-5 8 5"/></svg><span>Studio</span></button>
       <button id="audio" class="circle glass" aria-label="Turn sound on" aria-pressed="false"><svg><use href="#muted"/></svg></button>
       <button id="camera" class="circle glass" aria-label="Save a picture"><svg><use href="#photo"/></svg></button>
       <button id="fullscreen" class="circle glass" aria-label="Enter full screen"><svg><use href="#expand"/></svg></button>
@@ -534,7 +528,7 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
   <!-- Apply the saved opening before the browser parses the 3D engine and textures. -->
 
   <footer>
-    <button id="edit" class="glass" aria-label="Decorate" aria-expanded="false" aria-controls="palette"><i class="paint can-art" aria-hidden="true"></i><svg><use href="#sprout"/></svg><span>Decorate</span></button>
+    <button id="edit" hidden class="glass" aria-label="Decorate" aria-expanded="false" aria-controls="palette"><i class="paint can-art" aria-hidden="true"></i><svg><use href="#sprout"/></svg><span>Decorate</span></button>
     <section class="island-bar">
       <nav class="glass" aria-label="Choose an island">
         <button data-id="0" aria-pressed="true"><span class="art"></span>Fairy Grove</button>
@@ -970,6 +964,7 @@ const World = (() => {
 })();
 
 </script>
+
 
 
 
@@ -2086,9 +2081,9 @@ function startCloudIsles(){
   });
 
   const garden=gardenPlots(stage,notify,chime,updateZoom);
-  const places=$('#landmarks'),studioButton=$('#studio'), doorway=$('#enter-room');
+  const places=$('#landmarks'),buildButton=$('#winter-build'), doorway=$('#enter-room');
   let placePicker;
-  let studio, inStudio=false, rooms, indoors=false, crossing=false, walker, walking=false;
+  let studio, library, fittingRoom, expansion, inStudio=false, rooms, indoors=false, crossing=false, walker, walking=false;
   let gathering;
   const timeButton=$('#time-mode');
   let night=false,twilight=0;
@@ -2237,25 +2232,52 @@ function startCloudIsles(){
     stage.draw(simulationTime,0);
   }
   function openStudio(section,designId){
+    if(inStudio||island||crossing)return;
     hideStory();label.hidden=true;garden.show(false);
     if(indoors)rooms.pause();
-    if(!studio)studio=makeGroveStudio({kit:current.root.userData.roomKit,playNote:note,onVisit:visitModel,onTravel:travelTo,hasPlace:findRealm,onBuild(id){
-      const snow=current.root.userData.snowfield;
-      const saved=snow.toggle(id);
-      buildMap();
-      if(selectedRealm?.winterPlot&&!selectedRealm.realm){
-        highlight(current.spots.indexOf(snow.overview));
-        stage.focus(snow.overview.view,quiet.matches);updateZoom();
-      }
-      return saved;
-    },onClose(){
-      inStudio=false;last=performance.now();
-      (indoors?scene:studioButton).focus({preventScroll:true});
-    }});
-    studio.open(section,designId);
+    if(walking)walker.pause();
+    const kit=current.root.userData.roomKit;
     inStudio=true;
+    if(section==='fairy'){
+      fittingRoom??=makeFairyStudio(kit,closeStudio);
+      studio=fittingRoom;
+      studio.open();
+    }else if(section==='winter'||section==='expansions'){
+      expansion??=makeExpansionStudio(kit,note,findRealm,buildWinter,id=>{
+        expansion.close();travelTo(id);
+      },closeStudio);
+      studio=expansion;
+      studio.open(section==='winter',designId);
+    }else{
+      library??=makeGroveStudio({onVisit:visitModel,onExpand:()=>openStudio('expansions'),onClose:closeStudio});
+      studio=library;
+      studio.open(section);
+    }
   }
-  studioButton.onclick=()=>openStudio();
+  function closeStudio(){
+    inStudio=false;last=performance.now();
+    if(walking)walker.refreshLook();
+    scene.focus({preventScroll:true});
+  }
+  function buildWinter(id){
+    const snow=current.root.userData.snowfield;
+    const saved=snow.toggle(id);
+    buildMap();
+    if(selectedRealm?.winterPlot&&!selectedRealm.realm){
+      highlight(current.spots.indexOf(snow.overview));
+      stage.focus(snow.overview.view,quiet.matches);updateZoom();
+    }
+    // A clearing can be occupied by a walking fairy when its building returns.
+    const p=walking&&walker.player,lot=findRealm(id);
+    if(p&&!p.air&&lot&&lot.footprint&&Math.hypot(p.x-lot.footprint.x,p.z-lot.footprint.z)<lot.footprint.w+.15){
+      walker.preset(current.spots.indexOf(lot));
+    }
+    return saved;
+  }
+  buildButton.onclick=()=>{
+    const lot=walking?walker.doorway:selectedRealm;
+    openStudio('winter',lot?.winterPlot?lot.realm:undefined);
+  };
   $('#throne-studio').onclick=()=>openStudio('thrones');
 
   function visitModel(id){
@@ -2326,7 +2348,9 @@ function startCloudIsles(){
   }
   function makePlaces(){
     const fairy=island===0;
-    walkButton.hidden=studioButton.hidden=!fairy;
+    walkButton.hidden=!fairy;
+    $('#edit').hidden=fairy;
+    buildButton.hidden=true;
     for(const id of ['audio','camera','fullscreen','reset-view']){
       const button=$('#'+id);
       const icon=button.querySelector('use').getAttribute('href').replace(/^#(grove-)?/,'');
@@ -2416,7 +2440,6 @@ function startCloudIsles(){
     current=stage.select(island);
     if(!island){
       current.root.userData.takeHelm=takeHelm;
-      current.root.userData.openWinter=()=>openStudio('winter');
     }
     lightControls();
     current.root.userData.night=twilight=(!island&&night)?1:0;
@@ -2426,6 +2449,9 @@ function startCloudIsles(){
       if(indoors)rooms.pause();else if(walking)walker.pause();
     });
     gathering?.select(!island);
+    if(!island)$('#open-fairy').onclick=()=>{
+      $('#bag-panel').close();openStudio('fairy');
+    };
     nav.forEach((item,i)=>item.setAttribute('aria-pressed',i===island));
     const title=nav[island].textContent.trim();
     const version=n===0&&document.querySelector('meta[name="grove-version"]')?.content;
@@ -2448,7 +2474,14 @@ function startCloudIsles(){
     choose(Math.max(0,ids.indexOf(location.hash.slice(1))),false);
     if(!island&&location.hash==='#winter')travelTo('winter');
     if(!island&&location.hash==='#interface')openStudio('interface');
-    if(!island&&location.hash==='#wintermere')openStudio('winter');
+    if(!island&&location.hash==='#wintermere'){
+      const winter=findRealm('winter');
+      highlight(current.spots.indexOf(winter));stage.focus(winter.view,true);updateZoom();
+      openStudio('winter');
+    }
+    if(!island&&location.hash==='#fairy')openStudio('fairy');
+    if(!island&&location.hash==='#designs')openStudio();
+    if(!island&&location.hash==='#decorate')garden.show(true);
     if(!island&&location.hash==='#expansions')openStudio('expansions');
     if(!island&&location.hash==='#map'&&!inStudio&&!indoors)$('#open-map').click();
   }
@@ -2713,6 +2746,12 @@ function startCloudIsles(){
     twilight+=Math.sign(target-twilight)*Math.min(Math.abs(target-twilight),quiet.matches?1:dt*.86);
     current.root.userData.night=twilight*twilight*(3-2*twilight);
     stage.draw(simulationTime,dt,helm?.view(dt)||gathering?.view||(walking?walker.view(simulationTime,dt):null));
+    // The snow light follows the actual view, including flying, walking,
+    // panning and docking. A selected map destination can be out of date.
+    if(!island){
+      const atWinter=!helm?.active&&current.root.userData.frostLight>.85;
+      if(buildButton.hidden===atWinter)buildButton.hidden=!atWinter;
+    }
     if(walking&&walker.placing)walker.mark();
     if(!island&&walking)nearbyAction();
     air?.advance(dt,island===0,current.root.userData.night);
