@@ -11,6 +11,7 @@
 @font-face { font-family: "The Seasons"; unicode-range: U+0041-005A, U+0061-007A; src: url("assets/fonts/TheSeasons-bd.otf") format("opentype"); font-weight: 600 800; font-style: normal; font-display: swap; }
 
 :root {
+  --scraps:url("assets/processed/gallery-keepsakes.webp");
   --ox: #2a0a10;
   --ox-2: #3f0f18;
   --ox-3: #6b1526;          /* card ink */
@@ -84,14 +85,14 @@ em, i, cite { font-style: normal; }
 
 /* The Crest. Each number and its lamp share the same angle as the needle. */
 .lift-dial {
-  position:absolute;left:26.5%;top:0;width:47%;aspect-ratio:2;overflow:visible;
+  position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;
   pointer-events:none;user-select:none;filter:drop-shadow(0 4px 2px #21070466);
   font-family:"Times New Roman",Times,serif;font-variant-numeric:lining-nums tabular-nums;text-anchor:middle;
 }
 .dial-number {transform:rotate(var(--angle))}
 .dial-number text {
   transform:translateY(-121px) rotate(calc(-1 * var(--angle)));
-  font-size:46px;fill:#f6d59a;filter:url(#dial-bevel);
+  font-size:44px;fill:#ffe6b4;filter:url(#dial-bevel);
 }
 .dial-number circle {fill:#d5a465}
 .dial-number.is-current text {fill:#fff3c9;filter:drop-shadow(0 0 6px #ffba53)}
@@ -100,50 +101,26 @@ em, i, cite { font-style: normal; }
   transform-origin:0 0;transform:rotate(var(--needle));transition:transform .32s cubic-bezier(.32,1.25,.46,1);
 }
 
-/* Reuse the original brass casting. Its crown, button strips and base form
-   one continuous panel, with a full-width hit area for each knob and name. */
-.lift-panel {
-  --end:21.75%; --strip:11.3%; --join:1.2cqw;
-}
-.lift-panel::before,.lift-panel::after {
-  content:""; position:absolute; inset:0 0 auto; height:var(--end); pointer-events:none;
-  background:var(--brass) 50% top/100% 381.68% no-repeat;
-}
-.lift-panel::after {
-  inset:auto 0 0; height:calc(var(--end) + var(--join));
-  background-position:50% bottom; background-size:100% 375.94%;
-}
-.floor:nth-child(1) {--row:0;--source:29.705%}
-.floor:nth-child(2) {--row:1;--source:43.084%}
-.floor:nth-child(3) {--row:2;--source:56.463%}
-.floor:nth-child(4) {--row:3;--source:69.841%}
-.floor:nth-child(5) {--row:4;--source:43.084%}
+/* The knob, plate and click target align to the five physical rows. */
+.lift-panel {position:absolute;inset:0;container-type:inline-size}
+.floor:nth-child(1) {--row:0}
+.floor:nth-child(2) {--row:1}
+.floor:nth-child(3) {--row:2}
+.floor:nth-child(4) {--row:3}
+.floor:nth-child(5) {--row:4}
 .floor {
-  position:absolute; left:24%; width:57%; height:var(--strip); top:calc(var(--end) + var(--row) * var(--strip));
-  border-radius:2cqw; text-decoration:none; -webkit-tap-highlight-color:transparent;
-}
-.floor::before {
-  content:""; position:absolute; left:-42.1053%; width:175.4386%; inset-block:-.45px;
-  background:var(--brass) 50% var(--source)/100% 847.458% no-repeat; pointer-events:none
-}
-/* The extra Lobby strip reuses the second row. Blend its two joins without
-   stretching the photograph or masking the lights. */
-.floor:last-child::before {top:calc(-.45px - var(--join))}
-.floor:last-child::before, .lift-panel::after {
-  border-top:var(--join) solid transparent;
-  mask-image:linear-gradient(transparent, #000 var(--join));
+  position:absolute;left:16%;width:67%;height:9.7%;top:calc(32.07% + var(--row) * 9.8%);
+  border-radius:2cqw;text-decoration:none;
 }
 .floor-knob {
-  position:absolute; left:13.7%; top:50%; width:18%; aspect-ratio:1;
-  /* Let the halo spill over adjacent brass strips and the panel's base. */
-  z-index:1; pointer-events:none;
-  transform:translate(-50%,-50%); border-radius:50%;
+  position:absolute;left:13.5%;top:50%;width:16.1%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   transition:box-shadow .25s, background .25s, transform .12s;
 }
 /* One gilt finish for the live text on all five brass plates. */
 .floor-label {
- position:absolute;z-index:1;inset:0 7% 0 28%;display:grid;place-content:center;white-space:nowrap;
- font:400 5cqw/1 "Snell Roundhand","Apple Chancery","URW Chancery L",Georgia,serif;
+ position:absolute;z-index:1;inset:0 3% 0 30%;display:grid;place-content:center;white-space:nowrap;
+ font:400 5.76cqw/1 "Snell Roundhand","Apple Chancery","URW Chancery L",Georgia,serif;
  color:#ffda93;-webkit-text-stroke:.052cqw;text-shadow:0 -.24cqw .14cqw #321504,.18cqw .27cqw .3cqw #260e03;
 }
 .floor-label.mystery {font:italic 6.15cqw/1 Georgia,serif;letter-spacing:.07em}
@@ -217,10 +194,10 @@ em, i, cite { font-style: normal; }
   font:var(--small); font-size:clamp(12px,1vw,16px); letter-spacing:.14em; text-transform:uppercase;
 }
 .room-nav a {
-  color:var(--cream-dim); text-align:center; text-decoration:none; white-space:nowrap;
+  position:relative; color:#f0d6bb; text-align:center; text-decoration:none; white-space:nowrap;
   min-width:24px; line-height:24px; padding:10px 0; transition:color .2s;
 }
-.room-nav .to-lift {color:var(--silver);font-weight:600}
+.room-nav .to-lift {color:var(--gilt)}
 .room-nav a[aria-current="page"] {color:var(--gilt)}
 .room-nav a:hover,.room-nav a:focus-visible {color:var(--cream)}
 @media(max-width:820px) {
@@ -231,7 +208,7 @@ em, i, cite { font-style: normal; }
     grid-column:1/-1;grid-row:2;flex-wrap:wrap;gap:0 clamp(0px,10vw - 32px,20px);
     letter-spacing:.09em;font-size:clamp(10px,2.85vw,13px)
   }
-  .room-nav a:first-child {margin-right:.9em}
+  .room-nav a:first-child {margin-right:.5em}
 }
 @media (max-width:820px), (any-pointer:coarse), (max-height:540px) {
   .room-nav a {min-width:44px}
@@ -239,8 +216,8 @@ em, i, cite { font-style: normal; }
 
 .room-main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: clamp(40px, 8svh, 90px) clamp(20px, 6vw, 72px) 80px; }
 .room-foot {
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding: 22px clamp(20px, 5vw, 64px);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+  padding:clamp(12px,2.3svh,24px) var(--pad);
   font: 600 11px/1.4 var(--serif); letter-spacing: .24em; text-transform: uppercase; color: var(--cream-dim);
 }
 .room-foot a { display: inline-block; padding: 14px 0; } /* a comfortable tap target */
@@ -295,9 +272,6 @@ em, i, cite { font-style: normal; }
 .pager a:last-child { text-align: right; margin-left: auto; }
 .pager a:hover span { color: var(--cream-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-/* about + ? */
-.prose { max-width: 680px; font-size: 21px; line-height: 1.7; color: var(--cream-2); }
-.big-q { font: 400 clamp(160px, 30vw, 360px)/.8 var(--serif); color: var(--silver); margin: 10px 0 20px; }
 
 @media (max-width: 760px) {
   .project-top { grid-template-columns: 1fr; }
@@ -350,24 +324,21 @@ button:focus-visible,a:focus-visible {outline:2px solid currentColor; outline-of
 .cookie:hover,.cookie:focus-visible {transform:translate(-50%,-57%) rotate(-3deg) scale(1.055)}
 .arrival:not(.is-active) .platter {transform:translate(calc(-50% + var(--slide,-125vw)),-50%) rotate(-7deg)}
 .arrival:not(.is-active) {transition-delay:.18s}
-/* Both castings grow to 120% together. At small sizes the viewport sets the limit. */
-.lift {--lx:31%;--ly:52%;--scale:min(72vw,68.4svh);overflow:clip}
-/* One coordinate system keeps both castings, needle and tap targets together. */
+/* The lift panel and directory. */
+.lift {--lx:31%;--ly:52%;overflow:clip}
+/* One coordinate system for the casting, needle and tap targets. */
 .lift-column {
- --brass:url("assets/processed/brass-plaque-blank.webp");
- position:absolute;left:var(--lx);top:var(--ly);width:var(--scale);aspect-ratio:750/1078;
+ position:absolute;left:var(--lx);top:var(--ly);width:min(39vw,44svh);aspect-ratio:1/2;
  transform:translate(-50%,-50%);--needle:-72deg;transition:transform .55s var(--ease-out) .18s;
  filter:drop-shadow(0 10px 14px #12010477)
 }
 .lift:not(.is-active) .lift-column {transform:translate(70vw,-50%);transition:none}
-.lift-panel {position:absolute;container-type:inline-size}
-.lift-panel {inset:auto 0 0;width:100%;aspect-ratio:1145/1374}
 .lift-title {position:absolute;top:6%;left:var(--lx);transform:translate(-50%,-50%);margin:0;white-space:nowrap;color:var(--gilt);letter-spacing:.27em}
 .lift-title:focus {outline:none}
 .seal-return {position:absolute;top:var(--pad);left:var(--pad);display:flex;align-items:center;gap:10px;z-index:4}
 .seal-return img {width:clamp(44px,5vw,68px);height:auto;filter:drop-shadow(0 4px 6px #17040555);transition:transform .4s}
 .seal-return:hover img {transform:rotate(-12deg)}
-.floor::after {left:28%;width:65%;top:17%;height:66%}
+.floor::after {left:28.6%;width:70%;top:17%;height:66%}
 .floor::after {backdrop-filter:contrast(1.25) brightness(1.24);-webkit-backdrop-filter:contrast(1.25) brightness(1.24)}
 .directory {width:100%;position:relative}
 .directory :is(a,button),.menu>a,.menu>button {display:flex;gap:12px;align-items:baseline;width:100%;padding:.52em 0;text-decoration:none;font-size:clamp(1rem,1.65vw,1.6rem)}
@@ -384,13 +355,14 @@ dialog .crest {margin:auto}dialog form {position:absolute;right:19px;top:15px}
 dialog form button {font-size:28px;width:44px;height:44px}
 dialog a {display:inline-block;margin-top:1.65rem}
 #night-note {
-  width:min(89vw,530px); padding:clamp(28px,5svh,46px) clamp(25px,6vw,58px) clamp(25px,4svh,36px);
-  border:0; outline:1px solid #792c3066; outline-offset:-11px;
-  background:linear-gradient(115deg,#faf3e6,#f4e6ce 78%,#f9f0dd);
-  box-shadow:inset 0 0 22px #a06d2e26,0 20px 54px #17030288;
-  transform:rotate(-1.3deg);
+  width:min(94vw,568px);padding:clamp(30px,5svh,48px) clamp(24px,6vw,54px) clamp(68px,9svh,82px);
+  outline:0;border:0;box-shadow:none;background:transparent url("assets/processed/letter-paper.png") center / 109% 104.5% no-repeat local;
+  filter:drop-shadow(2px 4px 2px #1b0008a8) drop-shadow(0 20px 22px #15030388);
+  transform:rotate(-1.65deg);overscroll-behavior:contain;
 }
-#night-note form {right:13px;top:11px}
+#night-note form {right:4%;top:3.4%}
+#night-note .key-ledger {margin-inline:6%}
+#night-note #night-signoff {margin-right:3%;color:#681d19}
 #night-note .note-ornament {display:flex;align-items:center;justify-content:center;gap:14px}
 #night-note .note-ornament::before,#night-note .note-ornament::after {content:"";width:15%;height:1px;background:#98653688}
 #night-note .orn {width:66px;height:47px}
@@ -404,8 +376,6 @@ dialog a {display:inline-block;margin-top:1.65rem}
 .room-main {overflow-wrap:anywhere}
 .room-main:not(#project) {text-align:center}
 .room-main .lede {text-wrap:pretty;margin:1.4em auto}
-.profile .room-main,.question .room-main,.unknown .room-main {display:flex;flex-direction:column;justify-content:center;align-items:center}
-.big-q {font-style:italic;font-size:clamp(110px,19vw,195px);margin-bottom:.3em}
 .project-top img {object-fit:contain;background:white}
 .ph-box {letter-spacing:.12em}
 .room .is-placeholder {color:var(--placeholder,#ffd7bc)!important}
@@ -481,9 +451,9 @@ dialog a {display:inline-block;margin-top:1.65rem}
 .hint {position:absolute;top:80%;left:43%;transform:rotate(-6deg)}
 .cookie-signoff {display:block;text-align:right;padding-right:.4em;font-size:.9em;line-height:1.05}
 .lift .letter {top:50%;right:14vw;transform:translateY(-50%) rotate(6deg);padding:10vh 4vw 7vh;width:35vw}
-.lift .directory .cap {text-align:center;font:italic min(3.2vw,6svh)/1 Georgia;text-transform:none;letter-spacing:-.05em}
+.lift .directory .cap {text-align:center;font:400 min(3.4vw,6svh)/1.2 var(--serif);text-transform:none;letter-spacing:-.035em}
 .lift .seal-return {left:auto;right:4vw;top:3%}
-.room .room-main {background:var(--paper);color:var(--wine);width:min(88%,1100px);margin:5vh auto;box-shadow:0 16px 32px #12040455;--cream:#57131d;--cream-2:#6a2730;--silver:#854330;--cream-dim:#6a2730;--placeholder:#8b3725}
+.room .room-main {color:var(--wine);width:min(90%,1100px);margin:auto;--cream:#57131d;--cream-2:#6a2730;--silver:#854330;--cream-dim:#6a2730;--placeholder:#8b3725}
 .room .framed {background:#fff5e4;box-shadow:0 5px 18px #46180c55}
 @media(max-aspect-ratio:1/1), (max-width:760px) and (min-height:541px){
  .letter {width:min(80vw,54vh);top:5%;right:6%;padding:3svh 6vw 12svh;transform:rotate(6deg)}
@@ -494,7 +464,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
  .platter {--pw:min(126vw,94svh);--x:43%;--y:58%;--cookie-y:79%;--cookie-x:64%}
  .envelope {right:-3%;width:51vw;bottom:4%}
  .hint {top:auto;bottom:9%;left:25%;translate:-50% 0;width:max-content;max-width:44vw;font-size:min(1rem,4.3vw)}
- .lift {--lx:50%;--ly:calc(50% + 32px);--scale:min(136.8vw,calc((100svh - 67px) / 1.40))}
+ .lift {--lx:50%;--ly:calc(50% + 32px)}
  .lift .letter {display:none}
 }
 @media(max-height:730px) and (orientation:portrait){.letter .signature {display:none}.letter {top:4%}.platter {--y:62%}}
@@ -519,7 +489,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
 
 /* Damask, brass and light from House Special, with the Correspondence stationery. */
 :root { --mx:50%; --my:45%; }
-.house { position:fixed; top:clamp(10px,2.35svh,40px); height:clamp(44px,6.5svh,72px); z-index:8; pointer-events:none; }
+.house { position:absolute; top:clamp(10px,2.35svh,40px); height:clamp(44px,6.5svh,72px); z-index:8; pointer-events:none; }
 .house button { pointer-events:auto; }
 .house .crest { width:clamp(80px,10vw,120px); height:clamp(44px,7.5svh,70px); }
 .house .time,.sound { color:#f1d9ac; text-shadow:0 1px 5px #210208; }
@@ -565,7 +535,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
   0%,100% {transform:perspective(1700px) rotateX(0) rotateZ(0) translateY(0)}
   47% {transform:perspective(1700px) rotateX(5.5deg) rotateZ(1.45deg) translateY(-2.3%)}
 }
-@keyframes reflected-light {0%,100% {opacity:0} 50% {opacity:.88}}
+@keyframes reflected-light {50% {filter:brightness(1.12) sepia(.08)}}
 @keyframes paper-fan {
   0%,90%,100% {transform:translate(0,0) rotate(0)}
   40%,51% {transform:var(--spread)}
@@ -575,10 +545,8 @@ dialog a {display:inline-block;margin-top:1.65rem}
 .welcome-table > .letter {transition:translate .45s var(--ease-out),rotate .45s var(--ease-out),box-shadow .45s}
 @media (prefers-reduced-motion:no-preference) {
   .welcome-table.in-view .tray-rock {animation:table-service 5.5s ease-in-out infinite}
-  .welcome-table.in-view .tray-setting::before {
-    content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
-    mask:url("assets/processed/lobby-tray.webp") center/100% 100% no-repeat;
-    background:linear-gradient(172deg,#fff4d388,transparent 46%,#ffe8b561);
+  /* Let the reflection follow the tray's own transparency, even on file URLs. */
+  .welcome-table.in-view .platter-img {
     animation:reflected-light 5.5s ease-in-out infinite;
   }
   .welcome-table.in-view .sugar-pearl {animation:pearl-light 3.95s linear var(--delay) infinite}
@@ -627,7 +595,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
 .lift .lift-title {top:5.6svh;left:50%;line-height:1.2}
 .lift .letter {top:54%}
 @media (min-aspect-ratio:1/1) and (min-width:761px) {
- .arrival .letter {padding-bottom:9svh}
+ .arrival .letter {padding-bottom:6.5svh}
  .arrival .letter .cap {margin-bottom:clamp(22px,4.2svh,62px)}
  .arrival .letter .note p:not(.cap) {line-height:1.47}
  .arrival .envelope {bottom:2%}
@@ -678,11 +646,11 @@ dialog a {display:inline-block;margin-top:1.65rem}
  .arrival .letter .cap {margin-bottom:2.8svh}
  .arrival .letter .note p:not(.cap) {font-size:clamp(12px,3.3svh,16px);line-height:1.3}
  .arrival .envelope {width:29svh;bottom:-2%}
- .arrival .platter {--pw:min(68vw,115svh);--y:49%}
+ .arrival .platter {--pw:min(63vw,115svh);--x:30%;--y:49%}
  .arrival .hint {top:min(87%,calc(100% - 2.5em));left:34%;translate:none}
  .lift .letter {display:none}
  .lift .lift-title {left:50%;top:26px}
- .lift {--lx:50%;--ly:calc(50% + 24px);--scale:min(120vw,calc((100svh - 49px) / 1.40))}
+ .lift {--lx:50%;--ly:calc(50% + 24px)}
  .house .sound,.house .time {font-size:.7rem}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -693,10 +661,11 @@ dialog a {display:inline-block;margin-top:1.65rem}
 /* Keep the postmark clear of the first line at every paper size. */
 .arrival .post {width:min(11.5vw,17.8svh);height:auto;aspect-ratio:196/110}
 .arrival .letter .signature {margin-top:1.13em}
-/* Warm, lightly fibred stock, limited to the lift directory. */
-.lift .directory .cap {margin:.25em 0 1em}
-.lift .letter {padding-block:clamp(42px,8.3svh,96px);isolation:isolate;box-shadow:inset 0 0 18px #89592210,0 4px 5px #17040555,0 18px 28px #17040566}
-.lift .letter::before,.envelope::after,#night-note::before,.folded-note::after,.postcard::after {
+/* The same lightly fibred paper stock throughout the hotel. */
+.lift .directory .cap {margin:.22em 0 .6em}
+.lift .letter {padding-block:clamp(26px,4.4svh,64px) clamp(36px,6.5svh,80px);isolation:isolate;box-shadow:inset 0 0 18px #89592210,0 4px 5px #17040555,0 18px 28px #17040566}
+.letter::after,.stationery::before,#letter::before,
+.envelope::after,.postcard::after {
  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56 .79' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.65' intercept='-.34'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23eee' d='M0 0h220v220H0z' filter='url(%23p)'/%3E%3C/svg%3E");
 }
@@ -722,7 +691,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
 }
 @media (aspect-ratio > 1/1) and (max-aspect-ratio:5/4) and (min-width:761px) and (min-height:581px){
  .lift .letter {width:40vw;right:5.6vw}
- .lift {--lx:27%;--ly:53%;--scale:min(68.4vw,64.8svh)}
+ .lift {--lx:27%;--ly:53%}
  .arrival .letter{width:38%;right:3vw}
  .arrival .platter{--x:30%;--pw:65vw}
  .arrival .hint{left:27%;top:76%}
@@ -731,7 +700,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
 /* Door and hardware share the 1536 × 1024 photograph's coordinates. */
 .room:is(.at-the-door,.crossing) {overflow:hidden}
 .room.at-the-door .room-head {position:fixed;inset:var(--rail,0px) 0 auto;z-index:66;padding:0;display:block;pointer-events:none;border:0}
-.at-the-door .room-head .room-nav,.at-the-door .room-mark {display:none}
+.at-the-door .room-head :is(.room-nav,.room-mark,.reception-link) {display:none}
 .at-the-door .room-head .sound,.threshold .return-lift {position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--pad);pointer-events:auto;text-shadow:0 1px 5px #210507}
 .threshold {position:fixed;inset:var(--rail,0px) 0 0;display:flex;align-items:center;justify-content:center;z-index:65;overflow:hidden;overflow:clip;isolation:isolate}
 .door-shade,.threshold::after {position:absolute;inset:0;pointer-events:none}
@@ -883,17 +852,13 @@ dialog a {display:inline-block;margin-top:1.65rem}
  font-size:clamp(16px,min(1.44vw,2.55svh),25px);line-height:1.35;letter-spacing:.004em;
 }
 #arrival .letter .signature {
- text-align:right;margin:1.05em .18em 0 0;line-height:1.15;
- translate:0 1cm;
+ text-align:right;margin:1em .18em 0 auto;line-height:1.15;white-space:nowrap;
 }
 @media (max-aspect-ratio:1/1),(max-width:760px) and (min-height:541px){
  #arrival .letter {--post-w:min(41vw,18.7svh);--top-inset:1.3svh}
  #arrival .letter .note p[data-content="bio"]{font-size:clamp(14px,1.88svh,19px);line-height:1.23}
  #arrival .letter .note{padding-top:calc(var(--post-h) + 1svh)}
- #arrival .letter .signature{font-size:min(6.2vw,3svh);margin-top:1em;translate:0 min(1cm,2.5svh)}
-}
-@media (min-aspect-ratio:3/5) and (max-aspect-ratio:1/1) {
- #arrival .letter .signature {translate:0 1svh}
+ #arrival .letter .signature{font-size:min(6.2vw,3svh);margin-top:1.2em}
 }
 @media (max-height:760px) and (orientation:portrait) {
  #arrival .letter {--post-w:min(40vw,18svh);--top-inset:1.05svh}
@@ -902,7 +867,7 @@ dialog a {display:inline-block;margin-top:1.65rem}
 }
 @media(max-height:580px) and (orientation:landscape) {
  #arrival .letter {--post-w:min(16vw,24svh);--top-inset:1.8svh}
- #arrival .letter .note p[data-content="bio"] {font-size:clamp(12px,3.5svh,16px);line-height:1.22}
+ #arrival .letter .note p[data-content="bio"] {font-size:clamp(12px,min(3.5svh,2.15vw),16px);line-height:1.22}
  #arrival .letter .note {padding-top:calc(var(--post-h) + 1.55svh)}
 }
 /* Give the right-aligned signature room above the seal on a wide screen. */
@@ -931,18 +896,17 @@ dialog a {display:inline-block;margin-top:1.65rem}
   padding:clamp(18px,4svh,64px) 0 clamp(32px,6svh,86px); overflow:clip;
 }
 .gallery-wall {
-  --scraps:url("assets/processed/gallery-keepsakes.webp");
   position:relative; container-type:inline-size; width:min(94vw,max(770px,169svh),1650px);
 }
 .gallery-intro {
   position:absolute; left:2%; top:2.5cqw; width:30%; text-align:center;
   color:var(--paper); text-shadow:0 3px 10px #1a000674;
 }
-.gallery-intro p {
+.floor-heading,.gallery-intro p {
   margin:0 0 1.35cqw; color:var(--gilt); display:flex; gap:1em; justify-content:center;
   font:400 clamp(10px,1.03cqw,17px)/1.3 Georgia,serif; letter-spacing:.2em; text-transform:uppercase;
 }
-.gallery-intro p span {font-size:.88em}
+.floor-heading span,.gallery-intro p span {font-size:.88em}
 .gallery-intro h1 {font:400 7.55cqw/.94 var(--serif); margin:0; letter-spacing:-.05em}
 .gallery-intro h1 em {
   display:block; margin:.37em 0 0 .91em; font:400 6cqw/1.1 var(--script);
@@ -987,7 +951,8 @@ dialog a {display:inline-block;margin-top:1.65rem}
 .scroll-gallery span {font:1.3em/1 Georgia,serif}
 .scroll-gallery:hover {color:var(--paper)}
 .gallery-foot {color:var(--gilt)}
-.exhibits li:is(:nth-child(2),:nth-child(7)) .exhibit::after {
+.exhibits li:is(:nth-child(2),:nth-child(7)) .exhibit::after,
+.project-top .framed::after {
   content:""; position:absolute; top:-10%; right:-7%; width:42%; aspect-ratio:407/666;
   background:var(--scraps) 62.35% 17.87% / 377.4% 153.76% no-repeat;
   clip-path:polygon(0 0,100% 0,100% 53%,90% 70%,90% 100%,0 100%);
@@ -1172,8 +1137,8 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
 }
 
 
-/* Lift. Sharpen the cast rim at its final display size, keeping the pointer live. */
-.lift-column {filter:url(#cast-edge) drop-shadow(0 1px .5px #160600c9) drop-shadow(0 10px 14px #12010477)}
+/* A short shadow seats the brass panel against the wall. */
+.lift-column {filter:drop-shadow(0 2px 1px #120000e0) drop-shadow(0 10px 10px #120003b5)}
 /* Let the guest's own floor selection take over from the idle lights. */
 @keyframes dial-light {
   0%,33%,100% {filter:drop-shadow(0 0 0 #f6ce7700) brightness(1)}
@@ -1206,7 +1171,7 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
 }
 .door-hinge {filter:contrast(1.035) brightness(1.012)}
 
-/* The second half of the lobby is the night desk. Both views share one cloth. */
+/* The second half of the lobby is the night desk. */
 #arrival {overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;scrollbar-width:none}
 #arrival::-webkit-scrollbar {display:none}
 #arrival > .cloth {position:fixed}
@@ -1218,78 +1183,13 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
 .desk-link span {font:18px/1 Georgia,serif}
 .desk-link:hover {color:white}
 .welcome-table .desk-link {position:absolute;bottom:2.5%;left:var(--pad);z-index:2}
-/* The desktop spans the room. Only the objects are constrained on wide screens. */
-#reception {
-  --span:min(100vw,182svh);
-  --depth:min(28svh + 4vw,26vw,37svh);
-  --front:clamp(57px,10vw,17svh);
-  /* Lower the whole desk together, retaining a brass edge on short screens. */
-  --drop:min(3cm,var(--front) - min(3svh,24px));
-  --rim:calc(var(--front) - var(--drop));
-  --wall:calc(100% - var(--depth) - var(--rim));
-  --marble-size:calc(var(--depth) * 2.18);
-}
-#desk-name {
-  position:absolute;left:50%;top:calc(var(--wall) * .50);transform:translate(-50%,-50%);
-  display:flex;align-items:center;gap:.3em;color:var(--paper);margin:0;outline:none;
-  font:400 min(7.3vw,11.5svh)/1.14 var(--serif);letter-spacing:-.032em;
-}
-#desk-name::before,#desk-name::after {
-  content:"";width:.95em;height:1px;background:linear-gradient(to right,transparent,#ebc883b8);
-}
-#desk-name::after {rotate:180deg}
-#reception .desk-link {
-  position:absolute;right:var(--pad);top:clamp(10px,2.35svh,40px);height:clamp(44px,6.5svh,72px);
-  color:#f9dfaa;text-shadow:0 1px 5px #170203;
-}
-.house:has(.sound:not([hidden])) + .stage #reception .desk-link {margin-top:clamp(44px,6.5svh,72px)}
-/* Keep the brass lip and drawer below the new stone worktop. */
-#reception::before {
-  content:"";position:absolute;inset:auto 0 calc(-1 * var(--drop));height:var(--front);
-  background:url("assets/processed/reception-table.webp") center bottom / max(101%, var(--front) * 10) 500% no-repeat;
-}
-.desk-marble,.writing-table {position:absolute;bottom:var(--rim);height:var(--depth)}
-.desk-marble {
-  inset-inline:0;overflow:hidden;background:#4a261a;
-  box-shadow:0 -2px 2px #26070c80,0 -6px 20px #20010835;
-}
-.desk-marble svg {
-  /* Render the stone at twice the size before projecting it across the counter. */
-  position:absolute;top:0;left:50%;translate:-50% 0;width:max(200%,var(--marble-size) * 6);height:330%;
-  transform-origin:top;transform:perspective(calc(6 * var(--depth))) rotateX(60deg) scale(.5);
-}
-.desk-marble::after {
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 33% 90% at 21% 42%,#ffcf8440,transparent),
-    radial-gradient(ellipse 20% 70% at 84% 33%,#ffc06233,transparent),
-    linear-gradient(90deg,#23030d60,transparent 22% 79%,#23030d60),
-    linear-gradient(#26020a73,#3510133d 32%,#2c06144a 82%,#26081070);
-  box-shadow:inset 0 1px #c9925880,inset 0 -1px 3px #240911a6;
-}
-.writing-table {
-  isolation:isolate;container-type:inline-size;width:var(--span);left:50%;transform:translateX(-50%);
-}
-.desk-lamp,.desk-candle,.desk-bell {position:absolute}
-.desk-lamp,.desk-candle {isolation:isolate}
-.desk-lamp::before,.desk-candle::before {pointer-events:none}
-.desk-lamp {left:5.6%;bottom:8%;width:min(27.2%,43.65svh,46svh - 24px)}
-.desk-candle {right:4.5%;bottom:54%;width:18.2%}
+/* Reception desk objects */
 .writing-table svg {display:block;width:100%;height:auto;pointer-events:none}
-.desk-lamp svg,.candle-wax {
-  filter:drop-shadow(0 .16cqw .12cqw #20060194);
-}
+.desk-lamp,.desk-candle,.desk-bell {position:absolute;isolation:isolate}
 .desk-lamp::before,.desk-candle::before,.desk-bell::before {
-  content:"";position:absolute;left:50%;translate:-50% -50%;aspect-ratio:1;
+  content:"";position:absolute;left:50%;translate:-50% -50%;aspect-ratio:1;pointer-events:none;
   background:radial-gradient(closest-side,#fff4b699,#ffa33a4a 28%,#ff9b4226 54%,transparent);
 }
-.desk-lamp::before {width:194%;top:32%;left:54%}
-.desk-candle::before {
-  width:174%;top:8%;left:52%;
-  background:radial-gradient(closest-side,#fff2bfc7,#ffb04060 15%,#ff9f3e25 45%,transparent);
-}
-/* The flame can rise above the photo, even at the peak of a gust. */
-.desk-candle,.desk-candle svg {overflow:visible}
-.candle-flame,.candle-breeze {transform-box:view-box;transform-origin:0 0}
 .ember {
   left:54%;top:9%;width:1.2%;aspect-ratio:.65;border-radius:50%;
   background:#fff0a8;box-shadow:0 0 6px 2px #ff932e;
@@ -1348,7 +1248,7 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
   }
   /* Dim the shade and its pool of light together. */
   .desk-lamp::before {--bright:1;--soft:.84;--low:.59}
-  .shade-dimmer {--bright:0;--soft:.28;--low:.67}
+  .shade-dimmer {--bright:0;--soft:.16;--low:.29}
 }
 @keyframes wick-flicker {
   0%,100% {transform:skewX(-1deg) scale(1,1)}
@@ -1376,43 +1276,35 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
   8%,20%,35%,58%,72%,88%          {opacity:var(--soft)}
   18%,66%                         {opacity:var(--low)}
 }
-.desk-lamp::after,.desk-candle::after,.desk-bell::after {
-  content:"";position:absolute;bottom:-6%;left:-12%;width:124%;height:19%;z-index:-1;
+.desk-bell::after {
+  content:"";position:absolute;bottom:-9%;left:-24%;width:148%;height:40%;z-index:-1;
   background:radial-gradient(closest-side,#170303e0 29%,#24070a90 54%,transparent);
   pointer-events:none;
 }
-.desk-lamp::after {left:-19%;bottom:-5.5%;height:15%}
-.desk-candle::after {height:25%;bottom:-6%}
-.desk-bell::after {height:40%;bottom:-9%;width:148%;left:-24%}
-.folded-note,.postcard {
-  position:absolute;box-shadow:0 .12cqw .1cqw #301406a1,0 .4cqw .6cqw #2f0e067a;
-}
+/* A three-dimensional folded place card stands above the flattened postcard. */
 .folded-note {
-  left:29.4%;top:31%;width:25.5%;height:61%;z-index:3;
-  display:grid;place-items:center;isolation:isolate;
-  color:#691727;transform:perspective(74cqw) rotateX(43deg) rotateZ(-9deg);
-  background:linear-gradient(165deg,transparent 48%,#ac8b5833 49.6%,#fff8e64d 50%,transparent 52%),
-    linear-gradient(110deg,#e1c9a8,#faf0d9 43%,#f1e1c1 89%,#dfc39a);
-  box-shadow:inset 0 0 1.6cqw #9f683337,0 .12cqw #ccb084,0 .22cqw #6d4225,0 .42cqw .6cqw #260c04aa;
-  transition:translate .26s;
+  position:absolute;z-index:3;isolation:isolate;
+  --card-angle:-4deg;transform:rotate(var(--card-angle));transform-origin:50% 88%;
+  transition:translate .32s var(--ease-out);
 }
+.folded-note img {
+  display:block;width:100%;height:100%;pointer-events:none;
+  filter:brightness(.97) drop-shadow(0 .09cqw .065cqw #471705) drop-shadow(.32cqw .38cqw .27cqw #1b0403aa);
+}
+.folded-note::before,.folded-note::after {content:"";pointer-events:none;position:absolute;z-index:-1}
 .folded-note::before {
-  content:"";position:absolute;inset:7% 4%;pointer-events:none;
-  border:1px solid #9b663c6e;outline:1px solid #9b663c3d;outline-offset:.21cqw;
+  inset:71% -4% 9% 2%;transform:skewX(-44deg);
+  background:linear-gradient(0deg,#220805b8,#23040225);filter:blur(.22cqw);
 }
-.folded-note::after,.postcard::after {opacity:.48}
-.folded-note span {
-  font:4.25cqw/1 "Ballet",cursive;white-space:nowrap;
-  text-shadow:0 .06cqw #fff9;margin-top:-.16em;
+.folded-note::after {
+  top:81%;width:100%;height:42%;left:.4%;scale:1 -1;opacity:.29;
+  background:url("assets/processed/guest-card.png") center/100% 100%;
+  mask-image:linear-gradient(transparent 60%,#000 90%);filter:blur(.19cqw) sepia(.8);
 }
-.folded-note:is(:hover,:focus-visible) {translate:0 -5%}
-.folded-note:focus-visible {outline:2px solid var(--gilt)}
-.postcard {
-  top:1%;left:36.9%;width:21.5%;height:52%;border:.73cqw solid #e6d0ad;
-  background:url("assets/processed/harbour.webp") center/cover;
-  transform:perspective(72cqw) rotateX(48deg) rotateZ(10deg);
-  filter:sepia(.16) brightness(.9);
-}
+.folded-note:is(:hover,:focus-visible) {translate:0 -4%}
+.folded-note:focus-visible {outline:2px solid var(--gilt);outline-offset:.2cqw}
+.postcard {position:absolute;box-shadow:0 .12cqw .1cqw #301406a1,0 .4cqw .6cqw #2f0e067a}
+.postcard::after {opacity:.48}
 .desk-bell {left:64%;bottom:36%;width:11.76%;border-radius:48% 48% 23% 23%;isolation:isolate}
 .desk-bell svg {
   filter:drop-shadow(0 .22cqw .15cqw #210901a6);
@@ -1473,50 +1365,16 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
 .hotel-key:focus-visible {outline:2px dashed var(--gilt);outline-offset:4px}
 .profile .room-main,.question .room-main,.unknown .room-main {position:relative;isolation:isolate}
 .room-main .hotel-key:focus-visible {outline-color:#793e1a}
-/* The letter and its sign-off share a right margin. */
-.profile .room-main {
-  --measure:min(100%,800px);
-  padding:clamp(34px,4.8svh,64px) clamp(70px,8vw,116px) clamp(40px,5.5svh,68px);
-}
-.profile .kicker {margin-bottom:12px}
-.profile .room-title {font-size:clamp(44px,min(7.5vw,10.5svh),96px)}
-.profile .lede {
-  width:var(--measure);max-width:none;text-align:center;
-  margin:1.15em auto 0;font-size:clamp(18px,min(1.5vw,2.45svh),21px);line-height:1.42;
-}
-.profile .lede p {margin:0;text-wrap:balance}
-.profile .lede p + p {margin-top:.78em}
-.profile .signature {
-  width:var(--measure);margin:1em 0 0;text-align:right;
-  font-size:clamp(23px,2.12vw,32px);line-height:1.25;
-}
-@media (max-width:720px) {
-  .profile .room-main {padding-inline:clamp(24px,8vw,44px)}
-  .profile .room-title {font-size:clamp(38px,10vw,62px)}
-  .profile .lede {font-size:clamp(17px,4.6vw,19px);line-height:1.48;margin-top:1.5em}
-}
 /* Contain the unused canvas around the heart without cutting off the key at the paper edge. */
-html:has(> .profile), .profile {overflow-x:clip}
+html:has(> :is(.profile,.unknown,.question)), .profile {overflow-x:clip}
 .profile .hotel-key {
-  right:1%;top:10%;width:clamp(68px,7.6vw,120px);--x:50%;--y:19.5%;--photo:365%;--turn:-7deg;
+  right:-9%;top:-12%;width:23%;--x:50%;--y:19.5%;--photo:365%;--turn:-2deg;
   transform-origin:44% -3%;
 }
 @keyframes heart-pendulum {0%,100% {rotate:-5deg} 50% {rotate:9deg}}
 @media (prefers-reduced-motion:no-preference) {
   .profile:not(.at-the-door) .hotel-key {animation:heart-pendulum 3.95s ease-in-out infinite}
   .profile .hotel-key:is(:hover,:focus-visible) {animation-play-state:paused}
-}
-@media (max-width:1024px) {
-  .profile .hotel-key {top:5%;right:0;--turn:-9deg}
-}
-@media (max-width:720px), (max-aspect-ratio:1/1) {
-  .profile .hotel-key {top:-6px;right:-3%;width:clamp(48px,15vw,61px);--turn:-9deg}
-}
-.question .hotel-key {
-  top:8%;left:5%;width:clamp(70px,9.4vw,146px);--x:49%;--y:39.6%;--photo:540%;--turn:-16deg;
-}
-.unknown .hotel-key {
-  left:4%;bottom:6%;width:clamp(72px,8.5vw,135px);--x:50%;--y:16.4%;--photo:330%;--turn:-88deg;
 }
 .keepsake .hotel-key {
   bottom:-44%;right:3%;width:39%;--photo:321%;--x:27.6%;--y:30.7%;--turn:-155deg;
@@ -1531,34 +1389,6 @@ html:has(> .profile), .profile {overflow-x:clip}
   clip-path:none;pointer-events:none;filter:brightness(.87) sepia(.12);
 }
 .writing-table .hotel-key::before {content:"";position:absolute;inset:30% 65% 28% -73%}
-@media (aspect-ratio > 1/1) {
-  #desk-name {left:53%}
-  #desk-name::before,#desk-name::after {width:.65em}
-}
-@media (max-aspect-ratio:1/1) {
-  #reception {
-    --front:clamp(64px,21vw,12svh);
-    --depth:min(94vw,45svh);
-    --span:min(100vw,61svh);
-    --marble-size:calc(var(--span) * .83);
-  }
-  #desk-name {font-size:min(13vw,8svh);top:calc(var(--wall) * .37)}
-  .desk-lamp {left:1%;bottom:58%;width:min(46%,21.4svh)}
-  .desk-candle {right:1.3%;bottom:81%;width:29.4%}
-  .desk-bell {left:48%;bottom:65%;width:21%}
-  .folded-note {
-    left:8%;top:59%;width:60%;height:33%;
-    transform:perspective(180cqw) rotateX(30deg) rotateZ(-9deg);
-  }
-  .folded-note span {font-size:10cqw}
-  .postcard {left:32%;top:38%;width:49%;height:30%;border-width:1.9cqw;transform:perspective(180cqw) rotateX(32deg) rotateZ(9deg)}
-  .writing-table .hotel-key {left:78%;top:72%;width:27%;--turn:45deg;transform:translate(-50%,-50%) scaleY(.76)}
-}
-@media (max-width:600px) and (orientation:portrait) {
-  #reception::before {background-size:210vw 500%}
-  #reception .desk-link {font-size:.71rem;top:max(9px,env(safe-area-inset-top))}
-}
-
 .clerk-message {
   position:fixed;z-index:90;left:50%;bottom:max(26px,6svh);transform:translate(-50%,5px);
   max-width:90vw;width:max-content;background:var(--paper);color:var(--wine);padding:.8em 1.55em;
@@ -1567,7 +1397,7 @@ html:has(> .profile), .profile {overflow-x:clip}
   pointer-events:none;opacity:0;transition:opacity .22s,transform .22s;
 }
 .clerk-message.show {opacity:1;transform:translate(-50%,0)}
-#night-note {width:min(92vw,566px);padding-inline:clamp(18px,5vw,46px)}
+
 #night-message {white-space:pre-line;font-size:clamp(16px,4.52vw,25px);text-wrap:balance}
 #night-signoff {margin-top:.25em}
 #night-count {
@@ -1576,8 +1406,6 @@ html:has(> .profile), .profile {overflow-x:clip}
 }
 @media(max-aspect-ratio:1/1),(max-width:760px) and (min-height:541px) {
   .welcome-table .desk-link {bottom:.7%;font-size:.71rem}
-  .question .hotel-key {top:5%;left:-4%;width:68px;--turn:11deg}
-  .unknown .hotel-key {left:6%;bottom:0;width:57px;--turn:-96deg}
   .keepsake .hotel-key {bottom:-48%;right:10%;width:41%;--turn:-158deg}
 }
 @media (max-height:580px) and (orientation:landscape) {
@@ -1694,3 +1522,367 @@ html:has(> .profile), .profile {overflow-x:clip}
 @media (prefers-reduced-motion:reduce) {
   .folded-note,.hotel-key,.hotel-key img,.hotel-key::after,.desk-bell::before,.desk-bell svg,.clerk-message,.supper-treat,.supper-treat img {transition:none}
 }
+
+/* Wayfinding. The wax seal, links and clock share a baseline. */
+.work-link,.desk-lift,.room-mark,.reception-link {
+  display:flex; align-items:center; gap:.75em; text-decoration:none; min-height:44px;
+  font:var(--small); letter-spacing:.14em; text-transform:uppercase; color:var(--gilt);
+}
+.work-link,.lift .reception-link {
+  position:absolute; right:var(--pad); top:clamp(10px,2.35svh,40px);
+  height:clamp(44px,6.5svh,72px); z-index:4; text-shadow:0 1px 5px #210208;
+}
+.house:has(.sound:not([hidden])) ~ .work-link {margin-top:clamp(44px,6.5svh,72px)}
+.monogram::before,.monogram::after {
+  position:absolute; content:""; top:50%; height:1px; width:clamp(0px,40vw - 208px,28vw);
+  background:linear-gradient(90deg,#f9d89a85,transparent); left:135%;
+}
+.monogram::before {left:auto;right:135%;rotate:180deg}
+.work-link span,.desk-lift i {font:18px/1 Georgia,serif;transition:translate .25s}
+.work-link:is(:hover,:focus-visible) span {translate:3px -3px}
+
+.desk-lift:is(:hover,:focus-visible) i {translate:0 -3px}
+:is(.desk-lift,.work-link,.room-mark,.reception-link):is(:hover,:focus-visible) {color:#fff5dc}
+.room-head .reception-link {justify-self:end}
+.room-head .sound {position:absolute;right:var(--pad);top:80%}
+.key-tally {display:flex;align-items:center;gap:.55em;font:400 1em Georgia,serif;letter-spacing:.04em;white-space:nowrap}
+.key-tally svg {width:1.05em;rotate:41deg}
+.room-nav a::after {
+  content:""; position:absolute; left:50%; bottom:.1em; width:5px; height:5px; background:var(--gilt);
+  transform:translateX(-50%) rotate(45deg) scale(0); transition:transform .25s var(--ease-out);
+}
+.room-nav a:is([aria-current],:hover,:focus-visible)::after {transform:translateX(-50%) rotate(45deg)}
+.room-nav .to-lift::before {
+  content:"";position:absolute;height:1.1em;top:50%;translate:0 -50%;left:clamp(-26px,-1.5vw,-9px);
+  border-left:1px solid #e7bc7873;
+}
+.room-foot {color:var(--gilt);font-weight:400;font-size:clamp(11px,1vw,14px)}
+.room-foot::after {content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#ecc38173,transparent)}
+.room-foot a:last-child {order:1}
+@media(max-width:820px) {
+  .room-head .reception-link {grid-column:2;grid-row:1}
+  .room-head .sound {top:5px;right:50%;translate:50% 0}
+  .room-nav .to-lift::before {left:0}
+  .room-mark,.room-head .reception-link {font-size:clamp(10px,2.9vw,13px);letter-spacing:.09em}
+}
+@media(max-width:380px) {
+  .room-nav {gap:0;justify-content:space-between}
+  .room-nav a:first-child {margin-right:.25em}
+  .room-nav a {min-width:38px}
+  .room-foot {letter-spacing:.09em}
+}
+@media(max-aspect-ratio:1/1), (max-width:760px) and (min-height:541px) {
+  .work-link,.lift .reception-link {top:max(9px,env(safe-area-inset-top));font-size:clamp(10px,2.78vw,13px);letter-spacing:.085em;gap:.4em}
+}
+@media(max-width:540px) {
+  .lift .key-tally {display:none}
+  .work-link {font-size:clamp(10px,2.8vw,12px)}
+}
+@media(max-height:580px) and (orientation:landscape) {
+  .work-link,.lift .reception-link {top:3px;font-size:.7rem}
+
+}
+
+/* Correspondence. Inset rules are printed inside the edge of each sheet. */
+.letter,.stationery,#letter {
+  --foil:#a7754070; isolation:isolate;
+  outline:1px solid var(--foil); outline-offset:-10px;
+}
+.letter::after,.stationery::before,#letter::before {
+  opacity:.17; border:1px solid #7b4e1d; inset:13px;
+  box-shadow:0 0 0 14px #82531711;
+}
+.letter .crest {color:#8a502e}
+.letter-end {display:flex;align-items:flex-end;justify-content:space-between}
+.letter-end a {
+  display:inline-flex;align-items:center;gap:.4em;min-height:44px;margin-bottom:-.45em;
+  font:400 clamp(10px,.9vw,15px)/1.3 var(--serif);text-transform:uppercase;
+  color:var(--wine);letter-spacing:.12em;text-decoration:none;
+}
+.letter-end a:hover {text-decoration:underline}
+.letter-end a span {font:1.3em/1 Georgia,serif}
+@media(max-height:800px) and (orientation:portrait) {
+  .letter-end {position:relative}
+  .letter-end a {position:absolute;top:0;left:0}
+}
+@media(max-height:580px) and (orientation:landscape) {
+  .letter-end a {display:none}
+}
+@media(max-width:370px) {
+  .letter-end a {letter-spacing:.05em}
+}
+#arrival .crest {
+  position:absolute; left:8%; top:calc(var(--top-inset) + var(--post-h)*.22);
+  width:25%; height:calc(var(--post-h)*.63);
+}
+.directory .crest {margin:auto;width:min(9vw,14svh,160px);height:auto;aspect-ratio:120/68}
+.directory :is(a,button) span {font:400 .87em/1.4 Georgia,serif;letter-spacing:.04em}
+.directory :is(a,button) em {transition:translate .3s}
+.directory :is(a,button):is(:hover,:focus-visible) em {translate:0 -.16em}
+.invitation {position:absolute; width:min(6.6vw,10svh); right:102%; bottom:92%;rotate:46deg}
+@media (prefers-reduced-motion:no-preference) {
+  .welcome-table.in-view .invitation path {animation:ink-stroke .85s .65s ease-out backwards}
+  @keyframes ink-stroke {from {stroke-dasharray:0 1} to {stroke-dasharray:1 1}}
+  .lift.is-active .letter {animation:file-in .76s var(--ease-out) backwards}
+  @keyframes file-in {from {opacity:0; translate:7% 7%; rotate:4deg}}
+  #night-note[open],#letter[open] {animation:unfold .4s var(--ease-out)}
+  @keyframes unfold {from {opacity:.1;scale:.955;translate:0 16px}}
+}
+@media(max-aspect-ratio:1/1),(max-width:760px) and (min-height:541px) {
+  .invitation {right:-24%;bottom:120%;width:min(17vw,8svh);rotate:92deg}
+  #arrival .letter {padding-inline:6.6vw}
+}
+@media(max-height:700px),(min-aspect-ratio:19/10),(min-aspect-ratio:3/5) and (max-aspect-ratio:5/4) {
+  .invitation {display:none}
+}
+.key-ledger {display:flex;justify-content:space-evenly;align-items:center;margin:.6em auto 0}
+.key-ledger :is(a,button) {
+  display:grid;justify-items:center;gap:.36em;min-width:44px;min-height:44px;margin:0;
+  padding:.4em .2em;font:400 .78rem/1 Georgia,serif;letter-spacing:.06em;text-decoration:none;
+}
+.key-ledger svg {width:18px;opacity:.35;transition:translate .25s}
+.key-ledger .found svg {color:#9a5d14;opacity:1;filter:drop-shadow(1px 1px .2px #dbb473)}
+.key-ledger :is(a,button):is(:hover,:focus-visible) svg {translate:0 -4px;opacity:1}
+@media(max-width:355px) {
+  .work-link span {display:none}
+  .work-link {letter-spacing:.06em}
+}
+@media(max-height:700px) and (orientation:portrait) {
+  .arrival .hint {bottom:9%}
+}
+@media(min-aspect-ratio:7/10) and (max-aspect-ratio:1/1) and (min-width:540px) {
+  #arrival .letter {width:min(81vw,62svh);padding-inline:5vw}
+  #arrival .platter {--pw:79svh;--x:46%}
+  .arrival .hint {font-size:clamp(16px,2.4vw,22px)}
+}
+/* Compact landscape windows need two columns so the tray clears the letter. */
+@media(orientation:landscape) and (max-width:760px) {
+  #arrival .platter {--x:29%;--pw:min(62vw,115svh);--y:46%}
+  #arrival .hint {left:27%;translate:none;font-size:clamp(14px,2.4vw,17px)}
+  #arrival .invitation {display:none}
+  #arrival .letter {width:39vw;right:4%;padding-inline:3.4vw}
+}
+@media(orientation:landscape) and (max-width:760px) and (min-height:541px) {
+  #arrival .letter {top:16%;padding-bottom:6svh;--post-w:19vw;--top-inset:2svh}
+  #arrival .letter .note p[data-content="bio"] {font-size:2.05vw;line-height:1.28}
+  #arrival .letter .signature {font-size:2.75vw}
+  #arrival .envelope {width:24vw;right:3%;bottom:3%}
+  #arrival .hint {top:77%;bottom:auto}
+}
+
+/* Floor 04. A print from the desk, tucked into a sheet of music. */
+.stationery {
+  position:relative; background:linear-gradient(115deg,#fbf4e6,#f3e5ce 78%,#f9f0dd);
+  box-shadow:inset 0 0 22px #a06d2e26,0 4px 5px #17040555,0 20px 34px #17040585;
+}
+.stationery::before {z-index:-1}
+.profile .room-main {
+  display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:8%;
+  width:min(88%,1310px);max-width:none;padding:clamp(12px,1.7svh,48px) 0;
+}
+.profile-intro {container-type:inline-size;position:relative;color:var(--paper);text-shadow:0 3px 10px #1a000674}
+.profile-intro .floor-heading {font-size:clamp(10px,3.3cqw,16px);margin:0 0 6cqw}
+.profile-intro h1 {margin:0;font:400 27cqw/.94 var(--serif);letter-spacing:-.05em}
+.profile-intro em {
+  display:block;margin:.48em 0 0 .8em;color:#ffe2b2;
+  font:400 20cqw/1.12 var(--script);letter-spacing:0;transform:rotate(-8deg);
+}
+.harbour-card {position:relative;width:84%;margin:18cqw auto 8cqw;transform:rotate(-8deg)}
+.harbour-card .music-scrap {width:90%;top:-9%;left:-6%;transform:rotate(21deg)}
+.harbour-card > img {
+  position:relative;width:100%;height:auto;display:block;aspect-ratio:1.7;object-fit:cover;
+  padding:3.4%;border-bottom:1.35em solid #e9d7b8;background:#e9d7b8;
+  box-shadow:inset 0 0 8px #8b481644,0 3px 3px #19000270,0 14px 18px #19000266;
+}
+.personal-letter {padding:clamp(38px,5svh,72px) clamp(40px,4.8vw,84px);text-align:left}
+.personal-letter .lede {
+  max-width:none;margin:0;color:#521d23;font-size:clamp(17px,min(1.43vw,2.3svh),21px);line-height:1.45;
+}
+.personal-letter p {margin:0;text-wrap:pretty}
+.personal-letter p + p {margin-top:.86em}
+.personal-letter .signature {
+  text-align:right;line-height:1.2;margin:1.05em .25em 0 0;font-size:clamp(24px,2.15vw,36px);
+}
+@media(max-width:900px) {
+  .profile .room-main {width:min(92vw,660px);display:block}
+  .profile-intro {width:100%;padding:3% 48% 5% 0;container-type:normal;margin-bottom:8%}
+  .profile-intro .floor-heading {font-size:clamp(9px,2.5vw,14px);gap:.62em;letter-spacing:.13em;margin-bottom:7%}
+  .profile-intro h1 {font-size:min(14vw,100px)}
+  .profile-intro em {font-size:min(9.5vw,68px);margin:.5em 0 0 .15em}
+  .harbour-card {position:absolute;right:4%;top:19%;width:41%;margin:0}
+  .harbour-card > img {border-bottom-width:min(2.5vw,14px)}
+  .personal-letter {padding:clamp(32px,7.7vw,54px) clamp(28px,7vw,54px)}
+  .personal-letter .lede {font-size:clamp(16px,4.4vw,19px);line-height:1.5}
+}
+@media(max-width:390px) {
+  .profile .hotel-key {right:-14%;top:-18%;--photo:285%}
+}
+
+/* The two unmarked doors lead to companion postcards. */
+.room .room-card {
+  width:min(82vw,69svh,570px);min-width:min(82vw,360px);flex:none;
+  padding:clamp(30px,4.6svh,50px) clamp(26px,4.9svh,50px) clamp(36px,5.5svh,60px);
+  text-align:center;container-type:inline-size;
+}
+.room-card .floor-heading {margin:0 0 5cqw;font-size:clamp(11px,3.3cqw,15px);color:#854330}
+.room-print {
+  display:block;width:100%;height:auto;aspect-ratio:546/247;object-fit:cover;
+  outline:1px solid #996a3e88;outline-offset:3px;mix-blend-mode:multiply;
+}
+.room-card .room-title {font-size:clamp(32px,12.5cqw,62px);margin:.55em auto 0;letter-spacing:-.04em;line-height:1.08}
+.room-card .room-title em {display:block;font:italic .62em/1.4 Georgia,serif;letter-spacing:-.03em}
+.room-card .lede {
+  display:flex;align-items:center;justify-content:center;gap:1em;
+  font:400 clamp(10px,3cqw,14px)/1.4 Georgia,serif;letter-spacing:.15em;text-transform:uppercase;
+  margin:9cqw auto 0;color:#894c32;
+}
+.room-card .lede::before,.room-card .lede::after {content:"";width:14%;height:1px;background:#9c704777}
+.question .hotel-key {top:2%;left:-8%;width:21%;--x:49%;--y:39.6%;--photo:540%;--turn:-18deg}
+.unknown .hotel-key {right:-5%;top:4%;width:18%;--x:50%;--y:16.4%;--photo:305%;--turn:18deg}
+.room:is(.question,.unknown,.project) {gap:clamp(18px,2.6svh,40px);overflow-x:clip}
+.room:is(.profile,.question,.unknown) .hotel-key:focus-visible {outline-color:var(--gilt)}
+
+/* Gallery catalogue. Use the same gilt edge, ivory mat and satin ribbon as the wall. */
+.room #project {
+  flex:none;width:min(88%,1110px);padding:clamp(45px,8.5svh,98px) clamp(45px,6.5vw,98px);
+}
+#project .room-title {
+  font-size:clamp(38px,5vw,72px);line-height:1.05;letter-spacing:-.035em;
+  margin-top:.4em;text-wrap:balance;
+}
+#project .project-return {display:inline-block;text-decoration:none;margin:0;font:400 .8rem/1.4 Georgia,serif}
+#project .project-return:hover {text-decoration:underline}
+#project .lede {font-size:clamp(18px,1.6vw,24px);margin:1em 0 0}
+#project .framed {
+  position:relative;isolation:isolate;background:radial-gradient(ellipse at 53% 38%,#fffbf3,#f0dfc3);
+  border:1px solid #976130;outline:1px solid #ac844ab5;outline-offset:-9px;
+  box-shadow:0 0 0 2px #e1b977,0 0 0 3px #9b723f,0 5px 6px #46180c33,0 12px 24px #46180c36;
+}
+.project-top .framed {transform:rotate(3deg)}
+.project-top .framed::after {width:29%;right:-7%;top:-11%;transform:rotate(12deg)}
+.project-top img[src$="The princess and the goblin.jpeg"] {mix-blend-mode:multiply}
+@media(max-width:760px) {
+  .room #project {width:min(91vw,610px);padding:clamp(36px,8.6vw,60px) clamp(30px,7vw,54px)}
+  .project-top {text-align:center;gap:clamp(38px,9vw,60px)}
+  .project-top .framed {width:min(90%,365px);margin:0 auto .7em}
+  #project .room-title {font-size:clamp(32px,9.7vw,58px)}
+  #project .project-return {font-size:11px}
+}
+
+/* Reception and Glass Studio. */
+:root {
+  --salon:url("assets/processed/hotel-wall.jpg");
+  --damask:var(--salon) center 45% / max(126vw,220svh) auto no-repeat;
+  --amber:#f4d4a0;
+}
+
+/* The loose directory and unfolded guest letter use the same cotton paper. */
+.lift .cloth {background:var(--salon) center/100% 100% no-repeat}
+.lift .cloth::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 17% 35% at 4% 41%,#ff92202e,transparent),
+    radial-gradient(ellipse 17% 35% at 96% 41%,#ff92202e,transparent);
+}
+.lift .casting {width:100%;height:auto;filter:saturate(.9) brightness(.94);pointer-events:none}
+.lift .lift-column {--lx:29.5%;--ly:51%}
+.lift .seal-return {left:8%}
+.lift .reception-link {right:8%}
+.lift .letter {
+  top:52%;right:13.5%;width:min(36vw,65svh);transform:translateY(-50%) rotate(5deg);
+  padding:min(4.3svh,62px) min(4.45vw,6.7svh) min(10.55svh,114px);border:0;outline:none;box-shadow:none;background:none;
+  color:#4f1c18;
+}
+.lift .letter::after {display:none}
+.lift .letter::before {
+  content:"";position:absolute;z-index:-1;inset:-3.3% -6%;pointer-events:none;
+  background:url("assets/processed/letter-paper.png") center/100% 100% no-repeat;
+  filter:drop-shadow(1px 3px 2px #240400ae) drop-shadow(5px 15px 16px #1b0008c9);
+}
+.lift .directory {mix-blend-mode:multiply}
+.lift .directory .crest {width:min(7.7vw,12svh);opacity:.93}
+.lift .directory .cap {margin:.22em 0 .52em}
+.lift .directory :is(a,button) {padding-block:.445em}
+.lift .directory :is(a,button) em {border-color:#6d3e2c;opacity:.52}
+.lift .directory :is(a,button):is(:hover,:focus-visible) {color:#8e2a18}
+@media(min-aspect-ratio:2/1) {
+  .lift .lift-column {--lx:32%}
+  .lift .letter {right:18%;width:32%;padding-block:4svh 9svh}
+}
+@media(max-aspect-ratio:1/1),(max-width:760px) and (min-height:541px),(max-height:580px) and (orientation:landscape) {
+  .lift .lift-column {--lx:50%;--ly:54%;width:min(79vw,43svh)}
+  .lift .letter {display:none}
+  .lift .seal-return {left:10%}
+  .lift .reception-link {right:10%}
+  .lift .cloth {background-size:100% 100%}
+}
+@media(max-aspect-ratio:4/5) {
+  .lift .cloth {background:linear-gradient(0deg,#1f020777,transparent 55%),var(--damask)}
+  .lift .cloth::before,.lift .cloth::after {
+    display:block;content:"";position:absolute;inset:0 auto 0 0;width:11%;background:var(--salon) left center/1320% 100% no-repeat;
+    mask-image:linear-gradient(90deg,black 68%,transparent);pointer-events:none;
+  }
+  .lift .cloth::after {left:auto;right:0;scale:-1 1}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .lift .lift-column {--ly:56%;width:40svh}
+}
+
+@media(max-height:580px) and (orientation:landscape) and (min-width:520px) {
+  .lift .lift-column {--lx:29%;--ly:55%;width:min(38vw,41svh)}
+  .lift .letter {
+    display:block;right:13%;width:39%;top:55%;padding:4svh 4.8vw 9.5svh;
+  }
+  .lift .letter::after {inset:7px}
+  .lift .directory .crest {display:none}
+  .lift .directory .cap {font-size:clamp(17px,5svh,28px)}
+  .lift .directory :is(a,button) {font-size:clamp(12px,3.6svh,16px);padding:.31em 0;line-height:1.7}
+  .lift .floor-label {font:400 6.3cqw/1 var(--serif);letter-spacing:-.03em}
+  .lift .floor-label.mystery {font-family:Georgia,serif;font-style:italic}
+}
+@media(max-width:450px) {
+  .lift .lift-title {font-size:clamp(10px,2.75vw,12px);letter-spacing:.12em;left:47%}
+  .lift .reception-link {font-size:clamp(10px,2.6vw,12px);letter-spacing:.05em}
+}
+
+.lift-title button {font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:44px}
+.lift-title button i {font-size:1.3em}
+.lift-title [hidden] {display:none}
+#floor-guide {
+  position:fixed;inset:0;width:min(92vw,440px);padding:36px clamp(36px,9vw,56px) 76px;
+  border:none;outline:none;box-shadow:none;
+  background:transparent url("assets/processed/letter-paper.png") center/109% 104.5% no-repeat local;
+  color:#511e24;transform:rotate(2.5deg);overscroll-behavior:contain;
+  filter:drop-shadow(1px 5px 6px #190102af);
+}
+#floor-guide form {z-index:1;right:6%;top:4%}
+#floor-guide .crest {width:70px;display:block}
+#floor-guide .cap {font-size:clamp(25px,7.5vw,36px);margin-bottom:.45em}
+#floor-guide .directory :is(a,button) {
+  font:400 clamp(17px,4.8vw,22px)/1.6 var(--serif);text-transform:none;
+  letter-spacing:0;padding-block:.52em;margin:0;min-height:44px;gap:.55em;
+}
+#floor-guide .directory :focus-visible {outline-color:#6e3a18}
+@media(prefers-reduced-motion:no-preference) {
+  #floor-guide[open] {animation:unfold .4s var(--ease-out)}
+}
+
+@media(max-height:520px) and (orientation:landscape) {
+  #night-note {width:min(92vw,640px);transform:none;padding:5svh 6vw 8svh}
+  #night-note[open] {display:grid;grid-template-columns:56% 44%;align-items:center}
+  #night-note .note-ornament {grid-area:1 / 1}
+  #night-note .orn {height:10svh;width:16svh}
+  #night-message {grid-area:2 / 1;margin:.55em 0 0;font-size:clamp(14px,2.65vw,17px)}
+  #night-signoff {grid-area:3 / 1;font-size:24px}
+  #night-count {grid-area:1 / 2;border:0;padding:0;font-size:13px;margin:0 15% 0 0;align-self:end}
+  #night-note .key-ledger {grid-area:2 / 2;margin:0}
+  #night-note .key-ledger :is(a,button) {min-width:16%;width:20%}
+  #night-note .key-ledger svg {max-height:34px}
+}
+
+.studio-back {
+  position:absolute;bottom:max(.6svh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  font:var(--small);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;
+  background:#2e080be8;color:#ffdba1;padding:9px 16px;white-space:nowrap;z-index:6;
+  border:1px solid #c88e5185;
+}
+@media (max-height:580px){.studio-back {bottom:2px;padding:5px;font-size:10px}}

@@ -36,7 +36,7 @@
  motionControls();
  motion.addEventListener('change', motionControls);
 
- // The same light runs from L to 4 on both brass castings.
+ // Pair each brass button with its mark on the dial.
  all('.dial-number').forEach((mark, index) => {
    const floor = floors.find(item => item.dataset.level === mark.textContent.trim());
    stops.set(floor, mark);
@@ -88,10 +88,12 @@
    if (event.detail === 0) fanCards();
  });
  lamp.addEventListener('click', () => {
-   react(lamp, [
-     {filter:'brightness(1)'}, {filter:'brightness(.42)',offset:.14},
-     {filter:'brightness(.49)',offset:.36}, {filter:'brightness(1.32)',offset:.56},
-     {filter:'brightness(1)'}
+   react($('.shade-dimmer'), [
+     {opacity:0}, {opacity:1,offset:.15}, {opacity:.91,offset:.42}, {opacity:0,offset:.64}
+   ],1190);
+   react($('.counter-scene'), [
+     {filter:'brightness(1)'}, {filter:'brightness(.79)',offset:.14},
+     {filter:'brightness(.84)',offset:.41}, {filter:'brightness(1.06)',offset:.6}, {filter:'brightness(1)'}
    ],1190);
  });
  candle.addEventListener('click', () => {
@@ -138,11 +140,17 @@
    });
  });
  // Reception sits just below the calling card, within the lobby scene.
- all('.desk-link').forEach(link => link.addEventListener('click', () => {
-   const downstairs = link.getAttribute('aria-controls') === 'reception';
-   const target = downstairs ? $('#desk-name') : cookie;
-   target.focus({preventScroll:true});
-   lobby.scrollTo({top:downstairs ? $('#reception').offsetTop : 0, behavior:motion.matches ? 'instant' : 'smooth'});
+ function visitTable(downstairs, smooth=true) {
+   const hash = downstairs ? '#reception' : '';
+   try { history.replaceState(null,'',location.href.split('#')[0]+hash); } catch { location.hash=hash; }
+   if (lobby.inert) show(false);
+   (downstairs ? $('#desk-name') : cookie).focus({preventScroll:true});
+   lobby.scrollTo({top:downstairs ? reception.offsetTop : 0, behavior:smooth && !motion.matches ? 'smooth' : 'instant'});
+ }
+ all('button[aria-controls="reception"],button[aria-controls="arrival"]').forEach(link => link.addEventListener('click', () => {
+   if (pending) return;
+   link.closest('dialog')?.close();
+   visitTable(link.getAttribute('aria-controls') === 'reception', !lobby.inert);
  }));
  // The cards can slide a little way across the silver. Releasing the pointer
  // or scrolling vertically on a phone lets the paper settle back into place.
@@ -214,7 +222,24 @@
    mark.classList.add('is-current');
    dial.style.setProperty('--needle',mark.style.getPropertyValue('--angle'));
  }
+ // Keep a single set of working floor links on the sheet at every screen size.
+ const paper = $('.lift .letter'), guide = $('#floor-guide'), directory = $('.directory');
+ const guideButton = $('[aria-controls="floor-guide"]'), guideTitle = $('#lift-title span');
+ function placeDirectory() {
+   const compact = !paper.offsetWidth;
+   const host = compact ? guide : paper;
+   guideButton.hidden = !compact;
+   guideTitle.hidden = compact;
+   if (!compact && guide.open) guide.close();
+   if (directory.parentNode !== host) host.append(directory);
+ }
+ placeDirectory();
+ new ResizeObserver(placeDirectory).observe(paper);
+ guide.addEventListener('click', e => {
+   if (e.target.closest('[data-floor]') && !(e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)) guide.close();
+ });
  function reset(){
+   if (guide.open) guide.close();
    clearTimeout(pending);pending=0;
    floors.forEach(el=>el.classList.remove('is-lit'));
    indicate(null);
@@ -232,18 +257,28 @@
    });
    updateTables();
    document.title=(up?'Select a floor — ':'')+data.name;
-   if(focus) requestAnimationFrame(()=> (up?$('#lift-title'):cookie).focus({preventScroll:true}));
+   if(focus) requestAnimationFrame(()=>{
+     const desk=location.hash==='#reception';
+     if(!up) lobby.scrollTop=desk ? reception.offsetTop : 0;
+     (up ? $('#lift-title') : desk ? $('#desk-name') : cookie).focus({preventScroll:true});
+   });
  }
- cookie.addEventListener('click',()=>{
+ function takeLift(event){
     if(lobby.inert)return;
-    if(!motion.matches) scatterCrumbs();
-    try { history.pushState({fromLobby:true},'','#lift'); } catch { location.hash='lift'; }
+    const fromLobby=event.currentTarget===cookie;
+    if(fromLobby && !motion.matches) scatterCrumbs();
+    // The guest may have scrolled to the desk without using a link.
+    const origin=location.href.split('#')[0]+(fromLobby ? '' : '#reception');
+    try { history.replaceState(null,'',origin); } catch {}
+    try { history.pushState({fromLobby},'','#lift'); } catch { location.hash='lift'; }
     show();
- });
+ }
+ cookie.addEventListener('click',takeLift);
+ $('.desk-lift').addEventListener('click',takeLift);
  all('[data-lobby]').forEach(button=>button.addEventListener('click',()=>{
     if(pending)return;
     if(history.state?.fromLobby) history.back();
-    else { try { history.replaceState(null,'',location.href.split('#')[0]); } catch {location.hash=''} show(); }
+    else visitTable(false,false);
  }));
  addEventListener('popstate',()=>show());
  addEventListener('pageshow',event=>{
@@ -272,6 +307,19 @@
      point();floor.classList.add('is-lit');
      pending=setTimeout(()=>window.Doors.go(floor.href),motion.matches?35:155);
    });
+ }
+ // Trial sets travel with this lift visit. Normal arrivals only use confirmed choices.
+ const trialSet = new URLSearchParams(location.search).get('inlays');
+ if (trialSet && trialSet.split('_').length === 4 &&
+     trialSet.split('_').every(pane => /^\d{1,2}-\d{1,3}-\d{1,3}(-[0-2])?$/.test(pane))) {
+   for(const link of all('.floor[href],.directory a[href]')) {
+     link.setAttribute('href', link.getAttribute('href') + '?inlays=' + trialSet);
+   }
+   const studio = document.createElement('a');
+   studio.className='studio-back';
+   studio.href='studio.html?view=floors&panes='+trialSet;
+   studio.textContent='← Glass Studio';
+   lift.append(studio);
  }
  floors.forEach(a=>bind(a,a));
  all('[data-floor]').forEach(a=>bind(a,floors.find(f=>f.dataset.level===a.dataset.floor)));

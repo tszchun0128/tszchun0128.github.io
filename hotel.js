@@ -96,9 +96,19 @@
   const keys = ['jewel', 'heart', 'scroll', 'lily', 'flower'];
   const prefix = 'tori-chow:found:';
   const pocket = document.querySelector('[data-key]');
-  if (!pocket) return;
   const bell = document.querySelector('.desk-bell');
   const count = document.getElementById('night-count');
+  const tally = document.querySelector('.key-tally');
+  const slots = [...document.querySelectorAll('[data-slot]')];
+  const engraving = `<svg viewBox="0 0 24 52" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 21C10 13 2 21 2 12Q2 8 7 7Q7 1 12 1T17 7Q22 8 22 12C22 21 14 13 12 21ZM12 20V50M8 22H16M9 25H15M9 39H15M12 43H20V46H17V49H12"/>
+    <path d="M12 6L15 10 12 14 9 10Z" fill="currentColor" stroke="none"/>
+  </svg>`;
+  if (tally) tally.innerHTML = engraving + '<span></span>';
+  for (const slot of slots) {
+    slot.dataset.label = slot.getAttribute('aria-label');
+    slot.insertAdjacentHTML('afterbegin', engraving);
+  }
   const memory = window.portfolioAudio?.keysFound || new Set();
   if (window.portfolioAudio) window.portfolioAudio.keysFound = memory;
   const stores = [];
@@ -136,7 +146,16 @@
     const n = keys.filter(hasKey).length;
     const complete = n === keys.length;
     const message = n + ' of ' + keys.length + ' keys found';
-    pocket.hidden = hasKey(pocket.dataset.key);
+    if (pocket) pocket.hidden = hasKey(pocket.dataset.key);
+    if (tally) {
+      tally.querySelector('span').textContent = n + ' / ' + keys.length;
+      tally.parentElement.setAttribute('aria-label', 'Reception, ' + message);
+    }
+    for (const slot of slots) {
+      const found = hasKey(slot.dataset.slot);
+      slot.classList.toggle('found',found);
+      slot.setAttribute('aria-label',slot.dataset.label + (found ? ', key found' : ', key missing'));
+    }
     if (bell) {
       bell.classList.toggle('ready',complete);
       bell.setAttribute('aria-label', complete ? 'Ring the reception bell to open The Night Clerk’s Supper Stash' : 'Ring the reception bell');
@@ -144,7 +163,7 @@
     }
     return {message,complete};
   }
-  pocket.addEventListener('click', () => {
+  pocket?.addEventListener('click', () => {
     const id = pocket.dataset.key;
     if (!keys.includes(id) || hasKey(id)) return;
     // Let the heart swing away while the real key is immediately collected.
@@ -163,8 +182,8 @@
       lift.onfinish = lift.oncancel = () => departing.remove();
     }
     remember(id);
-    const {message} = refresh();
-    announce(message);
+    const {message,complete} = refresh();
+    announce(message + (complete ? ' · Ring the bell at reception.' : ''));
   });
   bell?.addEventListener('click', () => {
     const {complete} = refresh();

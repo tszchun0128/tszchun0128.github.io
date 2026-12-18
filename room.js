@@ -111,7 +111,7 @@
     const main = document.querySelector('main');
     const header = document.querySelector('.room-head');
     const footer = document.querySelector('.room-foot');
-    const behind = [main,footer,header.querySelector('.room-nav'),header.querySelector('.room-mark')].filter(Boolean);
+    const behind = [main,footer,...header.querySelectorAll('.room-nav,.room-mark,.reception-link')].filter(Boolean);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const knob = h('button', {class:'threshold-knob', type:'button', 'aria-label':'Open the door to ' + title});
     const caption = h('button', {class:'open-caption', type:'button'}, 'Open the door');
@@ -132,6 +132,7 @@
       h('a', {href:'index.html#lift', class:'return-lift'}, '←  Lift'), shade, scene, caption
     );
 
+    window.doorInlay?.(scene,gate);
     let mode = preview ? study : 'step';
     let moving = false;
     let controls;

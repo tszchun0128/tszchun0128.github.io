@@ -1,0 +1,396 @@
+/* One library of glass for the studio, the floor tabs and the room doors. */
+[data-pattern="wisteria"] {--pane:url("assets/processed/glass-wisteria.jpg");--halo:#bba5ee;--detail:22%}
+[data-pattern="moth"] {--pane:url("assets/processed/glass-moth.jpg");--halo:#7acbd9;--detail:13%}
+[data-pattern="rose"] {--pane:url("assets/processed/glass-rose.jpg");--halo:#f65c44;--detail:18%}
+[data-pattern="iris"] {--pane:url("assets/processed/glass-iris.jpg");--halo:#bbc8ff;--detail:18%}
+[data-pattern="prism"] {--pane:url("assets/processed/glass-prism.jpg");--halo:#efe4da;--detail:14%}
+[data-pattern="tide"] {--pane:url("assets/processed/glass-tide.jpg");--halo:#73dcd7;--detail:22%}
+[data-pattern="poppy"] {--pane:url("assets/processed/glass-poppy.jpg");--halo:#ee7049;--detail:18%;--position:32%}
+[data-pattern="check"] {--pane:url("assets/processed/glass-check.jpg");--halo:#f6cd9c;--detail:55%}
+[data-pattern="lemon"] {--pane:url("assets/processed/glass-lemon.jpg");--halo:#f4ce80;--detail:73%}
+[data-pattern="rhythm"] {--pane:url("assets/processed/glass-rhythm.jpg");--halo:#ffbe81;--detail:24%}
+[data-pattern="garden"] {--pane:url("assets/processed/glass-garden.jpg");--halo:#fa9b9a;--detail:77%}
+[data-pattern="deco"] {--pane:url("assets/processed/glass-deco.jpg");--halo:#ffd47c;--detail:14%}
+.glazed .door-jamb {filter:brightness(var(--wall))}
+.glazed .door-hinge {filter:brightness(var(--ambient)) contrast(1.04)}
+.wall-light {
+  position:absolute;inset:0;pointer-events:none;opacity:var(--lantern);
+  mask-image:linear-gradient(transparent,#000 10% 80%,transparent);
+  background:
+    radial-gradient(ellipse 8.4% 18% at 8.4% 20%,#fff4bb9c,#ffae511f 61%,transparent),
+    radial-gradient(ellipse 8.4% 18% at 91.6% 20%,#fff4bb9c,#ffae511f 61%,transparent),
+    radial-gradient(ellipse 24% 62% at 9% 22%,#ff923b5e,transparent),
+    radial-gradient(ellipse 24% 62% at 91% 22%,#ff923b5e,transparent);
+  mix-blend-mode:screen;
+}
+.glazed .nameplate::before {
+  background:radial-gradient(ellipse 39% 160% at var(--shine,28%) 5%,#ffdc8d,#ee9a4554 88%);
+  opacity:calc(.32 + var(--lantern)*.56);
+}
+
+/* Keep the centre of the plaque on the centre of the glass. The wood and
+   glazing move with the hinge. Vertical measurements follow the viewport
+   of this model, horizontal measurements follow the photograph of the leaf. */
+.threshold:has(.glazed),.model-window {container-type:size}
+.glazed:not(.wood-only) .door-panel {top:6.4%;bottom:-6.4%}
+.glazed .door-panel::after {z-index:-1;top:calc(100% - 1.5px)}
+.joinery {position:absolute;inset:0;pointer-events:none}
+.wood-only .joinery {display:none}
+.veneer {
+  position:absolute;left:26.55%;width:46.28%;top:calc(43.6% - 55cqh);height:110cqh;
+  background:
+    linear-gradient(90deg,#220c059c,transparent 25% 75%,#2005008f),
+    radial-gradient(ellipse at 48% 42%,transparent 40%,#14030051),
+    var(--door-image) center 80% / 325% 410% no-repeat;
+  box-shadow:inset .2cqw 0 .33cqw #210704a1,inset -.15cqw 0 .17cqw #fcb87c48,
+    -.085cqw 0 #bc744997,.12cqw 0 #210805b3;
+}
+.escutcheon {
+  position:absolute;inset:0;background:var(--door-image) center/100% 100% no-repeat;
+  clip-path:ellipse(4.14cqw 3.93cqw at 74.18% 75.85%);
+}
+.inlay {
+  --clearance:7.9cqh;
+  --span:calc(100cqh - 2 * var(--clearance));
+  --bend:1.2cqw;
+  position:absolute;left:49.7%;width:36.7%;top:43.6%;height:var(--span);
+  transform:translate(-50%,-50%);
+}
+/* Moulding cut into the walnut, with a narrow brass bead against the lead. */
+.glass-seat {
+  position:absolute;inset:0;isolation:isolate;border-radius:var(--bend);background:#1c0c06;
+  box-shadow:
+    0 0 0 .14cqw #190600,0 0 0 .39cqw #693717,
+    0 -.2cqw .1cqw .46cqw #2f1207,0 .16cqw .08cqw .53cqw #ad6133,
+    0 .06cqw .14cqw .8cqw #331108,0 0 0 1.03cqw #542516,
+    0 -.14cqw .08cqw 1.1cqw #9f5637,0 .21cqw .22cqw 1.21cqw #1b0403,
+    0 .07cqw .05cqw 1.48cqw #60270f,0 .1cqw .14cqw 1.6cqw #200904,
+    0 .18cqw .11cqw 1.7cqw #995636;
+}
+.glass-seat::before,.glass-seat::after,.glass-seat>span {
+  position:absolute;display:block;inset:0;content:"";border-radius:inherit;
+}
+.glass-seat::before {
+  inset:-.42cqw;z-index:-1;
+  background:linear-gradient(115deg,#704622,#eac183 13%,#805427 27%,#401c0d 55%,#c39659 74%,#ffe6a3 80%,#6e391c);
+  box-shadow:inset 0 0 0 .12cqw #241006,0 0 .26cqw #130402,
+    0 0 2cqw .45cqw color-mix(in srgb,var(--halo) calc(100% * var(--spill)),transparent);
+}
+.glass-seat>span {
+  background:var(--pane) center var(--position,50%) / cover no-repeat;
+  filter:brightness(var(--transmission)) saturate(.9);
+}
+.glass-seat::after {
+  box-shadow:inset 0 0 0 .16cqw #110704,inset .4cqw .68cqw .71cqw .06cqw #150708d4,
+    inset -.31cqw -.23cqw .4cqw .04cqw #0e0408b5,inset 0 0 2cqw .26cqw #24120378;
+  background:linear-gradient(110deg,transparent 23%,#fffcdf1f 34%,#ffecbb14 36%,transparent 43%) var(--shine,50%) 50% / 210% 100%;
+}
+.glass-seat + .glass-seat {display:none}
+[data-frame="split"] .inlay {width:35.8%;--bend:4.25cqw}
+[data-frame="split"] .glass-seat {height:calc(50% - 11.7cqw);bottom:auto}
+[data-frame="split"] .glass-seat + .glass-seat {display:block;top:auto;bottom:0}
+[data-frame="split"] .glass-seat>span {
+  background-size:max(100%,var(--span) * var(--ratio,.4263)) auto;
+  background-position:50% 0;
+}
+[data-frame="split"] .glass-seat + .glass-seat>span {background-position:50% 100%}
+/* Place the flower centres, sun and spirals inside the shorter pair. */
+@container (aspect-ratio > 7/10) {
+  :is([data-pattern="deco"],[data-pattern="garden"],[data-pattern="tide"]) .inlay {
+    --upper:7%;--lower:91%;
+  }
+  [data-pattern="poppy"] .inlay {--lower:84%}
+  [data-frame="split"] .glass-seat>span {background-position:50% var(--upper,0%)}
+  [data-frame="split"] .glass-seat + .glass-seat>span {background-position:50% var(--lower,100%)}
+}
+[data-frame="arch"] .inlay {width:32%;--bend:50% 50% 1cqw 1cqw / 16cqw 16cqw 1cqw 1cqw}
+:is([data-pattern="garden"],[data-pattern="deco"]) {--ratio:.563}
+
+.glazed:not(.wood-only) .nameplate {
+  /* Pull the same plate free of the wood. The screws and type remain on top. */
+  background:var(--door-image) 49.375% 41.61% / 192.308% 421.94% no-repeat;
+  clip-path:polygon(8.28% 0,91.92% 0,92.6% 9%,94.7% 16.5%,98.4% 21.5%,100% 40%,100% 60%,98.4% 78.5%,94.7% 83.5%,92.6% 91%,91.92% 100%,8.28% 100%,7.5% 91%,5.4% 83.5%,1.8% 78.5%,0 60%,0 40%,1.8% 21.5%,5.4% 16.5%,7.5% 9%);
+  z-index:2;
+}
+.glazed .plate-screw {z-index:3}
+.glazed:not(.wood-only) .carved-stiles {
+  mask-image:none;position:absolute;left:28.15%;top:31.55%;width:42.6%;height:24%;border-radius:1%;
+  background:#1e0703;box-shadow:0 .65cqw .9cqw #1d0803f5,0 .18cqw .28cqw #120200;
+}
+.glazed .knob-face {z-index:2}
+.glazed .threshold-knob {z-index:3}
+.threshold:has(.glazed)::after {background:linear-gradient(#12010455,transparent 13%,transparent 78%,#110004aa)}
+.threshold:has(.glazed) .door-shade {
+  background:radial-gradient(ellipse at center,#1d080a0a,#150202bb),var(--damask)
+}
+/* Include the extensions in the masked jamb. Otherwise landscape displays
+   clip the wood to the top and bottom edges of the lamp photograph. */
+.glazed .door-jamb {
+  inset:-150% 0;background:var(--door-image) center / 100% 25% no-repeat;
+}
+.glazed .wall-light {inset:37.5% 0}
+.glazed .door-jamb::before,.glazed .door-jamb::after {height:37.5%}
+.glazed .door-jamb::before {bottom:calc(62.5% - 1px)}
+.glazed .door-jamb::after {top:calc(62.5% - 1px)}
+.glazed :is(.door-jamb,.door-panel)::before {background-size:100% 1350%}
+@media(min-aspect-ratio:126/100) {
+  .threshold .glazed .door-jamb {
+    mask-image:linear-gradient(to right,transparent,#000 5% 95%,transparent);
+  }
+}
+.threshold:has(.glazed) .open-caption {bottom:max(1.4svh,env(safe-area-inset-bottom));text-shadow:0 1px 5px #080100}
+.threshold .inlay {--clearance:max(61px,9.1cqh)}
+.threshold .door-art.glazed {width:min(149vw,126dvh);top:0;aspect-ratio:3/2;mask-image:none}
+.glazed .nameplate-title {font-size:min(4.8cqw,8svh)}
+.glazed .nameplate-level {font-size:min(1.54cqw,2.65svh)}
+@media (max-aspect-ratio:4/5){
+  .threshold .inlay {--clearance:max(62px,8.75cqh)}
+  .threshold:has(.glazed) .open-caption {bottom:max(1.7svh,env(safe-area-inset-bottom))}
+  .threshold .return-lift {top:1.5svh}
+  .glazed .nameplate-level {font-size:1.98cqw}
+  .glazed .nameplate-title {font-size:5.65cqw}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .threshold .inlay {--clearance:36px}
+  .threshold:has(.glazed) .open-caption {bottom:0;font-size:16px;min-height:32px}
+}
+.studio {
+  --rule:#d19c684d;--pale:#ffe9c6;--muted:#cea881;
+  margin:0;min-height:100svh;background:#1b0809;color:#f6e5ca;
+  font-family:var(--serif);line-height:1.24;
+}
+.studio button,.studio select,.studio a {cursor:pointer;-webkit-tap-highlight-color:transparent}
+.studio button[hidden]{display:none}
+.studio button {margin:0;padding:0;border:0;background:none;text-align:inherit}
+.studio :focus-visible {outline:1px solid #ffd089;outline-offset:4px}
+.atelier,.inspection,.tools {
+  background:linear-gradient(#170405aa,#1a0507ce),var(--damask);
+}
+.atelier {
+  min-height:clamp(70px,10svh,104px);padding:12px clamp(20px,3vw,60px);display:flex;align-items:center;
+  gap:clamp(12px,1.3vw,25px);border-bottom:1px solid var(--rule);
+}
+.atelier h1 {white-space:nowrap;font:400 clamp(29px,3.1vw,53px)/1.16 var(--serif);margin:0;letter-spacing:-.033em}
+.seal-home img {width:clamp(39px,3.6vw,62px);filter:drop-shadow(1px 3px 3px #130405)}
+
+.room-picker {display:flex;gap:clamp(12px,2.8vw,65px);margin-left:auto}
+.formats {
+  display:flex;gap:4px;margin-left:1.15vw;padding:2px;
+  border:1px solid var(--rule);border-radius:3px;
+}
+.studio .formats button {
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;
+  color:var(--muted);font:400 clamp(13px,1.05vw,17px)/1 var(--serif);min-height:32px;
+}
+.formats svg {width:16px;fill:none;stroke:currentColor;stroke-width:1.25}
+.formats button[aria-pressed=true] {background:#e2b47428;color:#fff0cc;box-shadow:inset 0 0 0 1px #e2b47444}
+.formats button:hover {color:var(--pale)}
+.studio .room-picker button {
+  position:relative;display:flex;gap:.8vw;align-items:center;
+  font-size:clamp(15px,1.32vw,22px);color:#e8c9a1;
+}
+.floor-chip {
+  display:block;flex:none;width:clamp(31px,2.8vw,50px);aspect-ratio:.82;
+  background:var(--pane) 50% var(--detail) / cover;border-radius:50% 50% 0 0 / 29% 29% 0 0;
+  box-shadow:inset 0 0 6px #160606be,0 0 0 1px #b88449;opacity:.65;
+}
+.room-picker small {display:block;text-transform:uppercase;font:400 10px/1.7 Georgia,serif;letter-spacing:.16em;color:#cb9d71}
+.studio .room-picker button:is([aria-pressed=true],:hover) {color:#fff1d8}
+.room-picker button:is([aria-pressed=true],:hover) .floor-chip {opacity:1}
+.room-picker button[aria-pressed=true]::after {content:"";position:absolute;left:0;right:0;height:1px;bottom:-8px;background:#f4c789}
+.tools h2,.viewbar,.view-end,.actions,.status {
+  font:400 clamp(11px,.87vw,15px)/1.35 var(--serif);letter-spacing:.16em;text-transform:uppercase;
+}
+.bench {display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,27%,480px);min-height:calc(100svh - clamp(70px,10svh,104px))}
+.inspection {
+  position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;
+  padding:0 3vw;box-shadow:inset 0 0 70px #1606056e;
+  background:linear-gradient(0deg,#14020493,#19040588),var(--damask);
+}
+.viewbar,.view-end {display:flex;align-items:center;justify-content:space-between;color:var(--muted);min-height:clamp(54px,7.7svh,94px);flex:none}
+.view-switch {display:flex;gap:clamp(18px,2vw,44px)}
+.viewbar button {
+  display:flex;gap:8px;align-items:center;min-height:40px;letter-spacing:inherit;color:inherit;text-transform:inherit;
+  position:relative;
+}
+.viewbar svg {width:16px;fill:none;stroke:currentColor}
+.viewbar button[aria-pressed="true"],.viewbar button:hover {color:#fff4d6}
+.viewbar button[aria-pressed="true"]::after {content:"";position:absolute;bottom:4px;left:0;right:0;height:1px;background:#e9ba81}
+.view-end {justify-content:center;gap:20px;color:#e3c399}
+.view-end button {width:44px;height:44px;color:#edcf9e;text-align:center;font:25px/1 Georgia,serif}
+.view-end button:hover {color:#fff6e7}
+/* Compare crops at a fixed 390 × 844 phone ratio or at the landscape door
+   scale. Crop only the surrounding wall to fit three or four on the bench. */
+.models {
+  --count:1;--gap:1.35vw;--format:.462;--limit:clamp(440px,72svh,965px);
+  display:flex;gap:var(--gap);align-self:center;
+  width:min(100%,calc(var(--format) * var(--limit) * var(--count) + var(--gap) * (var(--count) - 1)));
+}
+.comparing .models {--count:3;--limit:clamp(414px,67svh,915px)}
+.lineup .models {--count:4}
+.desktop .models {--format:1.26}
+.desktop.comparing .models {--format:.8}
+.studio .model {position:relative;display:block;flex:1;min-width:0;color:inherit;cursor:zoom-in}
+.model-window {
+  position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;
+  width:100%;aspect-ratio:var(--format);
+  overflow:hidden;box-shadow:0 0 0 1px #c38a57aa,0 0 0 4px #160504b0,0 11px 35px #0c0105b5;
+}
+.studio .door-art {top:0;mask-image:none;aspect-ratio:3/2;width:68.84cqh;height:auto}
+.studio .inlay {--clearance:8.75cqh}
+.desktop .door-art {width:126cqh}
+.desktop .inlay {--clearance:9.1cqh}
+.studio .door-art::after {content:"";position:absolute;inset:-150% 0;pointer-events:none;box-shadow:inset 0 0 2cqw .45cqw #190207bb}
+.studio .sample-name {display:none}
+.comparing .model.chosen .model-window {outline:2px solid #e7b468;outline-offset:2px}
+.comparing .model .sample-name {
+  display:block;padding-top:9px;text-align:center;line-height:38px;
+  font-size:clamp(15px,1.56vw,25px);color:#d9b895;letter-spacing:-.01em;
+}
+.comparing .model.chosen .sample-name,.comparing .model:hover .sample-name {color:#ffedc9}
+.lineup .model,.framing .model {cursor:pointer}
+.framing .model .sample-name::before {
+  content:"";display:inline-block;width:.55em;height:.55em;vertical-align:.08em;
+  margin-right:.45em;border:1px solid #cc9e68;border-radius:50%;
+}
+.framing .chosen .sample-name::before {background:#ffde98;box-shadow:inset 0 0 0 2px #351211}
+.framing .model:not(.chosen):hover .model-window {outline:1px solid #ffce8e;outline-offset:2px}
+.lineup .model .sample-name {font-size:clamp(14px,1.23vw,24px)}
+.studio .nameplate-title {font-size:5.65cqw}
+.studio .nameplate-level {font-size:1.98cqw}
+.desktop .nameplate-title {font-size:4.8cqw}
+.desktop .nameplate-level {font-size:1.54cqw}
+.tools {
+  padding:clamp(18px,3.1svh,46px) 2.5vw 6px;display:flex;flex-direction:column;
+  justify-content:space-between;gap:clamp(14px,2.5svh,36px);border-left:1px solid var(--rule)
+}
+.tools h2 {display:flex;align-items:center;gap:13px;color:#e4ba88;margin:0 0 clamp(12px,1.7svh,23px)}
+.tools h2::after {content:"";flex:1;height:1px;background:var(--rule)}
+.swatch-label {order:1;text-transform:none;letter-spacing:0;font:400 clamp(15px,1.28vw,23px)/1.15 var(--serif);color:#ffefd4}
+.samples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.8vw,12px)}
+.studio .sample {position:relative;min-width:0;min-height:42px;height:clamp(44px,7.1svh,96px)}
+.chip {display:block;width:100%;height:100%;background:var(--pane) 50% var(--detail) / cover;box-shadow:0 0 0 1px #b47f4166,inset 0 0 12px #290b0899;filter:brightness(.87)}
+.sample .tick {
+  display:none;position:absolute;bottom:0;right:0;color:#2e0905;background:#f8dfaa;
+  box-shadow:-1px -1px 4px #16010295;width:18px;height:18px;text-align:center;font:14px/18px Georgia,serif;
+}
+.sample[aria-pressed=true] .tick {display:block}
+.sample[aria-pressed=true] .chip {outline:1px solid #ffda8f;outline-offset:3px}
+.sample:is(:hover,[aria-pressed=true]) .chip {filter:none}
+.presets {display:flex;margin-bottom:clamp(14px,2.8svh,36px);border:1px solid var(--rule)}
+.studio .presets button {flex:1;text-align:center;padding:10px 3px;color:#e1c097;font-size:clamp(14px,1.13vw,21px);letter-spacing:.01em}
+.presets button+button {border-left:1px solid var(--rule)}
+.presets button[aria-pressed=true] {background:#e7bd88;color:#300b0a}
+.presets button:hover:not([aria-pressed=true]) {background:#7030205c}
+.fader {display:grid;grid-template-columns:1fr auto;align-items:center;font-size:clamp(16px,1.3vw,22px);color:#f6e5ca;gap:2px;margin-top:clamp(10px,1.8svh,22px)}
+.fader output {font:400 .78em Georgia,serif;font-variant-numeric:tabular-nums;color:#ddb686}
+.fader input {
+  appearance:none;margin:0;width:100%;height:25px;cursor:ew-resize;grid-column:1/-1;
+  background:linear-gradient(to right,#e3b479 var(--v),#734633 var(--v)) left center/100% 2px no-repeat;
+}
+.fader input::-webkit-slider-thumb {
+  appearance:none;border:1px solid #7d411c;border-radius:50%;width:16px;height:16px;
+  background:radial-gradient(circle at 35% 23%,#fff5da,#e2af64 40%,#794019);box-shadow:0 0 0 1px #1d0406,1px 2px 4px #120103;
+}
+.fader input::-moz-range-thumb {background:#e2af64;border-radius:50%;height:16px;width:16px;border-color:#7d411c}
+.fader:has(input[disabled]) {opacity:.5}
+.try-room {
+  display:flex;align-items:center;justify-content:center;gap:16px;background:#f3dfbf;color:#360b10;
+  min-height:clamp(46px,6.7svh,78px);font-size:clamp(18px,1.55vw,26px);text-decoration:none;
+  box-shadow:inset 0 0 0 4px #f3dfbf,inset 0 0 0 5px #9d673c77;
+}
+.try-room:hover {background:#ffeacd}
+.actions {display:flex;justify-content:space-between;align-items:center;letter-spacing:.06em;text-transform:none;color:#dcba91;font-size:clamp(13px,1.03vw,17px)}
+.actions button {min-height:44px}
+.actions button:hover {text-decoration:underline;text-underline-offset:4px}
+.status {min-height:18px;color:#eacd9f;text-transform:none;letter-spacing:.025em;text-align:center;font-size:14px}
+
+.apply-line {display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);color:#f6d5a7;font-size:clamp(14px,1.04vw,18px)}
+.apply-line button,.apply-line a {line-height:1.3;padding:10px 0}
+.apply-line a {color:inherit;text-decoration:none}
+.apply-line :is(a,button):hover {text-decoration:underline;text-underline-offset:3px}
+.tools button:disabled {opacity:.5;cursor:default}
+.tools .fader {margin-top:clamp(5px,1.1svh,18px)}
+.tools .presets {margin-bottom:clamp(9px,1.65svh,20px)}
+@media(min-width:951px) {
+  .inspection {position:sticky;top:0;align-self:start;height:max(600px,calc(100svh - clamp(70px,10svh,104px)))}
+  .inspection .viewbar,.inspection .view-end {flex:auto}
+  .bench {background:linear-gradient(#170405aa,#1a0507ce),var(--damask)}
+}
+@media(max-width:950px) {
+  .bench {display:block}
+  .atelier {min-height:68px;padding-inline:4vw}
+  .atelier h1 {font-size:clamp(22px,3.25vw,32px)}
+  .room-picker {gap:2.2vw}
+  .room-picker button {white-space:nowrap}
+  .room-picker small {font-size:9px}
+  .inspection {padding:0 4vw}
+  .viewbar,.view-end {min-height:48px}
+  .studio .models {--gap:2vw;--limit:clamp(320px,55svh,590px)}
+  .studio .formats {margin-left:0;gap:0}
+  .studio .formats button {padding-inline:6px;gap:3px}
+  .tools {display:grid;grid-template-columns:1fr 1fr;gap:18px 6vw;padding:20px 4vw 10px;border-left:0;border-top:1px solid var(--rule)}
+  .tools footer {grid-column:1/-1}
+  .studio .sample {height:clamp(48px,6vw,68px)}
+  .actions,.apply-line {justify-content:space-evenly}
+}
+@media(min-width:731px) and (max-width:1020px) {
+  .atelier {padding-inline:2.6vw;gap:1.1vw}
+  .atelier h1 {font-size:3vw}
+  .studio .formats {margin-left:0}
+  .room-picker {gap:1.6vw}
+  .room-picker small {letter-spacing:.08em}
+  .studio .room-picker button {gap:.65vw;white-space:nowrap}
+  .seal-home img {width:4.5vw}
+  .formats svg {display:none}
+  .studio .formats button {padding-inline:5px}
+  .studio .room-picker button {font-size:14px}
+  .room-picker .floor-chip {width:25px}
+}
+@media(max-width:730px) {
+  .atelier {min-height:0;gap:8px;padding:8px 4vw 13px;flex-wrap:wrap}
+  .seal-home img {width:26px}
+  .atelier h1 {font-size:24px}
+  .room-picker {flex:0 0 100%;justify-content:space-between;gap:6px}
+  .studio .room-picker button {gap:6px;font-size:clamp(13px,3.4vw,17px)}
+  .room-picker small {font-size:9px;letter-spacing:.08em}
+  .floor-chip {width:clamp(18px,5.3vw,30px)}
+  .viewbar,.view-end {font-size:clamp(9px,2.42vw,13px);letter-spacing:.08em;min-height:42px}
+  .viewbar button {gap:3px}
+  .viewbar svg {width:13px}
+  .view-switch {gap:3.5vw}
+  .studio .formats {margin-left:auto;gap:1px}
+  .studio .formats button {padding-inline:7px}
+  .studio .models {--gap:2.35vw;--limit:clamp(320px,57svh,550px)}
+  .comparing .model .sample-name {padding-top:13px}
+  .comparing .model .sample-name {font-size:clamp(13px,3.6vw,19px);line-height:1.05;min-height:31px;text-wrap:balance}
+  .lineup .model .sample-name {font-size:clamp(11px,3.1vw,16px);min-height:34px;overflow-wrap:anywhere}
+  .tools {display:flex;gap:15px;padding:15px 5vw 6px}
+  .tools h2 {margin-bottom:10px;font-size:10px}
+  .samples {gap:9px}
+  .studio .sample {height:clamp(44px,11.4vw,64px)}
+  .studio .view-switch button,.studio .before {min-height:42px}
+  .presets {margin-bottom:10px}
+  .fader {font-size:16px;gap:0}
+  .fader input {height:23px}
+  .status {min-height:16px}
+  .actions,.apply-line {justify-content:space-between}
+  .actions {font-size:14px}
+}
+@media(min-width:951px) and (max-width:1080px),(max-width:625px) {
+  .viewbar svg {display:none}
+}
+@media(max-width:460px){
+  .view-switch {gap:2.8vw}
+  .viewbar {letter-spacing:.055em}
+  .framing .model .sample-name {font-size:clamp(12px,3.4vw,16px)}
+  .room-picker button .floor-chip {width:4.8vw}
+  .room-picker small {letter-spacing:.04em;font-size:8.5px}
+  .studio .room-picker button {gap:4px}
+}
+@media(max-width:370px) {
+  .room-picker button .floor-chip,.formats svg {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .glazed :is(.door-hinge,.door-jamb,.glass-seat>span,.wall-light) {transition:filter .15s,opacity .15s}
+}

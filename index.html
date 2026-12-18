@@ -8,22 +8,21 @@
   <title>Tori Chow</title>
   <link rel="preload" as="image" href="assets/processed/lobby-tray.webp">
   <link rel="preload" as="image" href="assets/processed/platter.webp">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Ballet.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/processed/letter-paper.png">
   <link rel="icon" href="assets/processed/wax-seal.webp">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=15">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
-  <script src="hotel.js" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="hotel.js?v=7" defer></script>
+  <script src="script.js?v=14" defer></script>
+  <link rel="stylesheet" href="reception.css?v=17">
+  <script src="victoria.js?v=15" defer></script>
+  <script src="harbour.js?v=15" defer></script>
 </head>
 <body class="lobby correspondence">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<filter id="cast-edge" color-interpolation-filters="sRGB">
-  <feGaussianBlur in="SourceGraphic" stdDeviation=".8" result="soft"/>
-  <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.45" k3="-.45"/>
-</filter>
 <g id="sprig" fill="none" stroke="currentColor" stroke-width="1">
 <path d="M58 57C28 58 23 39 32 21M35 48C32 40 35 32 42 32C46 32 45 37 42 36M27 42C21 29 10 38 16 42C19 43 19 40 17 40M32 20Q36 19 37 12Q31 15 32 20ZM47 54Q33 58 31 52T23 50M52 56Q41 52 42 45"/>
 <path fill="currentColor" d="M29 30Q19 26 23 20Q28 24 29 30M29 31Q32 22 39 24Q35 30 29 31M33 49Q27 43 21 46Q27 50 33 49M39 52Q35 43 39 40Q42 45 39 52M45 56Q35 55 32 61Q40 60 45 56"/>
@@ -83,12 +82,21 @@
 </symbol>
 </defs></svg>
 
-  <header class="house"><span class="time"><svg class="orn sun " aria-hidden="true"><use href="#sun"/></svg>Hong Kong <time data-clock></time></span><button type="button" class="monogram" aria-label="Read a note from Tori" aria-haspopup="dialog" aria-controls="night-note"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false"></button><button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button></header>
   <main class="stage">
    <section class="arrival scene is-active" id="arrival" aria-labelledby="guest-name">
     <div class="cloth"></div>
     <div class="welcome-table">
-      <div class="letter"><div class="note"><p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p><span class="signature" data-content="name">Tori Chow</span></div>
+      <header class="house"><span class="time"><svg class="orn sun " aria-hidden="true"><use href="#sun"/></svg>Hong Kong <time data-clock></time></span><button type="button" class="monogram" aria-label="Read a note from Tori" aria-haspopup="dialog" aria-controls="night-note"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false"></button><button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button></header>
+      <a class="work-link" href="work.html">Selected Work <span aria-hidden="true">↗</span></a>
+      <div class="letter">
+        <svg class="orn crest" aria-hidden="true"><use href="#crest"/></svg>
+        <div class="note">
+          <p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p>
+          <div class="letter-end">
+            <a href="profile.html">About Me <span aria-hidden="true">↗</span></a>
+            <span class="signature" data-content="name">Tori Chow</span>
+          </div>
+        </div>
         <button type="button" class="postmark" aria-label="Read Tori Chow’s biography" aria-haspopup="dialog" aria-controls="letter">
           <svg class="orn post" aria-hidden="true"><use href="#harbour-post"/></svg>
         </button>
@@ -116,217 +124,114 @@
         </div>
       </div>
       <div class="hint">
+        <svg class="invitation" aria-hidden="true" viewBox="0 0 94 75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+          <path pathLength="1" d="M90 70C47 76 9 53 18 35C24 22 42 46 23 49C7 51 1 28 13 4M3 14 13 3 16 17"/>
+        </svg>
         <span data-content="cookieHint">Please have a cookie!</span>
         <span class="cookie-signoff" data-content="cookieSignoff">-t</span>
       </div>
       <button class="desk-link" type="button" aria-controls="reception">Reception <span aria-hidden="true">↓</span></button>
     </div>
-    <section id="reception" aria-labelledby="desk-name">
-      <h2 id="desk-name" tabindex="-1">Reception</h2>
-      <div class="desk-marble" aria-hidden="true">
-        <!-- Turn adjacent pairs of slabs to vary the direction of the veins. -->
-        <svg viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMin slice" focusable="false">
-          <pattern id="marble" width="400" height="400" patternUnits="userSpaceOnUse">
-            <image id="stone" href="assets/processed/reception-stone.jpg" width="200" height="200"/>
-            <use href="#stone" transform="translate(400 200) rotate(180)"/>
-            <use href="#stone" transform="translate(0 200) rotate(90) scale(1 -1)"/>
-            <use href="#stone" transform="translate(400 400) rotate(-90) scale(1 -1)"/>
-          </pattern>
-          <rect width="100%" height="100%" fill="url(#marble)"/>
-        </svg>
-      </div>
-      <div class="writing-table">
-        <!-- The outlines follow the original photographs in their native pixel coordinates. -->
-        <button type="button" class="desk-lamp" aria-label="Dim and relight the lamp">
-          <svg viewBox="252 108 258 507" focusable="false">
-            <clipPath id="lamp-outline">
-              <path d="M373 134 C299 146 258 205 254 263 Q250 332 290 369
-                C308 389 333 406 346 421 Q360 439 357 475 L357 510 H365 L366 452
-                C364 417 348 411 318 385 C281 355 259 327 262 265 C265 204 307 151 375 140 Z"/>
-              <path d="M351 507 C352 476 353 450 318 452 Q313 445 309 446 Q305 440 299 438
-                Q292 433 301 424 C307 421 304 436 316 431 Q344 421 353 469 L357 508 Z"/>
-              <path d="M374 133 Q382 102 388 112 Q405 134 394 144 L395 155 L400 158
-                Q409 161 414 172 Q424 173 424 181 C443 208 440 214 472 226 Q505 243 508 276
-                Q503 305 496 298 C483 314 465 302 458 297 Q454 296 450 299 L442 298
-                Q412 318 384 299 Q381 297 373 300 Q368 302 362 298 Q330 315 307 294
-                L299 295 L294 293 Q278 306 274 294 Q265 276 268 265 Q273 232 319 217
-                Q335 212 350 183 Q348 176 359 173 Q361 164 375 158 L378 147 Q373 139 374 133 Z"/>
-              <path d="M351 507 H367 Q371 508 368 514 Q366 519 373 524 L384 527
-                L396 539 L401 547 C445 550 458 558 456 601 C451 615 282 615 268 601
-                C263 562 277 552 318 547 L326 536 L335 527 L347 525 Q356 521 351 507 Z"/>
-            </clipPath>
-            <image href="assets/processed/reception-lamp.jpg" width="735" height="736" clip-path="url(#lamp-outline)"/>
-            <radialGradient id="shade-dim">
-              <stop stop-color="#6e2806" stop-opacity=".32"/>
-              <stop offset=".65" stop-color="#8c3b08" stop-opacity=".22"/>
-              <stop offset="1" stop-color="#8c3b08" stop-opacity="0"/>
-            </radialGradient>
-            <ellipse class="shade-dimmer" cx="386" cy="253" rx="135" ry="75" fill="url(#shade-dim)"
-              opacity="0" clip-path="url(#lamp-outline)"/>
+    <section id="reception" data-desk="rosewood" aria-labelledby="desk-name">
+      <header class="counter-head">
+        <button class="desk-link" type="button" aria-controls="arrival"><span aria-hidden="true">↑</span> Lobby</button>
+        <h2 id="desk-name" tabindex="-1">Reception</h2>
+        <button type="button" class="desk-lift" aria-controls="lift"><span>Take the </span>lift <i aria-hidden="true">↗</i></button>
+      </header>
+      <div class="counter-scene">
+        <button type="button" class="harbour-window" aria-label="Step into Victoria Harbour" aria-haspopup="dialog" aria-controls="victoria-view">
+          <canvas aria-hidden="true"></canvas>
+          <svg class="fanlight" aria-hidden="true" viewBox="0 0 400 400" preserveAspectRatio="none">
+            <defs>
+              <path id="window-rails" d="M200 -8V404M104 405V140C120 41 280 41 296 140V405M-8 140H408
+                M104 140Q94 87 9 76M296 140Q306 87 391 76M132 88Q114 47 50 24M268 88Q286 47 350 24
+                M190 68Q173 15 112 5M210 68Q227 15 288 5"/>
+            </defs>
+            <use href="#window-rails" stroke="#2a141a" stroke-width="11"/>
+            <use href="#window-rails" stroke="#6a3726" stroke-width="7"/>
+            <use href="#window-rails" stroke="#341e1c" stroke-width="5"/>
+            <use href="#window-rails" transform="translate(-4 -3)" stroke="#d99a5b" opacity=".62" stroke-width="1.3"/>
           </svg>
+        </button>
+        <button type="button" class="desk-lamp" aria-label="Dim and relight the lamp">
+          <span class="shade-dimmer" aria-hidden="true"></span>
           <span class="moth" aria-hidden="true"><i></i><i></i></span>
         </button>
         <button type="button" class="desk-candle" aria-label="Blow on the candle">
-          <svg viewBox="0 0 500 910" focusable="false" aria-hidden="true">
-            <defs>
-              <linearGradient id="wick-light" x1="0" x2="0" y1="0" y2="1">
-                <stop stop-color="#ffb658"/>
-                <stop offset=".26" stop-color="#ffeb96"/>
-                <stop offset=".67" stop-color="#fffde4"/>
-                <stop offset=".89" stop-color="#ffb54f"/>
-                <stop offset="1" stop-color="#f67f47"/>
-              </linearGradient>
-            </defs>
-            <clipPath id="candle-outline">
-              <path d="M369 176 Q374 150 385 154 Q390 154 405 180
-                Q413 185 418 173 Q437 182 424 189 Q420 218 430 243 L424 250
-                Q423 285 428 291 L425 301 Q433 315 429 327 Q427 350 451 362 L466 377
-                Q481 381 481 409 L484 437 Q491 449 490 470 Q500 501 488 502 L488 537
-                Q485 551 475 542 L466 540 L465 515 Q457 508 466 494 L460 480
-                Q446 475 455 447 L454 431 C438 438 407 453 406 471 Q401 536 412 554
-                Q439 596 395 603 Q367 623 395 656 Q420 680 388 695 Q369 722 399 744
-                Q417 758 404 773 L413 785 Q447 777 445 788 C514 790 622 806 615 840
-                Q614 857 579 875 C558 956 194 956 159 875 C57 831 199 800 304 790
-                L321 774 Q301 760 328 741 Q352 717 327 692 Q297 675 328 650
-                Q346 611 308 599 C275 584 311 567 307 516 L304 472
-                Q302 453 251 431 L264 426 Q262 408 279 402 L271 393 L289 367 Q294 356 286 344
-                Q277 327 291 266 L295 184 Q289 180 291 163 L282 129 L307 156 L317 161
-                Q309 126 338 151 L342 174 Q355 172 359 181 Z"/>
-            </clipPath>
-            <!-- Both motions pivot at the wick. Only the wax and holder are clipped. -->
-            <g transform="translate(263 128)">
-              <g class="candle-breeze">
-                <g class="candle-flame">
-                  <path d="M0 -123 C-8 -103 -28 -33 -11 0 Q-3 9 11 -2 C28 -26 8 -81 0 -123Z" fill="url(#wick-light)"/>
-                  <path d="M-2 -72 C-13 -38 -14 -11 0 -4 C13 -11 7 -48 -2 -72Z" fill="#ffffe5"/>
-                </g>
+          <span class="candle-breeze" aria-hidden="true"><i class="candle-flame"></i></span>
+        </button>
+        <div class="writing-table">
+          <button type="button" class="postcard" aria-label="Open the Victoria Harbour postcard" aria-haspopup="dialog" aria-controls="victoria-view">
+            <canvas width="540" height="275" aria-hidden="true"></canvas>
+            <span aria-hidden="true">Victoria Harbour</span>
+          </button>
+          <button type="button" class="folded-note" aria-haspopup="dialog" aria-controls="night-note" aria-label="For the guest — read the folded note">
+            <img src="assets/processed/guest-card.png" alt="For the guest" draggable="false" width="1140" height="422">
+          </button>
+          <button type="button" class="hotel-key" data-key="jewel" aria-label="Collect the jewelled key">
+            <img src="assets/processed/key-jewel.webp" alt="" draggable="false">
+          </button>
+          <button type="button" class="desk-bell" aria-label="Ring the reception bell">
+            <!-- Separate renders from the 3D study let the striker slide into its collar. -->
+            <svg viewBox="0 0 650 676" aria-hidden="true" focusable="false">
+              <g id="service-bell">
+              <image href="assets/processed/tc-bell-base.webp" x="2" y="393" width="646" height="282"/>
+              <g class="bell-dome">
+                <image class="bell-plunger" href="assets/processed/tc-bell-plunger.webp" x="249" y="4" width="152" height="114"/>
+                <image href="assets/processed/tc-bell-dome.webp" x="45" y="107" width="561" height="397"/>
               </g>
-            </g>
-            <g class="candle-wax" transform="translate(-120 -29)">
-              <image href="assets/processed/reception-candle.jpg" width="736" height="991" clip-path="url(#candle-outline)"/>
-            </g>
-          </svg>
-        </button>
-        <div class="postcard" aria-hidden="true"></div>
-        <button type="button" class="folded-note" aria-haspopup="dialog" aria-controls="night-note" aria-label="Read the folded note">
-          <span>For the guest</span>
-        </button>
-        <button type="button" class="hotel-key" data-key="jewel" aria-label="Collect the jewelled key">
-          <img src="assets/processed/key-jewel.webp" alt="" draggable="false">
-        </button>
-        <button type="button" class="desk-bell" aria-label="Ring the reception bell">
-          <!-- Separate renders from the 3D study let the striker slide into its collar. -->
-          <svg viewBox="0 0 650 676" aria-hidden="true" focusable="false">
-            <image href="assets/processed/tc-bell-base.webp" x="2" y="393" width="646" height="282"/>
-            <g class="bell-dome">
-              <image class="bell-plunger" href="assets/processed/tc-bell-plunger.webp" x="249" y="4" width="152" height="114"/>
-              <image href="assets/processed/tc-bell-dome.webp" x="45" y="107" width="561" height="397"/>
-            </g>
-          </svg>
-          <span class="chime" aria-hidden="true"></span>
-          <span class="chime" aria-hidden="true"></span>
-          <span class="chime" aria-hidden="true"></span>
-        </button>
+              </g>
+            </svg>
+            <svg class="reflection" aria-hidden="true" viewBox="0 0 650 676"><use href="#service-bell"/></svg>
+            <span class="chime" aria-hidden="true"></span>
+            <span class="chime" aria-hidden="true"></span>
+            <span class="chime" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
-      <button class="desk-link" type="button" aria-controls="arrival"><span aria-hidden="true">↑</span> Lobby</button>
+      <nav class="desk-choices" hidden aria-label="Reception designs">
+        <button type="button" data-room="velvet">Velvet</button>
+        <button type="button" data-room="rosewood">Rosewood</button>
+        <button type="button" data-room="jade">Jade</button>
+      </nav>
     </section>
    </section>
    <section class="lift scene" id="lift" aria-labelledby="lift-title" inert>
     <div class="cloth"></div>
     <div class="letter">
       <div class="directory">
+        <svg class="orn crest" aria-hidden="true"><use href="#crest"/></svg>
         <h3 class="cap">Floor Directory</h3>
-        <a href="profile.html" data-floor="4"><span>4</span><em></em>Rooms: About Me</a>
-        <a href="work.html" data-floor="3"><span>3</span><em></em>Gallery: Selected Work</a>
-        <a href="question.html" data-floor="2"><span>2</span><em></em>Rooms: ?</a>
-        <a href="unknown.html" data-floor="1"><span>1</span><em></em>Rooms: ??</a>
+        <a href="profile.html" data-floor="4"><span>04</span><em></em>About Me</a>
+        <a href="work.html" data-floor="3"><span>03</span><em></em>Selected Work</a>
+        <a href="question.html" data-floor="2"><span>02</span><em></em>?</a>
+        <a href="unknown.html" data-floor="1"><span>01</span><em></em>??</a>
         <button type="button" data-floor="L" data-lobby><span>L</span><em></em>Lobby</button>
       </div>
     </div>
     <button class="seal-return" id="back" type="button" data-lobby aria-label="Back to the lobby">
       <img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false"><span>Lobby</span>
     </button>
-    <h2 class="lift-title" id="lift-title" tabindex="-1">Select a floor</h2>
+    <button type="button" class="reception-link" aria-controls="reception">Reception<span class="key-tally"></span></button>
+    <h2 class="lift-title" id="lift-title" tabindex="-1">
+      <span>Select a floor</span>
+      <button type="button" aria-haspopup="dialog" aria-controls="floor-guide" hidden>Directory <i aria-hidden="true">↗</i></button>
+    </h2>
+    <dialog id="floor-guide" aria-label="Floor directory">
+      <form method="dialog"><button aria-label="Close directory">×</button></form>
+    </dialog>
     <div class="lift-column">
-        <!-- The Crest uses the panel’s actual brass, scrollwork, screws and button cap. -->
-        <svg class="lift-dial" aria-hidden="true" focusable="false" viewBox="0 0 680 340">
+        <img class="casting" src="assets/processed/lift-casting.png" width="887" height="1774" alt="" draggable="false">
+        <svg class="lift-dial" aria-hidden="true" focusable="false" viewBox="0 0 887 550">
           <defs>
-            <image id="dial-casting" href="assets/processed/brass-plaque-blank.webp" width="1145" height="1374"/>
-            <clipPath id="dial-capClip"><circle r="60"/></clipPath>
-            <clipPath id="dial-boltClip"><circle r="23"/></clipPath>
-            <g id="dial-cap"><g clip-path="url(#dial-capClip)"><use href="#dial-casting" x="-367" y="-442"/></g></g>
-            <g id="dial-bolt"><g clip-path="url(#dial-boltClip)"><use href="#dial-casting" x="-242" y="-327"/></g></g>
-            <pattern id="dial-metal" width="420" height="178" patternUnits="userSpaceOnUse" viewBox="320 284 470 95" preserveAspectRatio="none">
-             <use href="#dial-casting"/>
-            </pattern>
-            <pattern id="dial-brushed" width="340" height="102" patternUnits="userSpaceOnUse" viewBox="496 394 349 98" preserveAspectRatio="none">
-             <use href="#dial-casting"/>
-            </pattern>
-            <linearGradient id="dial-gilt" x1="0" y1="0" x2=".24" y2="1">
-             <stop stop-color="#ffe2a5"/><stop offset=".07" stop-color="#926038"/><stop offset=".23" stop-color="#ca9155"/><stop offset=".34" stop-color="#ffdda0"/><stop offset=".47" stop-color="#a56c3e"/><stop offset=".8" stop-color="#6c3e20"/><stop offset=".93" stop-color="#cc9355"/><stop offset="1" stop-color="#6a3c22"/>
-            </linearGradient>
-            <linearGradient id="dial-edge">
-             <stop stop-color="#5c351f"/><stop offset=".11" stop-color="#f7ca81"/><stop offset=".2" stop-color="#9f6d49"/><stop offset=".36" stop-color="#edba75"/><stop offset=".6" stop-color="#8e512e"/><stop offset=".86" stop-color="#e8b36e"/><stop offset="1" stop-color="#7a4021"/>
-            </linearGradient>
-            <linearGradient id="dial-rail" x2="0" y2="1">
-             <stop stop-color="#3b2010"/><stop offset=".09" stop-color="#986332"/><stop offset=".22" stop-color="#ffe0a1"/><stop offset=".34" stop-color="#b37a44"/><stop offset=".52" stop-color="#845432"/><stop offset=".72" stop-color="#61391e"/><stop offset=".86" stop-color="#90522d"/><stop offset="1" stop-color="#2d1509"/>
-            </linearGradient>
-            <linearGradient id="dial-needleGold">
-             <stop stop-color="#5e371d"/><stop offset=".23" stop-color="#c78e50"/><stop offset=".47" stop-color="#ffeba4"/><stop offset=".5" stop-color="#f9d99f"/><stop offset=".51" stop-color="#9b5928"/><stop offset=".83" stop-color="#b0814a"/><stop offset="1" stop-color="#3b1c0c"/>
-            </linearGradient>
-            <linearGradient id="dial-shade" x2=".13" y2="1">
-             <stop stop-color="#f6be7944"/><stop offset=".54" stop-color="#58260c00"/><stop offset="1" stop-color="#16080199"/>
-            </linearGradient>
-            <radialGradient id="dial-ball" cx=".66" cy=".25" r=".81">
-             <stop stop-color="#fff7cd"/><stop offset=".27" stop-color="#d9a769"/><stop offset=".73" stop-color="#976337"/><stop offset=".9" stop-color="#5c321b"/><stop offset="1" stop-color="#2b1209"/>
-            </radialGradient>
-            <filter id="dial-shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#1e0a02" flood-opacity=".86"/></filter>
-            <filter id="dial-bevel" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#1e0a02" flood-opacity=".96"/></filter>
-            <g id="dial-scroll">
-             <path id="dial-bough" d="M0 0C-35-4-51-34-84-19C-98-13-94 3-83-3C-77-7-80-12-84-11M-42-12Q-60-29-57-37M-32-10C-61-11-51 9-69 7M-66-23Q-92-32-114-8M-54-18Q-77-9-65-4" fill="none" stroke="url(#dial-gilt)" stroke-width="4" stroke-linecap="round"/>
-             <path fill="url(#dial-gilt)" d="M-120-4Q-111-18-96-18Q-104-4-120-4M-42-13Q-48-29-32-30Q-42-26-42-13M-58-39Q-54-32-56-26Q-62-30-58-39M-72-23Q-83-26-79-34Q-70-33-72-23"/>
-            </g>
-            <g id="dial-flower" filter="url(#dial-bevel)">
-             <use href="#dial-scroll"/><use href="#dial-scroll" transform="scale(-1 1)"/>
-             <g id="dial-leaf" fill="url(#dial-gilt)" stroke="#542e19" stroke-width="1">
-              <path d="M0-2Q-21-36-3-59L0-67L3-59Q21-36 0-2M-3-4Q-12-31-28-26Q-35-23-31-17Q-23-26-3-4M-1 6Q-8 28-25 16Q-9 19-1 6M0 6L7 22L0 33L-7 22Z"/>
-              <path d="M-5-7Q-16-20-14-36Q-24-47-28-37Q-22-39-20-31Q-17-14-5-7"/>
-             </g>
-             <use href="#dial-leaf" transform="scale(-1 1)"/>
-             <path d="M0-51V-10" stroke="#5b3519" stroke-width="2"/><circle r="7" fill="url(#dial-ball)"/>
-            </g>
-            <clipPath id="dial-crownCrop"><rect x="142" y="25" width="860" height="350"/></clipPath>
-            <linearGradient id="dial-fadeBottom" x2="0" y2="1">
-             <stop offset="0" stop-color="white"/>
-             <stop offset=".80" stop-color="white"/>
-             <stop offset=".99" stop-color="black"/>
-            </linearGradient>
-            <mask id="dial-seamless"><rect width="680" height="163" fill="url(#dial-fadeBottom)"/></mask>
-            <clipPath id="dial-rails"><path d="M40 123H85V305H40ZM595 123H640V305H595Z"/></clipPath>
-            <path id="dial-arch" d="M-175 0A175 175 0 0 1 175 0Z"/>
+            <filter id="dial-bevel" x="-45%" y="-45%" width="190%" height="195%">
+              <feDropShadow dx="0" dy="2" stdDeviation="1.35" flood-color="#150500"/>
+            </filter>
           </defs>
-          <path d="M51 124H629V305H51Z" fill="url(#dial-metal)"/>
-          <path d="M51 124H629V305H51Z" fill="url(#dial-shade)"/>
-          <g clip-path="url(#dial-rails)"><use href="#dial-casting" transform="translate(340 123) scale(.72) translate(-572 -325)"/></g>
-          <g mask="url(#dial-seamless)">
-            <g transform="translate(340 8) scale(.72 .47) translate(-572 -47)" clip-path="url(#dial-crownCrop)"><use href="#dial-casting"/></g>
-          </g>
-          <g filter="url(#dial-bevel)">
-            <use href="#dial-bolt" transform="translate(102.5 139.6) scale(.8)"/>
-            <use href="#dial-bolt" transform="translate(577.5 139.6) rotate(95) scale(.8)"/>
-          </g>
-          <use href="#dial-flower" transform="translate(112 232) rotate(-90) scale(.43 .51)"/>
-          <use href="#dial-flower" transform="translate(568 232) rotate(90) scale(.43 .51)"/>
-          <g transform="translate(340 300)">
-            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
-              <use href="#dial-arch" fill="url(#dial-brushed)" stroke="#241106" stroke-width="14.07"/>
-              <use href="#dial-arch" stroke="url(#dial-gilt)" stroke-width="11.39"/>
-              <use href="#dial-arch" stroke="url(#dial-edge)" stroke-width="6.03" opacity=".56"/>
-              <use href="#dial-arch" stroke="url(#dial-metal)" stroke-width="9.38" opacity=".42"/>
-              <use href="#dial-arch" stroke="#ffe0a3" stroke-width="1.474" opacity=".56" y="-2"/>
-            </g>
-            <path d="M-167 0A167 167 0 0 1 167 0Z" fill="url(#dial-shade)" stroke="#291305" stroke-width="4"/>
-            <path d="M-161 0A161 161 0 0 1 161 0" fill="none" stroke="#cc9962" stroke-width="2"/>
+          <!-- Centre of the recessed semicircle in the 887 by 1774 brass casting. -->
+          <g transform="translate(440 485) scale(1.64)">
+            <path d="M-170 0A170 170 0 0 1 170 0" fill="#22090552" stroke="#311001" stroke-width="3"/>
+            <path d="M-162 0A162 162 0 0 1 162 0" fill="none" stroke="#c78a4a" stroke-width="1.2"/>
             <g stroke="#e7b773">
               <path d="M0 -157v12" stroke-width="3.6" transform="rotate(-81)"/>
               <path d="M0 -157v5" stroke-width="1.8" transform="rotate(-72)"/>
@@ -356,16 +261,16 @@
             <g class="dial-number" style="--angle:36deg"><text y="15.27">3</text><circle cy="-83" r="4"/></g>
             <g class="dial-number" style="--angle:72deg"><text y="15.27">4</text><circle cy="-83" r="4"/></g>
           </g>
-          <g filter="url(#dial-shadow)">
-            <rect x="40" y="293" width="600" height="18" rx="5" fill="url(#dial-rail)"/>
-            <rect x="30" y="303" width="620" height="20" rx="6" fill="url(#dial-rail)"/>
-            <rect x="33" y="305" width="614" height="14" rx="4" fill="url(#dial-brushed)" opacity=".39"/>
-          </g>
-          <g transform="translate(340 300)">
+          <g transform="translate(440 485) scale(1.64)" filter="url(#dial-bevel)">
+            <!-- Both parts come from a single casting. The hand rotates behind the fixed bearing. -->
             <g class="dial-needle">
-              <path filter="url(#dial-bevel)" d="M0 -96L-12 -64L-6 -65L-9 0H9L6 -65L12 -64Z" fill="url(#dial-needleGold)" stroke="#291204" stroke-width="1.6"/>
+              <image href="assets/processed/brass-hand.png" x="-28" y="-100" width="56" height="107"
+                     preserveAspectRatio="none"/>
             </g>
-            <g filter="url(#dial-shadow)"><use href="#dial-cap" transform="scale(.48)"/></g>
+            <svg x="-20" y="-20" width="40" height="40" viewBox="208 1878 308 308">
+              <image href="assets/processed/brass-hand.png" width="724" height="2172"
+                     clip-path="circle(129px at 362px 2032px)"/>
+            </svg>
           </g>
         </svg>
         <nav class="lift-panel" aria-label="Floors">
@@ -389,6 +294,35 @@
    </section>
    <div class="fade-out" aria-hidden="true"></div>
   </main>
+  <dialog id="victoria-view" aria-label="Victoria Harbour at sunset">
+    <button class="harbour-print" type="button" aria-label="Step into the postcard">
+      <span class="print-paper"></span>
+      <span class="print-picture">
+        <canvas role="img" aria-label="A red-sailed junk and a ferry cross Victoria Harbour as birds fly over the evening skyline."></canvas>
+      </span>
+      <span class="print-legend" aria-hidden="true">
+      <span class="print-name">Victoria Harbour</span>
+      <span class="print-location">Hong Kong<small lang="zh-Hant">維多利亞港</small></span>
+      <svg class="print-stamp" viewBox="0 0 280 130" fill="none" stroke="currentColor" stroke-width="1.35">
+        <defs><path id="arc1" d="M122 63a45 45 0 1 1 90 0"/><path id="arc2" d="M116 63a51 51 0 1 0 102 0"/><path id="wave" d="M2 53q18-9 36 0t36 0t36 0"/></defs>
+        <use href="#wave" y="-11"/><use href="#wave"/><use href="#wave" y="11"/><use href="#wave" y="22"/><use href="#wave" y="33"/>
+        <circle cx="167" cy="63" r="57" stroke-width="2.1"/><circle cx="167" cy="63" r="53"/><circle cx="167" cy="63" r="37"/>
+        <g font-family="Georgia,serif" fill="currentColor" stroke="none" text-anchor="middle" font-size="12" letter-spacing="1.75">
+          <text><textPath href="#arc1" startOffset="50%">HONG KONG</textPath></text><text><textPath href="#arc2" startOffset="50%">AIR MAIL</textPath></text>
+          <text x="168" y="73" font-size="27" font-style="italic">T.C.</text>
+        </g>
+        <path d="M143 45h48m-48 37h48M120 58l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM214 58l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/>
+      </svg>
+    </span>
+    </button>
+    <header class="harbour-actions">
+      <button class="harbour-close" type="button" autofocus>← Reception</button>
+      <img src="assets/processed/wax-seal.webp" width="48" height="48" alt="">
+      <button class="harbour-replay" type="button">Replay</button>
+      <button class="harbour-play" type="button">Pause</button>
+    </header>
+    <button class="harbour-enter" type="button" aria-expanded="false">Step into the postcard →</button>
+  </dialog>
   <dialog id="night-note" aria-label="A note from Tori" aria-describedby="night-message night-signoff night-count">
     <form method="dialog"><button aria-label="Close note">×</button></form>
     <div class="note-ornament" aria-hidden="true"><svg class="orn"><use href="#bell"/></svg></div>
@@ -398,6 +332,13 @@ Five keys lie tucked about the house.
 Find them all, then ring the bell.</p>
     <p id="night-signoff" data-content="nightSignoff">- t</p>
     <p id="night-count"></p>
+    <nav class="key-ledger" aria-label="Keys by floor">
+      <button type="button" data-slot="jewel" aria-controls="reception" aria-label="Reception">L</button>
+      <a href="profile.html" data-slot="heart" aria-label="Floor 04, About Me">04</a>
+      <a href="work.html" data-slot="scroll" aria-label="Floor 03, Selected Work">03</a>
+      <a href="question.html" data-slot="lily" aria-label="Floor 02">02</a>
+      <a href="unknown.html" data-slot="flower" aria-label="Floor 01">01</a>
+    </nav>
   </dialog>
   <dialog aria-label="About Tori Chow" id="letter"><form method="dialog"><button aria-label="Close biography">×</button></form><svg class="orn crest " aria-hidden="true"><use href="#crest"/></svg><div class="note"><p class="cap">Hong Kong</p><p data-content="bio">I’m Tori Chow, a Hong Kong–based creative working across visual design and brand communications, with experience at Hermès and Maison Francis Kurkdjian. I’m drawn to the details that give a brand its character, from the type on a poster to the way an object is presented in a room.</p><span class="signature" data-content="name">Tori Chow</span></div><a href="profile.html">About Me</a></dialog>
   <dialog id="supper-room" aria-labelledby="supper-title">

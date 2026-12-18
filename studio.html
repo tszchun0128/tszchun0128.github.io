@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#24080b">
+  <title>Glass Studio — Tori Chow</title>
+  <link rel="icon" href="assets/processed/wax-seal.webp">
+  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="studio.css?v=13">
+  <script src="studio.js?v=14" defer></script>
+</head>
+<body class="studio">
+  <header class="atelier">
+    <a class="seal-home" href="index.html" aria-label="Tori Chow — Lobby"><img src="assets/processed/wax-seal.webp" alt=""></a>
+    <h1>Glass Studio</h1>
+    <div class="formats" role="group" aria-label="Preview proportions">
+      <button type="button" data-format="phone"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1" width="10" height="18" rx="2"/><path d="M8 16h4"/></svg>Phone</button>
+      <button type="button" data-format="desktop"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="3" width="18" height="12" rx="1"/><path d="M10 15v3m-4 0h8"/></svg>Desktop</button>
+    </div>
+    <nav class="room-picker" aria-label="Choose a floor"></nav>
+  </header>
+  <main class="bench">
+    <section class="inspection" aria-label="Door preview">
+      <div class="viewbar">
+        <div class="view-switch" aria-label="Preview layout" role="group">
+          <button type="button" data-view="frames"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 15V7a6 6 0 0 1 12 0v8zM7 15V7a3 3 0 0 1 6 0v8"/></svg>Frames</button>
+          <button type="button" data-view="one"><svg viewBox="0 0 20 16"><rect x="4" y="1" width="12" height="14"/></svg>Single</button>
+          <button type="button" data-view="all"><svg viewBox="0 0 20 16"><path d="M1 1h18v14H1zM7 1v14m6-14v14"/></svg>Compare</button>
+          <button type="button" data-view="floors"><svg viewBox="0 0 20 16"><path d="M1 1h18v14H1zM10 1v14M1 8h18"/></svg>My floors</button>
+        </div>
+        <button type="button" class="before" aria-pressed="false">Original door</button>
+      </div>
+      <div class="models"></div>
+      <div class="view-end"><button type="button" class="prev" aria-label="Previous designs">←</button>
+        <span id="design-title" aria-live="polite"></span>
+        <button type="button" class="next" aria-label="Next designs">→</button></div>
+    </section>
+    <aside class="tools" aria-label="Door settings">
+      <section aria-labelledby="choices">
+        <h2 id="choices">Glass mosaic <span class="swatch-label"></span></h2>
+        <div class="samples"></div>
+      </section>
+      <section aria-labelledby="lights">
+        <h2 id="lights">Lighting</h2>
+        <div class="presets" role="group" aria-label="Lighting presets">
+          <button type="button" data-preset="0">Daylight</button>
+          <button type="button" data-preset="1">Dusk</button>
+          <button type="button" data-preset="2">Midnight</button>
+        </div>
+        <label class="fader">Glass backlight <output for="light"></output>
+          <input type="range" id="light" min="0" max="100" value="100">
+        </label>
+        <label class="fader">Wall lamps <output for="lamp"></output>
+          <input type="range" id="lamp" min="0" max="100" value="100">
+        </label>
+      </section>
+      <footer>
+        <a class="try-room" href="profile.html#door">Preview in room <span aria-hidden="true">↗</span></a>
+        <div class="actions"><button type="button" class="to-all">Apply to all floors</button><button type="button" class="reset">Reset floor</button></div>
+        <div class="apply-line">
+          <button class="apply" type="button">Use in this browser</button>
+          <a class="lift-test" href="index.html#lift">Try in lift ↗</a>
+        </div>
+        <div class="status" role="status"></div>
+      </footer>
+    </aside>
+  </main>
+  <template id="model">
+    <button class="model" type="button">
+      <span class="model-window">
+        <span class="door-art">
+          <span class="door-jamb"></span>
+          <span class="door-hinge"><span class="door-panel">
+            <span class="carved-stiles"></span><span class="plate-screw"></span>
+            <span class="nameplate"><span class="nameplate-level"></span><span class="nameplate-title"></span></span>
+          </span></span>
+        </span>
+      </span>
+      <span class="sample-name"></span>
+    </button>
+  </template>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* A second postcard, for the mystery room above the sea glass door. */
+.room .island-mail {
+  flex:none; padding:0; width:min(81vw,101svh,1160px); container-type:inline-size;
+}
+.island-print {
+  display:block; position:relative; padding:2.35cqw 2.35cqw 0;
+  rotate:-1.7deg; color:var(--wine); text-decoration:none;
+  outline-offset:-1.05cqw; box-shadow:inset 0 0 4cqw #9954323b,0 1px #d8b18a,0 2px #724331,
+    0 .45cqw .55cqw #1000079e,0 2cqw 5cqw #13000795;
+}
+.island-print.stationery::before {inset:1.35cqw}
+.island-print:focus-visible {outline:2px solid var(--gilt);outline-offset:6px}
+.island-scene {display:block; position:relative; overflow:hidden; isolation:isolate; background:#eec6bd}
+.island-scene img {
+  width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
+  filter:sepia(.12) saturate(.88) contrast(.97);
+}
+.island-scene::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse,transparent 45%,#6a362021);
+  box-shadow:inset 0 0 0 1px #60231570,inset 0 0 .74cqw #68371054;
+}
+.island-stamp {
+  position:absolute; right:2.2%; top:5%; width:22%; rotate:9deg;
+  color:#782936; opacity:.76; mix-blend-mode:multiply;
+}
+.island-caption {
+  display:flex; align-items:center; justify-content:space-between; padding:0 3cqw;
+  min-height:13.4cqw; gap:2cqw;
+}
+.island-caption h1 {
+  margin:0; font:400 7.7cqw/1 Ballet,"Snell Roundhand",var(--serif);
+  rotate:-2deg; padding-top:1.3cqw; white-space:nowrap;
+}
+.island-enter {
+  display:inline-flex; gap:.85em; align-items:center; justify-content:center;
+  padding:0 1.5em; min-height:clamp(41px,6cqw,64px); color:#fae6bc;
+  background:linear-gradient(110deg,#681421,#49101a);
+  border:1px solid #6c311e; outline:1px solid #d4a367a8; outline-offset:-4px;
+  box-shadow:0 2px 3px #4e180f40;
+  text-transform:uppercase; font:500 clamp(11px,1.72cqw,20px)/1 var(--serif); letter-spacing:.14em; white-space:nowrap;
+}
+.island-enter span {font:1.3em/1 Georgia,serif}
+.island-print:is(:focus-visible,:hover) .island-enter {background:#7b1828}
+.island-mail .hotel-key {
+  left:-4%;top:8%;width:11%;--turn:16deg;
+  filter:sepia(.18) brightness(.91) drop-shadow(.24cqw .36cqw .24cqw #30110594);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .island-print {transition:rotate .55s var(--ease-out),translate .55s var(--ease-out)}
+  .island-enter span {transition:translate .3s}
+  .island-print:is(:focus-visible,:hover) {rotate:-.5deg;translate:0 -1%}
+  .island-print:is(:focus-visible,:hover) .island-enter span {translate:2px -2px}
+}
+@media (max-aspect-ratio:4/5) {
+  .room .island-mail {width:min(85vw,58svh)}
+  .island-print {padding:3.8cqw 3.8cqw 0;outline-offset:-1.65cqw}
+  .island-print.stationery::before {inset:2.25cqw}
+  .island-scene img {aspect-ratio:1.04}
+  .island-stamp {width:31%;top:3%}
+  .island-caption {flex-direction:column;gap:2.8cqw;padding:4.5cqw 0 6cqw}
+  .island-caption h1 {font-size:13.6cqw}
+  .island-enter {font-size:clamp(11px,3.6cqw,17px);min-height:clamp(42px,12cqw,55px)}
+  .island-mail .hotel-key {width:18%;left:-5%;top:3%}
+}
+@media (max-height:720px) {
+  .room.question {gap:10px}
+  .question .room-foot {padding-block:4px}
+}
+@media (max-height:670px) and (orientation:landscape) {
+  .room.question {gap:8px}
+  .question .room-head,.question .room-foot {padding-block:3px}
+  .room .island-mail {width:min(72vw,calc((100svh - 175px) * 1.36));min-width:265px}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .room.question .room-head {grid-template-columns:1fr auto 1fr}
+  .question .room-nav {grid-area:1 / 2;font-size:10px;gap:min(1.5vw,18px)}
+  .question .room-head .reception-link {grid-column:3}
+  .question .room-mark span {display:none}
+  .question .room-foot {display:none}
+  .room .island-mail {width:min(76vw,calc((100svh - 90px) * 1.36))}
+  .island-enter {padding:0 2.5cqw; min-height:10cqw;letter-spacing:.09em;gap:.55em}
+  .island-caption {min-height:15cqw}
+}
+@media (orientation:landscape) and (max-width:660px) {
+  .question .room-nav {gap:0}
+  .question .room-head .reception-link {font-size:0}
+  .question .key-tally {font-size:12px}
+}
+body:has(#island-trip[open]) {overflow:hidden}
+#island-trip {
+  position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;overflow:hidden;border:0;outline:none; color:var(--gilt);
+  background:linear-gradient(#36071280,#27020aa1),var(--fabric);
+}
+#island-trip[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#island-trip nav {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:max(2px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) 2px max(4vw,env(safe-area-inset-left));
+  border-bottom:1px solid #c49a58;
+}
+#island-trip nav img {position:absolute;left:50%;translate:-50% 0}
+#island-trip :is(button,a) {
+  display:inline-flex;align-items:center;gap:.55em;margin:0;min-height:44px;
+  font:var(--small);letter-spacing:.13em;text-decoration:none;text-transform:uppercase;
+}
+#island-trip :is(button,a):hover {color:#fff6e0}
+#island-trip nav span {font:1.3em/1 Georgia,serif}
+#island-trip p {align-self:center;margin:0}
+#island-trip iframe,#island-trip p {grid-area:2 / 1}
+#island-trip iframe {width:100%;height:100%;border:0;position:relative}
