@@ -952,7 +952,6 @@ dialog a {display:inline-block;margin-top:1.65rem}
   position:absolute; top:42.2cqw; left:80%; min-height:44px; display:flex; align-items:center; gap:.65em;
   color:var(--gilt); font:italic clamp(16px,1.5cqw,23px)/1.2 Georgia,serif; text-decoration:none;
 }
-.scroll-gallery span {font:1.3em/1 Georgia,serif}
 .scroll-gallery:hover {color:var(--paper)}
 .gallery-foot {color:var(--gilt)}
 .exhibits li:is(:nth-child(2),:nth-child(7)) .exhibit::after,
@@ -1059,8 +1058,6 @@ a.exhibit:focus-visible {outline:1px dashed var(--gilt);outline-offset:10px}
   border-right:1px solid #591d2763; padding-right:.81em;
 }
 .art-name {text-wrap:balance;overflow-wrap:anywhere}
-.art-arrow {font:1.05em/1 Georgia,serif;transition:transform .3s}
-a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
 .draft .art-label {width:96%; margin-left:9%;margin-top:-4%}
 /* Each window on the single print sheet lines up with a frame opening. */
 .gallery-print {
@@ -1136,7 +1133,7 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
   .work .gallery-foot {font-size:.72rem;letter-spacing:.11em}
 }
 @media(prefers-reduced-motion:reduce) {
-  .exhibit,.art-arrow {transition:none}
+  .exhibit {transition:none}
   a.exhibit:is(:hover,:focus-visible,:active) {transform:rotate(var(--tilt))}
 }
 
@@ -1184,7 +1181,6 @@ a.exhibit:is(:hover,:focus-visible) .art-arrow {transform:translate(12%,-12%)}
   color:var(--gilt);font:var(--small);letter-spacing:.16em;text-transform:uppercase;
   min-height:44px; display:inline-flex;gap:.75em;align-items:center;justify-content:center;
 }
-.desk-link span {font:18px/1 Georgia,serif}
 .desk-link:hover {color:white}
 .welcome-table .desk-link {position:absolute;bottom:2.5%;left:var(--pad);z-index:2}
 /* Reception desk objects */
@@ -1542,10 +1538,7 @@ html:has(> :is(.profile,.unknown,.question)), .profile {overflow-x:clip}
   background:linear-gradient(90deg,#f9d89a85,transparent); left:135%;
 }
 .monogram::before {left:auto;right:135%;rotate:180deg}
-.work-link span,.desk-lift i {font:18px/1 Georgia,serif;transition:translate .25s}
-.work-link:is(:hover,:focus-visible) span {translate:3px -3px}
 
-.desk-lift:is(:hover,:focus-visible) i {translate:0 -3px}
 :is(.desk-lift,.work-link,.room-mark,.reception-link):is(:hover,:focus-visible) {color:#fff5dc}
 .room-head .reception-link {justify-self:end}
 .room-head .sound {position:absolute;right:var(--pad);top:80%}
@@ -1659,7 +1652,6 @@ html:has(> :is(.profile,.unknown,.question)), .profile {overflow-x:clip}
 .key-ledger .found svg {color:#9a5d14;opacity:1;filter:drop-shadow(1px 1px .2px #dbb473)}
 .key-ledger :is(a,button):is(:hover,:focus-visible) svg {translate:0 -4px;opacity:1}
 @media(max-width:355px) {
-  .work-link span {display:none}
   .work-link {letter-spacing:.06em}
 }
 @media(max-height:700px) and (orientation:portrait) {

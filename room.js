@@ -76,7 +76,7 @@
       projectRoot.append(...[
         h('div', { class: 'project-top' },
           h('div', {},
-            h('a', { class: 'kicker project-return', href: 'work.html' }, `← Gallery · Nº ${pad(i + 1)}`),
+            h('a', { class: 'kicker project-return', href: 'work.html' }, `Gallery · Nº ${pad(i + 1)}`),
             h('h1', { class: 'room-title' }, p.title),
             p.summary ? h('p', { class: 'lede' }, p.summary) : null,
             facts.length ? h('dl', { class: 'facts' }, facts) : null
@@ -85,7 +85,7 @@
         ),
         (p.story && p.story.length) ? [h('hr', { class: 'rule' }), h('div', { class: 'story' }, p.story.map((s) => h('p', {}, s)))] : null,
         (p.gallery && p.gallery.length) ? h('div', { class: 'gallery' }, p.gallery.map((g) => frame(g, g.caption))) : null,
-        (p.links && p.links.length) ? h('div', { class: 'links' }, p.links.filter(l => l.href && l.href !== '#').map((l) => h('a', { class: 'btn', href: l.href, target: /^https?:/.test(l.href) ? '_blank' : null, rel: /^https?:/.test(l.href) ? 'noopener' : null }, l.label, h('span', { 'aria-hidden': 'true' }, '↗')))) : null,
+        (p.links && p.links.length) ? h('div', { class: 'links' }, p.links.filter(l => l.href && l.href !== '#').map((l) => h('a', { class: 'btn', href: l.href, target: /^https?:/.test(l.href) ? '_blank' : null, rel: /^https?:/.test(l.href) ? 'noopener' : null }, l.label))) : null,
         ready.length > 1 ? h('nav', { class: 'pager', 'aria-label': 'More projects' },
           ready.length > 2 ? h('a', { href: urlFor(prev) }, h('small', {}, 'Previous'), h('span', {}, prev.title)) : null,
           h('a', { href: urlFor(next) }, h('small', {}, 'Next'), h('span', {}, next.title))
@@ -129,7 +129,7 @@
     const scene = h('div', {class:'door-art'}, jamb, h('div', {class:'door-hinge'},panel));
     const shade = h('div', {class:'door-shade', 'aria-hidden':'true'});
     const gate = h('section', {class:'threshold', 'aria-label':level + ' · ' + title},
-      h('a', {href:'index.html#lift', class:'return-lift'}, '←  Lift'), shade, scene, caption
+      h('a', {href:'index.html#lift', class:'return-lift'}, 'Lift'), shade, scene, caption
     );
 
     window.doorInlay?.(scene,gate);
@@ -266,8 +266,7 @@
       );
       const label = h('span', {class:'art-label'},
         h('span', {class:'art-number'}, 'Nº ' + number),
-        h('span', {class:'art-name'}, p.title),
-        p.sealed ? null : h('span', {class:'art-arrow', 'aria-hidden':'true'}, '↗')
+        h('span', {class:'art-name'}, p.title)
       );
       const exhibit = p.sealed
         ? h('div', {class:'exhibit draft'}, artwork, label)
@@ -275,7 +274,7 @@
       list.append(h('li', {id:'frame-' + number}, exhibit));
     });
     if (projects.length > 2) {
-      list.after(h('a', {href:'#frame-03', class:'scroll-gallery'}, 'Scroll', h('span', {'aria-hidden':'true'}, '↓')));
+      list.after(h('a', {href:'#frame-03', class:'scroll-gallery'}, 'Scroll'));
     }
     // In the offline edition, fragment URLs resolve against the outer file.
     if (document.URL === 'about:srcdoc') {

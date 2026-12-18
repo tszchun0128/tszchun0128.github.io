@@ -99,8 +99,8 @@
     inside=on;
     viewer.classList.toggle('immersed',on);
     enter.setAttribute('aria-expanded',String(on));
-    enter.textContent=on?'← Back to postcard':'Step into the postcard →';
-    print.setAttribute('aria-label',enter.textContent.replace(/[←→]/g,'').trim());
+    enter.textContent=on?'Back to postcard':'Step into the postcard';
+    print.setAttribute('aria-label',enter.textContent);
     const target=Number(on);
     if(instant || reduced.matches){
       motion=null;

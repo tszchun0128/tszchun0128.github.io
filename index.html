@@ -10,14 +10,14 @@
   <link rel="preload" as="image" href="assets/processed/platter.webp">
   <link rel="preload" as="image" href="assets/processed/letter-paper.png">
   <link rel="icon" href="assets/processed/wax-seal.webp">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script src="doors.js"></script>
   <script src="content.js" defer></script>
   <script src="hotel.js?v=7" defer></script>
-  <script src="script.js?v=15" defer></script>
+  <script src="script.js?v=16" defer></script>
   <link rel="stylesheet" href="reception.css?v=17">
   <script src="victoria.js?v=15" defer></script>
-  <script src="harbour.js?v=15" defer></script>
+  <script src="harbour.js?v=16" defer></script>
 </head>
 <body class="lobby correspondence">
   <div class="doors" aria-hidden="true"><span class="door door-l"></span><span class="door door-r"></span></div>
@@ -87,7 +87,7 @@
     <div class="cloth"></div>
     <div class="welcome-table">
       <header class="house"><span class="time"><svg class="orn sun " aria-hidden="true"><use href="#sun"/></svg>Hong Kong <time data-clock></time></span><button type="button" class="monogram" aria-label="Read a note from Tori" aria-haspopup="dialog" aria-controls="night-note"><img src="assets/processed/wax-seal.webp" alt="" width="320" height="320" draggable="false"></button><button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span>Music off</span><i aria-hidden="true"></i></button></header>
-      <a class="work-link" href="work.html">Selected Work <span aria-hidden="true">↗</span></a>
+      <a class="work-link" href="work.html">Selected Work</a>
       <div class="letter">
         <svg class="orn crest" aria-hidden="true"><use href="#crest"/></svg>
         <div class="note">
@@ -97,7 +97,7 @@
             <span>Enjoy your stay!</span>
           </p>
           <div class="letter-end">
-            <a href="#lift">Take the lift <span aria-hidden="true">↗</span></a>
+            <a href="#lift">Take the lift</a>
             <span class="signature" data-content="name">Tori Chow</span>
           </div>
         </div>
@@ -134,13 +134,13 @@
         <span data-content="cookieHint">Please have a cookie!</span>
         <span class="cookie-signoff" data-content="cookieSignoff">-t</span>
       </div>
-      <button class="desk-link" type="button" aria-controls="reception">Reception <span aria-hidden="true">↓</span></button>
+      <button class="desk-link" type="button" aria-controls="reception">Reception</button>
     </div>
     <section id="reception" data-desk="rosewood" aria-labelledby="desk-name">
       <header class="counter-head">
-        <button class="desk-link" type="button" aria-controls="arrival"><span aria-hidden="true">↑</span> Lobby</button>
+        <button class="desk-link" type="button" aria-controls="arrival">Lobby</button>
         <h2 id="desk-name" tabindex="-1">Reception</h2>
-        <button type="button" class="desk-lift" aria-controls="lift"><span>Take the </span>lift <i aria-hidden="true">↗</i></button>
+        <button type="button" class="desk-lift" aria-controls="lift"><span>Take the </span>lift</button>
       </header>
       <div class="counter-scene">
         <button type="button" class="harbour-window" aria-label="Step into Victoria Harbour" aria-haspopup="dialog" aria-controls="victoria-view">
@@ -219,7 +219,7 @@
     <button type="button" class="reception-link" aria-controls="reception">Reception<span class="key-tally"></span></button>
     <h2 class="lift-title" id="lift-title" tabindex="-1">
       <span>Select a floor</span>
-      <button type="button" aria-haspopup="dialog" aria-controls="floor-guide" hidden>Directory <i aria-hidden="true">↗</i></button>
+      <button type="button" aria-haspopup="dialog" aria-controls="floor-guide" hidden>Directory</button>
     </h2>
     <dialog id="floor-guide" aria-label="Floor directory">
       <form method="dialog"><button aria-label="Close directory">×</button></form>
@@ -320,12 +320,12 @@
     </span>
     </button>
     <header class="harbour-actions">
-      <button class="harbour-close" type="button" autofocus>← Reception</button>
+      <button class="harbour-close" type="button" autofocus>Reception</button>
       <img src="assets/processed/wax-seal.webp" width="48" height="48" alt="">
       <button class="harbour-replay" type="button">Replay</button>
       <button class="harbour-play" type="button">Pause</button>
     </header>
-    <button class="harbour-enter" type="button" aria-expanded="false">Step into the postcard →</button>
+    <button class="harbour-enter" type="button" aria-expanded="false">Step into the postcard</button>
   </dialog>
   <dialog id="night-note" aria-label="A note from Tori" aria-describedby="night-message night-signoff night-count">
     <form method="dialog"><button aria-label="Close note">×</button></form>
@@ -361,7 +361,7 @@ Find them all, then ring the bell.</p>
       <div class="supper-tray" role="group" aria-label="Treats on the silver platter">
         <img class="supper-silver" src="assets/processed/supper-tray.webp" width="1085" height="1449" alt="" draggable="false" loading="lazy">
       </div>
-      <form method="dialog" class="desk-return"><button>← Back to reception</button></form>
+      <form method="dialog" class="desk-return"><button>Back to reception</button></form>
     </div>
   </dialog>
   <!-- Clip the original food photographs at the edges of the pastries. -->

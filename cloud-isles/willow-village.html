@@ -492,7 +492,7 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     <button class="glass" id="take-wheel">Steer airship</button>
   </div>
   <section id="helm" aria-label="Airship controls" hidden>
-    <button id="dock" title="Return to Cloud Harbour (Esc)">← Return to port</button>
+    <button id="dock" title="Return to Cloud Harbour (Esc)">Return to port</button>
     <button id="sky-route" title="Follow the skyway to Frost Palace"></button>
     <div id="ship-dials">
       <svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M16 2v3m0 22v3M2 16h3m22 0h3"/><path id="needle" d="m16 6 5 17-5-3-5 3z"/></svg>
@@ -500,8 +500,8 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     </div>
     <div id="helm-guide">WASD or arrows to steer · E / Q to rise or descend · Space to brake</div>
     <div id="helm-lift">
-      <button data-helm="rise" title="Rise (E)">↑ Rise</button>
-      <button data-helm="lower" title="Descend (Q)">↓ Lower</button>
+      <button data-helm="rise" title="Rise (E)">Rise</button>
+      <button data-helm="lower" title="Descend (Q)">Lower</button>
     </div>
     <div id="helm-wheel">
       <button data-helm="forward" aria-label="Forward" title="Forward (W)"></button>
@@ -533,7 +533,7 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
       <button id="fullscreen" class="circle glass" aria-label="Enter full screen"><svg><use href="#expand"/></svg></button>
     </div>
   </header>
-  <div class="other-isles" role="group" aria-label="Other islands"><a href="index.html?v=77-grove">← Cloud Isles</a><a href="starfall-port.html?v=77-grove">Starfall Port ↗</a></div>
+  <div class="other-isles" role="group" aria-label="Other islands"><a href="index.html?v=78-grove">Cloud Isles</a><a href="starfall-port.html?v=78-grove">Starfall Port</a></div>
   <!-- Apply the saved opening before the browser parses the 3D engine and textures. -->
 
   <footer>
@@ -649,6 +649,16 @@ const World = (() => {
     parent.add(m);
     return m;
   }
+  // Place the top face on the requested endpoints, even on a steep slope.
+  // The small overlap seals daylight between adjacent sloped planks.
+  function plank(parent,material,x0,y0,x1,y1,z,width,depth){
+    const a=Math.atan2(y1-y0,x1-x0);
+    const board=put(parent,plankBox,material,(x0+x1+depth*Math.sin(a))*.5,
+      (y0+y1-depth*Math.cos(a))*.5,z,Math.hypot(x1-x0,y1-y0)+.004,depth,width);
+    board.rotation.z=a;
+    return board;
+  }
+  const plankBox=new T.BoxGeometry();
   function branch(parent, c, p, q, r) {
     const v = q.clone().sub(p);
     const m = put(parent,stem,c,...p.clone().lerp(q,.5).toArray(),r,v.length(),r);
@@ -974,7 +984,7 @@ const World = (() => {
     if(typeof finish==="function") finish();
     return {root,anim,spots};
   }
-  return {create, seededRandom, put, shade, flora, branch, ball, puff, vec, batch, soft};
+  return {create, seededRandom, put, plank, shade, flora, branch, ball, puff, vec, batch, soft};
 })();
 
 </script>
@@ -2164,7 +2174,7 @@ function startCloudIsles(){
       heading.textContent=overview.name;
       const jump=document.createElement('button');
       jump.className='isle-jump';
-      jump.textContent='Overview ↗';
+      jump.textContent='Overview';
       jump.dataset.travel=overview.place?.realm||'grove';
       jump.setAttribute('aria-label',overview.name+' overview');
       jump.setAttribute('aria-current',String(overview.selected));
@@ -2458,11 +2468,11 @@ function startCloudIsles(){
     follow.hidden=!entry.follow;
     doorway.hidden=!entry.room;
     if(entry.room){
-      doorway.textContent='Enter '+(entry.shortName||entry.roomTitle||entry.name)+' →';
+      doorway.textContent='Enter '+(entry.shortName||entry.roomTitle||entry.name);
       doorway.onclick=()=>throughDoor(entry);
     }
     if(entry.follow){
-      follow.textContent=entry.waterfall?'Back to the spring ↑':'Follow the waterfall ↓';
+      follow.textContent=entry.waterfall?'Back to the spring':'Follow the waterfall';
       follow.onclick=()=>activate(entry.follow);
     }
     story.querySelector('h2').textContent=entry.name;

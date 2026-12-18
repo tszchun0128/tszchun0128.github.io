@@ -4,6 +4,7 @@
   const trip = document.querySelector('#island-trip');
   const status = trip.querySelector('[role="status"]');
   const back = trip.querySelector('button');
+  const direct = trip.querySelector('.island-direct');
   if (!trip.showModal) return;
 
   card.addEventListener('click', event => {
@@ -15,11 +16,34 @@
     scene.title = trip.getAttribute('aria-label') + ' — ' + trip.dataset.scene;
     scene.allowFullscreen = true;
     scene.src = card.href;
-    scene.addEventListener('load', () => {
+    const finishOpening = () => {
       status.hidden = true;
-      // Let the game receive shortcuts immediately, unless the visitor moved on.
+      // Enable shortcuts unless the guest has moved focus elsewhere.
       if (trip.open && document.activeElement === back) scene.focus({preventScroll:true});
-    }, {once:true});
+    };
+    // A slow or failed download should leave a way out of the embedded view.
+    // Open in this tab so a phone never has to run two copies of the game.
+    if (direct) {
+      direct.href = card.href;
+      const timer = setTimeout(() => { direct.hidden = false; }, 12000);
+      const onProgress = event => {
+        if (event.source !== scene.contentWindow) return;
+        if (event.data === 'cloud-isles:ready' || event.data === 'cloud-isles:failed') {
+          clearTimeout(timer);
+          direct.hidden = event.data === 'cloud-isles:ready';
+          finishOpening();
+        }
+      };
+      window.addEventListener('message', onProgress);
+      trip.addEventListener('close', () => {
+        clearTimeout(timer);
+        window.removeEventListener('message', onProgress);
+        direct.hidden = true;
+      }, {once:true});
+    } else {
+      // Turbo Tails does not send a separate first-frame notification.
+      scene.addEventListener('load', finishOpening, {once:true});
+    }
     status.hidden = false;
     trip.showModal();
     trip.append(scene);

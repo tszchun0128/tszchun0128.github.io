@@ -321,7 +321,7 @@
    const studio = document.createElement('a');
    studio.className='studio-back';
    studio.href='studio.html?view=floors&panes='+trialSet;
-   studio.textContent='← Glass Studio';
+   studio.textContent='Glass Studio';
    lift.append(studio);
  }
  floors.forEach(a=>bind(a,a));

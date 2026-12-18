@@ -125,7 +125,7 @@
       if (!editing) return;
       const home='studio.html'+query();
       back.href=home;
-      back.textContent='← Studio';
+      back.textContent='Studio';
       const mark=by('.room-mark');
       mark.href=home;
       mark.querySelector('span').textContent='Studio';

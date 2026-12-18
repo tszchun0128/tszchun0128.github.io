@@ -1,6 +1,60 @@
 /* The version archive stays in the local studio. */
 #gs-history { display:none !important }
 
+/* A phone in the hotel frame has less height than the standalone island.
+   Keep fishing beside the card in landscape and below it on narrow phones. */
+@media (max-height:550px) {
+  body.grove[data-island] #story {
+    bottom:68px;
+    max-height:calc(100dvh - 80px);
+    overflow:auto;
+  }
+  body.grove #story :is(#enter-room,#realm-action) {
+    font-size:14px;
+    padding:10px 12px;
+    margin-top:9px;
+  }
+  body.grove:not(.strolling,.fishing):has(#story:not([hidden])) #gather {
+    left:58%;
+    transform:translateX(-50%);
+  }
+}
+@media (max-height:410px) and (min-width:501px) {
+  body.grove:has(#story:not([hidden])) header h1 {visibility:hidden}
+}
+@media (max-height:550px) and (max-width:500px) {
+  body.grove[data-island] #story {
+    top:64px;
+    left:12px;
+    width:calc(100vw - 24px);
+    max-height:calc(100dvh - 210px);
+    bottom:auto;
+  }
+  body.grove[data-island][data-design] footer {bottom:72px}
+  body.grove:not(.strolling,.fishing):has(#story:not([hidden])) #gather {left:50%}
+}
+
+#grove-retry {
+  width:min(330px,90vw);
+  padding:24px;
+  border:1px solid white;
+  border-radius:24px;
+  background:#fff8f5;
+  color:#372b48;
+  text-align:center;
+  font:500 16px/1.45 var(--body,sans-serif);
+}
+#grove-retry::backdrop {background:#2a1b354d}
+#grove-retry p {margin:0 0 16px}
+#grove-retry button {
+  background:#6e6080;
+  color:white;
+  border-radius:28px;
+  padding:0 20px;
+  min-height:44px;
+  font:inherit;
+}
+
 /* Keep the two earlier islands accessible without replacing the landmark dock. */
 .other-isles {
   display:flex;
