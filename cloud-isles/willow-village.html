@@ -422,6 +422,12 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 9.5A9 9 0 1 1 5 18"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="coach-icon" viewBox="0 0 28 24">
+      <path d="M5 13C2 8 8 4 14 5C21 4 26 9 22 14M10 17Q14 18 18 17M14 5q-.6-3 2.4-3.3M11 4q-2-3-4-1"/>
+      <path d="M14 5c-5 2-6 6-4 9M14 5c5 2 6 6 4 9M14 8v5m-2.5-2.5h5"/>
+      <circle cx="6.3" cy="17.3" r="4.3"/><circle cx="21.4" cy="18.1" r="3.5"/>
+      <path d="M6.3 16.5v1.6m15.1-.8v1.6"/>
+    </symbol>
     <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-6C5 16 2 12 2 7c7 0 10 3 10 8v-4c0-5.5 3.4-8.3 10-8.3C22 8 18.5 11 12 11M7 21h10"/></symbol>
     <symbol id="bloom" viewBox="0 0 24 24"><path d="M8.9 6a3.2 3.2 0 1 1 6.2 0A3.6 3.6 0 1 1 19 12a3.6 3.6 0 1 1-3.9 6 3.2 3.2 0 1 1-6.2 0A3.6 3.6 0 1 1 5 12a3.6 3.6 0 1 1 3.9-6Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
     <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v11h5v-7h4v7h5V9"/></symbol>
@@ -519,12 +525,15 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     <div class="actions">
       <button id="walk" class="glass" hidden aria-label="Walk as a fairy" title="Walk as a fairy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14C5 14 2 10 2 3c7 1 10 5 10 11Zm0 0c7 0 10-4 10-11-7 1-10 5-10 11Zm0 0c-5-2-9 1-7 6 3 0 6-1 7-6Zm0 0c5-2 9 1 7 6-3 0-6-1-7-6Zm0-3V8m0 6v5"/></svg>Walk</button>
+      <button id="carriage" class="glass" aria-label="Drive carriage" title="Drive carriage" hidden>
+        <svg viewBox="0 0 28 24" aria-hidden="true"><use href="#coach-icon"/></svg><span>Carriage</span>
+      </button>
       <button id="audio" class="circle glass" aria-label="Turn sound on" aria-pressed="false"><svg><use href="#muted"/></svg></button>
       <button id="camera" class="circle glass" aria-label="Save a picture"><svg><use href="#photo"/></svg></button>
       <button id="fullscreen" class="circle glass" aria-label="Enter full screen"><svg><use href="#expand"/></svg></button>
     </div>
   </header>
-  <div class="other-isles" role="group" aria-label="Other islands"><a href="index.html">← Cloud Isles</a><a href="starfall-port.html">Starfall Port ↗</a></div>
+  <div class="other-isles" role="group" aria-label="Other islands"><a href="index.html?v=77-grove">← Cloud Isles</a><a href="starfall-port.html?v=77-grove">Starfall Port ↗</a></div>
   <!-- Apply the saved opening before the browser parses the 3D engine and textures. -->
 
   <footer>
@@ -557,7 +566,12 @@ body.placing #here::after {content:"";position:absolute;top:18px;left:6px;border
     </div>
   </aside>
   <section id="inside-controls" aria-label="Walking controls" hidden>
-    <button id="leave" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Back outside</span></button>
+    <div class="walk-actions">
+      <button id="leave" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Back outside</span></button>
+      <button id="call-carriage" class="glass" title="Call carriage" aria-label="Call carriage" hidden>
+        <svg viewBox="0 0 28 24" aria-hidden="true"><use href="#coach-icon"/></svg><span>Call carriage</span>
+      </button>
+    </div>
     <div id="dew-feed" hidden>
       <div id="dew-choices" hidden>
         <strong>Feed the lily</strong>
@@ -964,6 +978,8 @@ const World = (() => {
 })();
 
 </script>
+
+
 
 
 
@@ -1794,7 +1810,7 @@ function makeStage(canvas) {
   function hit(x,y) {
     ray.setFromCamera(new T.Vector2(x*2/w-1,1-y*2/h),camera);
     const first=ray.intersectObjects(index ? [current.root] : current.spots.map(s=>s.group),true).find(({object})=>{
-      if (object.material.transparent && !object.material.depthWrite && !object.material.isShaderMaterial) return false;
+      if (object.material.transparent && !object.material.depthWrite && !object.material.isShaderMaterial && !object.userData.pickable) return false;
       for(let m=object;m;m=m.parent) if(!m.visible) return false;
       return true;
     });
@@ -2084,7 +2100,13 @@ function startCloudIsles(){
   const places=$('#landmarks'),buildButton=$('#winter-build'), doorway=$('#enter-room');
   let placePicker;
   let studio, library, fittingRoom, expansion, inStudio=false, rooms, indoors=false, crossing=false, walker, walking=false;
-  let gathering;
+  let gathering,wishes;
+  function writeWish(){
+    if(island||indoors||crossing||inStudio||helm?.active||walker?.driving||gathering?.view)return;
+    walker?.pause();touches.clear();label.hidden=true;scene.classList.remove('drag','hot');
+    wishes??=makeLilyWish(stage,quiet,chime,notify);
+    wishes.open();
+  }
   const timeButton=$('#time-mode');
   let night=false,twilight=0;
   try{night=localStorage.getItem('grove-night')==='1'}catch{}
@@ -2155,7 +2177,9 @@ function startCloudIsles(){
         b.setAttribute('aria-current',String(stop.selected));
         const art=document.createElement('i'),label=document.createElement('span');
         art.setAttribute('aria-hidden','true');label.textContent=stop.name;
-        if(entry.thumb!=null){
+        if(entry.realm==='carriage'){
+          art.className='landmark-art pumpkin';
+        }else if(entry.thumb!=null){
           art.style.setProperty('--thumb',entry.thumb);
           if(entry.winterPlot)art.className='winter-art';
         }else{
@@ -2196,9 +2220,19 @@ function startCloudIsles(){
     const p=walking&&!indoors&&!crossing&&walker.player;
     const gatheringVisible=!$('#gather').hidden;
     const atDoor=!$('#near-door').hidden;
-    nearby=p&&!p.air&&current.spots.find(s=>s.use&&(!atDoor||walker.doorway===s&&s.realm!=='frost')
-      &&(s.realm==='treasure'||!gatheringVisible)
-      &&Math.hypot(p.x-s.view[0],p.z-s.view[2])<s.reach);
+    const {carriage,wishPond}=current.root.userData;
+    const within=s=>Math.hypot(p.x-s.view[0],p.z-s.view[2])<s.reach;
+    nearby=null;
+    if(p&&!p.air){
+      // Near the chest the koi's action takes precedence over the wider pond.
+      if(within(carriage.entry))nearby=carriage.entry;
+      else nearby=current.spots.find(s=>s.use&&s!==wishPond.pond&&(!atDoor||walker.doorway===s&&s.realm!=='frost')
+        &&(s.realm==='treasure'||!gatheringVisible)&&within(s));
+      if(!nearby&&(!atDoor||walker.doorway===wishPond.pond)&&within(wishPond.pond))nearby=wishPond.pond;
+    }
+    const showCall=p&&!p.air&&!current.root.userData.wishPond.active&&
+      current.root.userData.frostLight<.15&&nearby!==carriage.entry;
+    if(callButton.hidden===!!showCall)callButton.hidden=!showCall;
     nearAction.hidden=!nearby;
     nearAction.classList.toggle('with-cast',!!nearby&&(gatheringVisible||atDoor));
     if(nearby){
@@ -2206,7 +2240,14 @@ function startCloudIsles(){
       if(nearAction.textContent!==label)nearAction.textContent=label;
     }
   }
-  const walkButton=$('#walk');
+  const walkButton=$('#walk'),carriageButton=$('#carriage'),callButton=$('#call-carriage');
+  carriageButton.onclick=()=>{
+    if(walking||crossing||indoors||island||helm?.active||gathering?.view)return;
+    const overview=!selectedRealm&&!!places.querySelector('[data-view="-1"][aria-pressed=true]');
+    walkButton.click();
+    if(walking)walker.summon(true,overview);
+  };
+  callButton.onclick=()=>{walker.summon();chime(1)};
   function visitForaging(place){
     hideStory();garden.show(false);
     if(place==='pond'){
@@ -2227,6 +2268,7 @@ function startCloudIsles(){
   };
   function endWalk(){
     walking=false;walker.stop();
+    if(selectedRealm?.realm==='carriage')stage.focus(selectedRealm.view,true);
     $('#leave span').textContent='Back outside';
     walkButton.focus({preventScroll:true});
     stage.draw(simulationTime,0);
@@ -2324,7 +2366,7 @@ function startCloudIsles(){
   }
   $('#read-book').onclick=()=>{if(indoors&&!crossing)gathering.readBook()};
   $('#door-exit').onclick=()=>throughDoor(null);
-  $('#leave').onclick=()=>walking&&!indoors?endWalk():throughDoor(null);
+  $('#leave').onclick=()=>walker?.driving?walker.park():walking&&!indoors?endWalk():throughDoor(null);
   function highlight(n){
     const place=current.spots[n];
     selectedRealm=place?.realm?place:place?.room==='pod'?findRealm('pods'):null;
@@ -2342,6 +2384,7 @@ function startCloudIsles(){
       const route={place:s,index:i,name:s.name,selected:s===selectedRealm||!!places.querySelector('[data-view="'+i+'"][aria-pressed=true]'),
         go:()=>walking?walker.preset(i):activate(s)};
       if(s.realm==='winter')groups[1].unshift(route);
+      else if(s.realm==='carriage')groups[0].splice(2,0,route);
       else groups[Number(winter)].push(route);
     }
     return groups;
@@ -2349,6 +2392,7 @@ function startCloudIsles(){
   function makePlaces(){
     const fairy=island===0;
     walkButton.hidden=!fairy;
+    carriageButton.hidden=!fairy;callButton.hidden=true;
     $('#edit').hidden=fairy;
     buildButton.hidden=true;
     for(const id of ['audio','camera','fullscreen','reset-view']){
@@ -2392,7 +2436,13 @@ function startCloudIsles(){
     if(entry.view){
       garden.show(false);
       highlight(entry.waterfall?3:current.spots.indexOf(entry));
-      stage.focus(entry.view,quiet.matches);
+      const view=entry.view.slice();
+      // Leave the pumpkin stalk visible below the phone's destination card.
+      if(entry.realm==='carriage'&&innerWidth<=670&&innerHeight>550){
+        view[1]+=.69;
+        view[5]=Math.min(view[5],10.75);
+      }
+      stage.focus(view,quiet.matches);
       updateZoom();
     }
     entry.activate?.();
@@ -2440,6 +2490,11 @@ function startCloudIsles(){
     current=stage.select(island);
     if(!island){
       current.root.userData.takeHelm=takeHelm;
+      current.root.userData.writeWish=writeWish;
+      current.root.userData.driveCarriage=()=>{
+        if(!walking)walkButton.click();
+        walker.drive();
+      };
     }
     lightControls();
     current.root.userData.night=twilight=(!island&&night)?1:0;
@@ -2471,6 +2526,7 @@ function startCloudIsles(){
     stage.draw(simulationTime,0);
   }
   function readLink() {
+    wishes?.close();
     choose(Math.max(0,ids.indexOf(location.hash.slice(1))),false);
     if(!island&&location.hash==='#winter')travelTo('winter');
     if(!island&&location.hash==='#interface')openStudio('interface');
@@ -2585,6 +2641,15 @@ function startCloudIsles(){
     const [a,b]=touches.values();
     return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
   }
+  // Select a pad on the water plane without adding a hit mesh per leaf.
+  function onLily(entry,ev){
+    if(entry?.room!=='pavilion')return false;
+    const ray=new THREE.Raycaster(),box=scene.getBoundingClientRect();
+    ray.setFromCamera({x:2*(ev.clientX-box.left)/box.width-1,y:1-2*(ev.clientY-box.top)/box.height},stage.camera);
+    ray.ray.applyMatrix4(current.root.matrixWorld.clone().invert());
+    const hit=ray.ray.intersectPlane(new THREE.Plane(World.vec(0,1,0),-.18),World.vec());
+    return hit&&current.root.userData.wishPond.pads.some(([x,z,s])=>Math.hypot(hit.x-x,hit.z-z)<s*.61);
+  }
   function hover(ev) {
     if(ev.pointerType!=='mouse' || !$('#palette').hidden) return;
     if(performance.now()-lastCheck<46) return;
@@ -2594,7 +2659,7 @@ function startCloudIsles(){
     scene.classList.toggle('hot',!!entry);
     label.hidden=!entry;
     if(entry) {
-      label.textContent=entry.name;
+      label.textContent=onLily(entry,ev)?'Make a wish':entry.name;
       const margin=label.offsetWidth/2+10;
       label.style.left=Math.max(margin,Math.min(innerWidth-margin,ev.clientX))+'px';
       label.style.top=Math.max(50,ev.clientY-17)+'px';
@@ -2659,7 +2724,8 @@ function startCloudIsles(){
     if(!dragged && ev.type==='pointerup' && $('#palette').hidden) {
       if(gathering?.pickAt(ev))return;
       const entry=stage.hit(ev.clientX,ev.clientY);
-      if(entry)activate(entry);
+      if(onLily(entry,ev))writeWish();
+      else if(entry)activate(entry);
       else hideStory();
     }
   };
@@ -2675,8 +2741,13 @@ function startCloudIsles(){
     $('#pan-hint').textContent='Two fingers to pan';
   }
   window.addEventListener('keydown',ev=>{
-    if(gathering?.open||travelMap.open)return;
+    if(wishes?.active||gathering?.open||travelMap.open)return;
     if(inStudio||crossing||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+    if(walker?.driving){
+      if(ev.key==='Escape')walker.park();
+      if(!ev.repeat&&ev.code==='KeyN')timeButton.click();
+      return;
+    }
     if(walker?.aboard&&!indoors){
       if(ev.key==='Escape')walker.cancel();
       return;
@@ -2735,7 +2806,7 @@ function startCloudIsles(){
     const dt=Math.max(0,Math.min(.09,(now-last)/1000));
     last=now;
     if(inStudio||travelMap.open||gathering?.open){requestAnimationFrame(frame);return}
-    if(!island)gathering.update(walking?walker.player:null,helm?.active||walker?.aboard||indoors||crossing||walker?.placing||!$('#palette').hidden,dt);
+    if(!island)gathering.update(walking?walker.player:null,wishes?.active||helm?.active||walker?.aboard||walker?.driving||indoors||crossing||walker?.placing||!$('#palette').hidden,dt);
     if(indoors){
       rooms.draw(dt,quiet.matches);
       requestAnimationFrame(frame);
@@ -2745,12 +2816,14 @@ function startCloudIsles(){
     const target=Number(!island&&night);
     twilight+=Math.sign(target-twilight)*Math.min(Math.abs(target-twilight),quiet.matches?1:dt*.86);
     current.root.userData.night=twilight*twilight*(3-2*twilight);
-    stage.draw(simulationTime,dt,helm?.view(dt)||gathering?.view||(walking?walker.view(simulationTime,dt):null));
+    stage.draw(simulationTime,dt,wishes?.view(dt)||helm?.view(dt)||gathering?.view||(walking?walker.view(simulationTime,dt):null));
     // The snow light follows the actual view, including flying, walking,
     // panning and docking. A selected map destination can be out of date.
     if(!island){
       const atWinter=!helm?.active&&current.root.userData.frostLight>.85;
       if(buildButton.hidden===atWinter)buildButton.hidden=!atWinter;
+      const canRide=!atWinter&&!helm?.active&&current.root.userData.frostLight<.15;
+      if(carriageButton.hidden===canRide)carriageButton.hidden=!canRide;
     }
     if(walking&&walker.placing)walker.mark();
     if(!island&&walking)nearbyAction();
