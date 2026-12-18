@@ -849,15 +849,12 @@ dialog a {display:inline-block;margin-top:1.65rem}
  margin:0;font-family:var(--serif);font-weight:400;font-style:normal;
  font-size:clamp(16px,min(1.44vw,2.55svh),25px);line-height:1.35;letter-spacing:.004em;
 }
-.welcome-guide span {display:block;margin-bottom:.52em}
+.welcome-guide span {display:block}
+.welcome-guide span:first-child {margin-bottom:.52em}
+.welcome-guide span:last-child {margin-top:.52em}
 @media (max-height:650px), (orientation:portrait) and (max-height:800px) {
- .welcome-guide span {display:inline;margin:0}
+ .welcome-guide span:is(:first-child,:last-child) {display:inline;margin:0}
 }
-.welcome-guide a {
- color:var(--wine); text-decoration:underline; text-underline-offset:.13em;
- text-decoration-color:#87303070; text-decoration-thickness:1px; white-space:nowrap;
-}
-.welcome-guide a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
 #arrival .letter .signature {
  text-align:right;margin:1em .18em 0 auto;line-height:1.15;white-space:nowrap;
 }
